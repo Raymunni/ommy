@@ -48,13 +48,13 @@
   /* copy the code */
   $$(".copy").forEach((btn) => btn.addEventListener("click", () => {
     const text = btn.parentElement.querySelector("code").textContent;
-    const done = (label) => { btn.textContent = label; setTimeout(() => (btn.textContent = "Copy"), 1500); };
+    const done = (label) => { btn.textContent = label; setTimeout(() => (btn.textContent = "Copy code"), 1500); };
     (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => done("Copied"), () => done("Select and copy"));
   }));
 
   /* open a demo linked by its id, e.g. /lab/#m-flight */
   if (location.hash.startsWith("#m-")) {
     const card = document.getElementById(location.hash.slice(1));
-    if (card) card.scrollIntoView({ block: "center" });
+    if (card) { const d = card.querySelector(".deep"); if (d) d.open = true; card.scrollIntoView({ block: "center" }); }
   }
 })();

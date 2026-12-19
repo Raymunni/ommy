@@ -130,20 +130,26 @@
   <div class="cam" id="cam">
     <img class="plate" src="img/hero-2720.webp" srcset="img/hero-1600.webp 1600w, img/hero-2720.webp 2720w" sizes="(max-width: 800px) 1600px, 2720px" width="2720" height="1530" alt="Ommy Base on the moon: six lit domes in a row, a radio mast, and Earth in the sky" fetchpriority="high">
     <video class="plate live" id="live" muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="img/hero-loop.mp4"></video>
+    <div class="lods" id="lods" aria-hidden="true">
+      <img class="lod" data-src="img/lod-left.webp" alt="" style="left:0;top:26.99%;width:54.01%">
+      <img class="lod low" data-src="img/lod-right.webp" alt="" style="left:40%;top:40%;width:60%">
+      <img class="lod" data-src="img/lod-earth.webp" alt="" style="left:43.01%;top:10%;width:44.01%">
+    </div>
     <i class="beacon" id="beacon" aria-hidden="true"></i>
     <i class="tw t1" aria-hidden="true"></i><i class="tw t2" aria-hidden="true"></i><i class="tw t3" aria-hidden="true"></i><i class="tw t4" aria-hidden="true"></i><i class="tw t5" aria-hidden="true"></i>
     <div class="calls" id="calls">
-      <a class="call" data-p="jib" href="#jib" style="--x:26.4%;--y:63.5%;--w:16%;--c:#73aaff;--lift:22px"><span class="glow"></span><span class="tag"><img src="img/icon-jib.webp" alt="" width="26" height="26"><b>Jib</b><em>Home jobs planner</em></span></a>
-      <a class="call" data-p="daytile" href="#daytile" style="--x:40.7%;--y:64%;--w:13%;--c:#ffc85c;--lift:70px"><span class="glow"></span><span class="tag"><img src="img/icon-daytile.webp" alt="" width="26" height="26"><b>Daytile</b><em>Travel planner</em></span></a>
-      <a class="call" data-p="sinbin" href="#games" style="--x:52.6%;--y:64.6%;--w:10.6%;--c:#6dbb6a;--lift:22px"><span class="glow"></span><span class="tag"><img src="img/icon-sinbin.webp" alt="" width="26" height="26"><b>Sin Bin</b><em>NRL trivia</em></span></a>
-      <a class="call" data-p="sy" href="#games" style="--x:62.4%;--y:65.4%;--w:8.8%;--c:#ffd220;--lift:70px"><span class="glow"></span><span class="tag"><img src="img/icon-secondyellow.webp" alt="" width="26" height="26"><b>Second Yellow</b><em>Soccer trivia</em></span></a>
-      <a class="call" data-p="speccy" href="#games" style="--x:70%;--y:66.2%;--w:7.6%;--c:#ff6b52;--lift:22px"><span class="glow"></span><span class="tag"><img src="img/icon-speccy.webp" alt="" width="26" height="26"><b>Speccy</b><em>AFL trivia</em></span></a>
-      <a class="call" data-p="hag" href="#games" style="--x:76.5%;--y:67%;--w:6.6%;--c:#ffa24d;--lift:70px"><span class="glow"></span><span class="tag"><img src="img/icon-haveago.webp" alt="" width="26" height="26"><b>Have a Go</b><em>Aussie sports trivia</em></span></a>
+      <a class="call" data-p="jib" href="#jib" style="--x:26.4%;--y:63.5%;--w:16%;--c:#73aaff;--lift:22px;--tb:#03203f"><span class="glow"></span><span class="tag"><img src="img/icon-jib.webp" alt="" width="52" height="52"><span class="tx"><b>Jib</b><em>Home jobs planner</em></span></span></a>
+      <a class="call" data-p="daytile" href="#daytile" style="--x:40.7%;--y:64%;--w:13%;--c:#ffc85c;--lift:86px;--tb:#1b2046"><span class="glow"></span><span class="tag"><img src="img/icon-daytile.webp" alt="" width="52" height="52"><span class="tx"><b>Daytile</b><em>Travel planner</em></span><i class="trio" aria-hidden="true"><i></i><i></i><i></i></i></span></a>
+      <a class="call" data-p="sinbin" href="#games" style="--x:52.6%;--y:64.6%;--w:10.6%;--c:#6dbb6a;--lift:22px;--tb:#14221b"><span class="glow"></span><span class="tag"><img src="img/icon-sinbin.webp" alt="" width="52" height="52"><span class="tx"><b>Sin Bin</b><em>NRL trivia</em></span></span></a>
+      <a class="call" data-p="sy" href="#games" style="--x:62.4%;--y:65.4%;--w:8.8%;--c:#ffd220;--lift:86px;--tb:#0f1739"><span class="glow"></span><span class="tag"><img src="img/icon-secondyellow.webp" alt="" width="52" height="52"><span class="tx"><b>Second Yellow</b><em>Soccer trivia</em></span></span></a>
+      <a class="call" data-p="speccy" href="#games" style="--x:70%;--y:66.2%;--w:7.6%;--c:#ff6b52;--lift:22px;--tb:#391216"><span class="glow"></span><span class="tag"><img src="img/icon-speccy.webp" alt="" width="52" height="52"><span class="tx"><b>Speccy</b><em>AFL trivia</em></span></span></a>
+      <a class="call" data-p="hag" href="#games" style="--x:76.5%;--y:67%;--w:6.6%;--c:#ffa24d;--lift:86px;--tb:#0b2c35"><span class="glow"></span><span class="tag"><img src="img/icon-haveago.webp" alt="" width="52" height="52"><span class="tx"><b>Have a Go</b><em>Aussie sports trivia</em></span></span></a>
     </div>
   </div>
   <div class="scene" data-s="jib" style="--bg:#020d1c;background-image:url(img/scene-jib.webp)"></div>
   <div class="scene" data-s="daytile" style="--bg:#131a30;background-image:url(img/scene-daytile.webp)"></div>
   <div class="scene" data-s="workshop" style="--bg:#14120f;background-image:url(img/scene-workshop.webp)"></div>
+  <div class="dust" id="dust" aria-hidden="true"><i></i><i></i></div>
   <div class="veil" id="veil"></div>
 </div>
 
@@ -162,15 +168,14 @@
 <section class="hero" id="base" data-pose="wide">
   <div class="hero-copy">
     <h1 data-om="rise">Ommy Base</h1>
-    <p class="sub">Useful apps and good games, made at one small base.</p>
   </div>
   <ul class="manifest" aria-label="Products">
-    <li><a href="#jib" style="--c:#73aaff"><img src="img/icon-jib.webp" alt="" width="34" height="34"><b>Jib</b><em>Home jobs planner</em></a></li>
-    <li><a href="#daytile" style="--c:#ffc85c"><img src="img/icon-daytile.webp" alt="" width="34" height="34"><b>Daytile</b><em>Travel planner</em></a></li>
-    <li><a href="#games" style="--c:#6dbb6a"><img src="img/icon-sinbin.webp" alt="" width="34" height="34"><b>Sin Bin</b><em>NRL trivia</em></a></li>
-    <li><a href="#games" style="--c:#ffd220"><img src="img/icon-secondyellow.webp" alt="" width="34" height="34"><b>Second Yellow</b><em>Soccer trivia</em></a></li>
-    <li><a href="#games" style="--c:#ff6b52"><img src="img/icon-speccy.webp" alt="" width="34" height="34"><b>Speccy</b><em>AFL trivia</em></a></li>
-    <li><a href="#games" style="--c:#ffa24d"><img src="img/icon-haveago.webp" alt="" width="34" height="34"><b>Have a Go</b><em>Aussie sports trivia</em></a></li>
+    <li><a href="#jib" style="--c:#73aaff;--tb:#03203f"><img src="img/icon-jib.webp" alt="" width="52" height="52"><span><b>Jib</b><em>Home jobs planner</em></span></a></li>
+    <li><a href="#daytile" style="--c:#ffc85c;--tb:#1b2046"><img src="img/icon-daytile.webp" alt="" width="52" height="52"><span><b>Daytile</b><em>Travel planner</em></span></a></li>
+    <li><a href="#games" style="--c:#6dbb6a;--tb:#14221b"><img src="img/icon-sinbin.webp" alt="" width="52" height="52"><span><b>Sin Bin</b><em>NRL trivia</em></span></a></li>
+    <li><a href="#games" style="--c:#ffd220;--tb:#0f1739"><img src="img/icon-secondyellow.webp" alt="" width="52" height="52"><span><b>Second Yellow</b><em>Soccer trivia</em></span></a></li>
+    <li><a href="#games" style="--c:#ff6b52;--tb:#391216"><img src="img/icon-speccy.webp" alt="" width="52" height="52"><span><b>Speccy</b><em>AFL trivia</em></span></a></li>
+    <li><a href="#games" style="--c:#ffa24d;--tb:#0b2c35"><img src="img/icon-haveago.webp" alt="" width="52" height="52"><span><b>Have a Go</b><em>Aussie sports trivia</em></span></a></li>
   </ul>
   <p class="hud coords" data-om="scramble" data-om-when="view" data-om-text="LAT 0.67 N   LON 23.47 E">LAT 0.67 N   LON 23.47 E</p>
   <a class="hud go" href="#jib">Scroll to go inside<i aria-hidden="true"></i></a>
@@ -178,32 +183,40 @@
 
 <section class="stop" id="jib" data-pose="jib" data-scene="jib" style="--c:#73aaff;--bg:#020d1c" aria-labelledby="jib-h">
   <div class="pin">
-    <article class="panel" data-om="spot" data-demo-card="jib">
-      <p class="who"><img src="img/icon-jib.webp" alt="" width="48" height="48"><span><b>Jib</b><em>Home jobs planner</em></span></p>
-      <h2 id="jib-h">The home jobs app for people with no time.</h2>
+    <article class="panel room" data-demo-card="jib">
+      <div class="r-id">
+        <p class="who"><img src="img/icon-jib.webp" alt="" width="56" height="56"><span><b>Jib</b><em>Home jobs planner</em></span></p>
+        <h2 id="jib-h">The home jobs app for people with no time.</h2>
+      </div>
       <p class="pitch">Snap a photo and Jib writes the steps, shopping list and cost, and flags anything that legally needs a tradie.</p>
       <ul class="tags" aria-label="Platforms"><li>iPhone</li><li>Android</li><li>Made for Australian homes</li></ul>
-      <div class="btns">
-        <a class="btn primary" data-om="magnetic" href="https://jibapp.com.au"><span>Get Jib</span></a>
-        <button class="btn ghost" data-om="press" data-demo="jib" hidden>Take a look inside</button>
+      <div class="r-act">
+        <div class="btns">
+          <a class="btn primary" data-om="magnetic" href="https://jibapp.com.au"><span>Get Jib</span></a>
+          <button class="btn ghost" data-om="press" data-demo="jib" hidden>Take a look inside</button>
+        </div>
+        <p class="more"><a data-om="nudge" href="https://apps.apple.com/app/id6814005599">App Store<i aria-hidden="true"></i></a><a data-om="nudge" href="https://play.google.com/store/apps/details?id=com.jibjobs.app">Google Play<i aria-hidden="true"></i></a></p>
       </div>
-      <p class="more"><a data-om="nudge" href="https://apps.apple.com/app/id6814005599">App Store<i aria-hidden="true"></i></a><a data-om="nudge" href="https://play.google.com/store/apps/details?id=com.jibjobs.app">Google Play<i aria-hidden="true"></i></a></p>
     </article>
   </div>
 </section>
 
 <section class="stop" id="daytile" data-pose="daytile" data-scene="daytile" style="--c:#ffc85c;--bg:#131a30" aria-labelledby="daytile-h">
   <div class="pin">
-    <article class="panel" data-om="spot" data-demo-card="daytile">
-      <p class="who"><img src="img/icon-daytile.webp" alt="" width="48" height="48"><span><b>Daytile</b><em>Travel planner</em></span></p>
-      <h2 id="daytile-h">Plans you can see.</h2>
+    <article class="panel room" data-demo-card="daytile">
+      <div class="r-id">
+        <p class="who"><img src="img/icon-daytile.webp" alt="" width="56" height="56"><span><b>Daytile</b><em>Travel planner</em></span></p>
+        <h2 id="daytile-h">Plans you can see.</h2>
+      </div>
       <p class="pitch">A travel planner that lays your whole trip out like a week, with every plan as a photo tile you drag onto your days. Tilly, the planner's helper, fills the gaps.</p>
       <ul class="tags" aria-label="Platforms"><li>iPhone</li><li>Web</li><li>Coming soon to Android</li></ul>
-      <div class="btns">
-        <a class="btn primary" data-om="magnetic" href="https://daytile.xyz"><span>Get Daytile</span></a>
-        <button class="btn ghost" data-om="press" data-demo="daytile" hidden>Take a look inside</button>
+      <div class="r-act">
+        <div class="btns">
+          <a class="btn primary" data-om="magnetic" href="https://daytile.xyz"><span>Get Daytile</span></a>
+          <button class="btn ghost" data-om="press" data-demo="daytile" hidden>Take a look inside</button>
+        </div>
+        <p class="more"><a data-om="nudge" href="https://apps.apple.com/au/app/daytile-travel-planner/id6844828507">App Store<i aria-hidden="true"></i></a><a data-om="nudge" href="https://daytile.xyz/app">Plan in your browser<i aria-hidden="true"></i></a></p>
       </div>
-      <p class="more"><a data-om="nudge" href="https://apps.apple.com/au/app/daytile-travel-planner/id6844828507">App Store<i aria-hidden="true"></i></a><a data-om="nudge" href="https://daytile.xyz/app">Plan in your browser<i aria-hidden="true"></i></a></p>
     </article>
   </div>
 </section>
@@ -228,12 +241,17 @@
 
 <section class="stop" id="workshop" data-pose="yard" data-scene="workshop" style="--c:#ff6a3d;--bg:#14120f" aria-labelledby="workshop-h">
   <div class="pin">
-    <article class="panel" data-om="spot">
-      <p class="who"><img src="img/ommy-mark.svg" alt="" width="48" height="48"><span><b>The Workshop</b><em>Design archive</em></span></p>
-      <h2 id="workshop-h">Every move, rule and tool, kept in one place.</h2>
+    <article class="panel room">
+      <div class="r-id">
+        <p class="who"><img src="img/ommy-mark.svg" alt="" width="56" height="56"><span><b>The Workshop</b><em>Design archive</em></span></p>
+        <h2 id="workshop-h">Every move, rule and tool, kept in one place.</h2>
+      </div>
       <p class="pitch">The animations these products use, with working demos and the code behind them. The design rules learned along the way, the toolbox, and the sites worth learning from.</p>
-      <div class="btns">
-        <a class="btn primary" data-om="magnetic" href="lab/"><span>Open the Workshop</span></a>
+      <ul class="tags" aria-label="Inside"><li>40 working demos</li><li>58 house rules</li><li>38 tools</li></ul>
+      <div class="r-act">
+        <div class="btns">
+          <a class="btn primary" data-om="magnetic" href="lab/"><span>Open the Workshop</span></a>
+        </div>
       </div>
     </article>
   </div>

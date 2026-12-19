@@ -23,7 +23,7 @@
   };
   const pick = (v, portrait) => (Array.isArray(v) ? v[portrait ? 1 : 0] : v);
 
-  const stage = $("#stage"), cam = $("#cam"), calls = $("#calls"), veil = $("#veil");
+  const stage = $("#stage"), cam = $("#cam"), calls = $("#calls"), veil = $("#veil"), dust = $("#dust"), dustA = dust.children[0], dustB = dust.children[1], lods = $("#lods");
   const secs = $$("main > section[data-pose]");
   const pins = secs.map((s) => $(".pin", s));
   const scenes = Object.fromEntries($$(".scene").map((el) => [el.dataset.s, el]));
@@ -50,7 +50,7 @@
     const target = scrollY;
     sNow = reduce ? target : sNow + (target - sNow) * 0.16;
     if (Math.abs(target - sNow) < 0.4) sNow = target;
-    px += (tpx - px) * 0.08; py += (tpy - py) * 0.08;
+    px += (tpx - px) * 0.06; py += (tpy - py) * 0.06;
 
     let k = 0;
     for (let i = 0; i < tops.length; i++) if (tops[i] <= sNow + 1) k = i;
@@ -66,7 +66,8 @@
     if (camW * z >= vw) tx = clamp(tx, vw - camW * z, 0);
     if (camH * z >= vh) ty = clamp(ty, vh - camH * z, 0);
     const drift = k === 0 ? 1 - u : 0;
-    cam.style.transform = `translate3d(${(tx - px * 12 * drift).toFixed(1)}px, ${(ty - py * 7 * drift).toFixed(1)}px, 0) scale(${z.toFixed(4)})`;
+    const dpr = devicePixelRatio || 1, snap = (v) => Math.round(v * dpr) / dpr;
+    cam.style.transform = `translate3d(${snap(tx - px * 10 * drift)}px, ${snap(ty - py * 6 * drift)}px, 0) scale(${z.toFixed(4)})`;
 
     /* panels and interiors fade with arrival and departure */
     let veilO = 0;
@@ -80,6 +81,15 @@
       if (sc) sc.style.setProperty("--o", o.toFixed(3)); else veilO = Math.max(veilO, o);
     });
     veil.style.setProperty("--o", (veilO * (secs[k].classList.contains("games") || (k + 1 < secs.length && secs[k + 1].classList.contains("games") && u > 0.5) ? 1 : 0.55)).toFixed(3));
+    /* the sharper close-up plates come in once the camera is clearly zoomed */
+    lods.style.setProperty("--o", smooth(z / poses[0].z, 1.15, 1.55).toFixed(3));
+    /* dust passes while the camera is between rooms */
+    const puff = reduce ? 0 : Math.sin(Math.PI * u);
+    dust.style.setProperty("--o", (puff * 0.72).toFixed(3));
+    if (puff > 0.01) {
+      dustA.style.transform = `translate3d(${((0.5 - u) * 16).toFixed(2)}%, ${((1 - puff) * 10).toFixed(2)}%, 0) scale(${(1.08 + u * 0.14).toFixed(3)})`;
+      dustB.style.transform = `translate3d(${((u - 0.5) * 24).toFixed(2)}%, ${((1 - puff) * 16).toFixed(2)}%, 0) scale(${(1.3 - u * 0.12).toFixed(3)})`;
+    }
     const callO = k === 0 ? 1 - smooth(u, 0, 0.22) : 0;
     hero.style.opacity = k === 0 ? (1 - smooth(u, 0.02, 0.3)).toFixed(3) : 0;
     calls.style.setProperty("--o", callO.toFixed(3));
@@ -102,6 +112,15 @@
     if (scrollY > vh) return;
     tpx = e.clientX / vw - 0.5; tpy = e.clientY / vh - 0.5; kick();
   });
+
+  /* fetch the close-up plates after the page has settled (straight away on a desktop, on first scroll on a phone) */
+  const loadLods = () => {
+    if (loadLods.done || reduce || (navigator.connection && navigator.connection.saveData)) return;
+    loadLods.done = true;
+    $$(".lod").forEach((img) => { img.addEventListener("load", () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => img.classList.add("ready"))); img.src = img.dataset.src; });
+  };
+  addEventListener("load", () => { if (innerWidth > 900) setTimeout(loadLods, 1200); });
+  addEventListener("scroll", loadLods, { passive: true, once: true });
 
   /* ---------- the hero: power up, then the domes are the menu ---------- */
   const domes = $$(".call");
@@ -181,6 +200,12 @@
   /* phone demo: swipe, drag, arrows, or tap a step */
   const demoSheet = $("#demoSheet"), demoCard = $("#demoCard"), deck = $("#demoDeck"), steps = $("#demoSteps");
   const mark = (i) => $$("button", steps).forEach((b, j) => b.setAttribute("aria-current", j === i ? "true" : "false"));
+  const wide = matchMedia("(min-width: 901px) and (min-aspect-ratio: 1/1)");
+  /* fetch the app screens quietly once the page has settled, so the demo opens complete */
+  addEventListener("load", () => setTimeout(() => {
+    if (navigator.connection && navigator.connection.saveData) return;
+    ["jib", "daytile"].forEach((id) => DEMOS[id] && DEMOS[id].screens.forEach((sc) => { new Image().src = sc.src; }));
+  }, 3000));
   const openDemo = (id, from) => {
     const d = DEMOS[id];
     if (!d || !d.screens.length) return;
@@ -188,7 +213,8 @@
     const go = $("#demoGo"); go.href = d.cta[1]; $("span", go).textContent = d.cta[0];
     demoCard.style.setProperty("--bg", d.bg); demoCard.style.setProperty("--c", d.c);
     $(".phone", demoCard).classList.toggle("bare", !!d.bare);
-    deck.innerHTML = d.screens.map((s, i) => `<figure><img src="${s.src}" alt="${s.alt || s.cap}" width="${d.w || 600}" height="${d.h || 1300}" ${i > 1 ? 'loading="lazy"' : ""} draggable="false"></figure>`).join("");
+    deck.innerHTML = d.screens.map((s) => `<figure><img src="${s.src}" alt="${s.alt || s.cap}" width="${d.w || 600}" height="${d.h || 1300}" decoding="async" draggable="false"></figure>`).join("");
+    $$("img", deck).forEach((img) => img.addEventListener("error", () => { if (!img.dataset.again) { img.dataset.again = 1; img.src = img.getAttribute("src").split("?")[0] + "?r=1"; } }));
     steps.innerHTML = d.screens.map((s, i) => `<li><button type="button" data-n="${i + 1}">${s.cap}</button></li>`).join("");
     $$("button", steps).forEach((b, i) => b.addEventListener("click", () => deck._omGo(i)));
     deck.scrollLeft = 0; mark(0);
@@ -200,7 +226,7 @@
   $("#demoNext").addEventListener("click", () => deck._omGo(cur() + 1));
   $$("[data-demo]").forEach((b) => {
     if (DEMOS[b.dataset.demo] && DEMOS[b.dataset.demo].screens.length) b.hidden = false;
-    b.addEventListener("click", () => openDemo(b.dataset.demo, b.closest(".panel")));
+    b.addEventListener("click", () => openDemo(b.dataset.demo, wide.matches ? b : b.closest(".panel")));
   });
   if (gameDemo) gameDemo.addEventListener("click", () => {
     const id = currentGame;
