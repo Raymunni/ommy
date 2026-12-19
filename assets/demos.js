@@ -30,8 +30,11 @@ window.OMMY_DEMOS = {
     wide: {
       w: 1600, h: 1000,
       screens: [
+        { src: "img/demo-daytile-w-ai-1.webp", cap: "Start with a place. Tilly, the AI planner, offers to plan the route." },
+        { src: "img/demo-daytile-w-ai-2.webp", cap: "Tilly plans the route: which places, how many nights, and a map of the way." },
+        { src: "img/demo-daytile-w-ai-3.webp", cap: "Auto plan fills your open days, one question at a time." },
         { src: "img/demo-daytile-w-week.webp", cap: "Your whole trip laid out like a week, every plan a photo." },
-        { src: "img/demo-daytile-w-find.webp", cap: "Things to do, picked for who is travelling. Save what you like." },
+        { src: "img/demo-daytile-w-find.webp", cap: "Things to do, picked for who is travelling." },
         { src: "img/demo-daytile-w-month.webp", cap: "The whole trip at a glance, across every stop." },
       ],
     },

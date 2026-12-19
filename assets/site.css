@@ -117,6 +117,14 @@ main a, main button, .panel, .tiles, .manifest, .foot { pointer-events: auto; }
 .who b { font: 600 1.05rem/1.25 var(--head); }
 .who em { font-style: normal; font-size: .9rem; color: var(--c); }
 /* Jib's own wordmark, as on jibapp.com.au */
+/* a room's name stands as tall as its icon, and what it is sits under them both */
+.room .who.tall { --ico: 56px; display: grid; grid-template-columns: var(--ico) auto; justify-content: start; align-items: center; gap: 12px 14px; }
+.room .who.tall img { width: var(--ico); height: var(--ico); }
+.room .who.tall span { display: contents; }
+.room .who.tall b { position: relative; top: -.055em; font-size: var(--ico); line-height: 1; letter-spacing: -.035em; }
+.room .who.tall b.jibmark { top: -.09em; font-size: calc(var(--ico) * 1.125); }
+.room .who.tall em { grid-column: 1 / -1; }
+@media (max-width: 900px) { .room .who.tall { --ico: 44px; gap: 9px 12px; } }
 .who b.jibmark, .room .who b.jibmark { font: 500 2.3rem/1 Caveat, cursive; letter-spacing: -.03em; margin-bottom: .02em; }
 .panel h2 { margin-top: 22px; font-size: clamp(1.55rem, 2.7vw, 2.3rem); line-height: 1.1; letter-spacing: -.015em; }
 .panel > h2:first-child { margin-top: 0; }
@@ -208,10 +216,11 @@ main a, main button, .panel, .tiles, .manifest, .foot { pointer-events: auto; }
 .demo-card.is-wide { width: min(1240px, calc(100vw - 36px)); grid-template-columns: minmax(0, 1fr); }
 .demo-card.is-wide .phone { justify-self: center; width: min(calc(100% - 2 * clamp(14px, 2vw, 26px)), calc((100 * var(--vh) - 330px) * 1.6)); min-width: min(560px, calc(100% - 28px)); margin: clamp(14px, 2vw, 26px) 0 0; aspect-ratio: 16 / 10; padding: 0; border-radius: 14px; background: none; box-shadow: 0 30px 60px -24px #000, 0 0 0 1px rgba(255, 255, 255, .14); }
 .demo-card.is-wide .deck { border-radius: 14px; }
+@media (max-width: 1200px) { .demo-card.is-wide .phone { width: min(calc(100% - 2 * clamp(14px, 2vw, 26px)), calc((100 * var(--vh) - 410px) * 1.6)); min-width: min(460px, calc(100% - 28px)); } }
 .demo-card.is-wide .sheet-txt { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 10px 26px; padding: 20px clamp(18px, 3vw, 34px) 26px; }
 .demo-card.is-wide .seg, .demo-card.is-wide .btns { margin-top: 0; }
 .demo-card.is-wide .btns { justify-self: end; flex-wrap: nowrap; }
-.demo-card.is-wide .steps { grid-column: 1 / -1; grid-row: 2; margin-top: 4px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2px 10px; }
+.demo-card.is-wide .steps { grid-column: 1 / -1; grid-row: 2; margin-top: 4px; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px 6px; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
