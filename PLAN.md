@@ -8,17 +8,24 @@ The site is the business page and portfolio that ties them together.
 - URL for now: https://raymunni.github.io/ommy-site/ . A custom domain comes later (add a CNAME file
   and change `BASE` in the head tags, sitemap and robots).
 
-## Design
-- Its own identity, not borrowed from any one product. Warm paper (#f5f2ea) with near-black ink
-  (#15171c) and one signal colour, ember orange (#e8522f). None of the products uses that palette,
-  so every product card can show its own colours against it without a clash.
-- Mark: an ink tile with a cream "o" ring and an orange dot. Reads at favicon size.
-- Type: Bricolage Grotesque for headings, Inter for body (Google Fonts, `display=swap`,
-  system fallbacks).
-- Product cards are each painted in that product's own brand colours, icon, real screenshot and
-  links. Jib and Daytile (the two apps) get large cards; the four trivia games sit in a grid.
-- Mobile first, single column below 860 px. 44 px tap targets, visible focus rings, skip link,
-  reduced motion respected, alt text on every image, colour contrast at AA or better.
+## Design (space redesign, 19 Dec 2026, on the user's direction via Trivia HQ)
+- Theme: Ommy Base is a base on the moon. The hero is a moon horizon with Earth in the sky and the
+  base on the skyline: a radio mast with an orange beacon and six domes, one per product, each lit
+  in that product's colour (Jib #73aaff, Daytile #ffc85c, Sin Bin #6dbb6a, Second Yellow #ffd220,
+  Speccy #d9452f, Have a Go #ffa24d).
+- Palette: space ink #0b0f1c, surface #161b2b, rim #262c3f, regolith #9fa3ab, moonlight #e4e0d6,
+  Earth blue #8fb6ff, beacon orange #ff6a3d (the Ommy mark's dot). Product cards keep their own
+  brand colours.
+- Type: Unbounded (headings, wide and space age without the Orbitron cliché), Instrument Sans (body).
+  No all-caps eyebrows, no mono labels, no numbered markers.
+- Art is drawn in SVG (moon, domes, mast, static star field) so it costs almost nothing to load.
+- Motion, in bursts only: one power-up on load (domes light one by one, the beacon blinks twice,
+  hero copy rises in). Afterwards a single burst every 10 to 18 s, alternating a shooting star and a
+  beacon double-blink, paused while the tab is hidden. Hovering or focusing a product chip lights its
+  dome. prefers-reduced-motion: everything static and lit, no meteor. Without JS the domes are lit.
+- Design check (19 Dec): escalation triggers checked; no clipping at 320 and 375 px, focus rings on
+  every control, contrast pairs pass, reduced motion honoured. Fixed: Earth overlapping the heading
+  on phones; removed card accent lines that read as stray lines over the art.
 
 ## Pages and sections (one page, anchored)
 1. Header: mark, nav (Apps, About, Contact).
