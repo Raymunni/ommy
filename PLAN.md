@@ -4,8 +4,8 @@ Ommy is the company behind Jib, Daytile, Sin Bin, Second Yellow, Speccy and Have
 The site is the business page and portfolio that ties them together.
 
 ## Where it lives
-- Repo: github.com/Raymunni/ommy-site (public), served by GitHub Pages from `main` at the root.
-- URL for now: https://raymunni.github.io/ommy-site/ . A custom domain comes later (add a CNAME file
+- Repo: github.com/Raymunni/ommy (public), served by GitHub Pages from `main` at the root.
+- URL for now: https://raymunni.github.io/ommy/ . A custom domain comes later (add a CNAME file
   and change `BASE` in the head tags, sitemap and robots).
 
 ## Design (space redesign, 19 Dec 2026, on the user's direction via Trivia HQ)
