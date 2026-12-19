@@ -17,7 +17,8 @@
     jib:     { fx: 0.264, fy: 0.615,       span: 0.16,       fill: [0.42, 0.7],  ax: [0.68, 0.5],  ay: [0.54, 0.27] },
     daytile: { fx: 0.407, fy: 0.622,       span: 0.13,       fill: [0.4, 0.66],  ax: [0.68, 0.5],  ay: [0.54, 0.27] },
     games:   { fx: 0.645, fy: 0.64,        span: 0.34,       fill: [0.7, 1.05],  ax: [0.5, 0.5],   ay: [0.34, 0.2] },
-    yard:    { fx: 0.885, fy: 0.69,        span: 0.12,       fill: [0.36, 0.6],  ax: [0.68, 0.5],  ay: [0.54, 0.27] },
+    /* the Workshop: the camera lifts straight up into the stars above the base (it used to slide to the far right edge) */
+    yard:    { fx: 0.45,  fy: 0.14,        span: 0.2,        fill: [0.5, 0.8],   ax: [0.68, 0.5],  ay: [0.54, 0.27] },
     earth:   { fx: 0.744, fy: 0.305,       span: 0.093,      fill: [0.24, 0.5],  ax: [0.74, 0.5],  ay: [0.46, 0.22] },
     mast:    { fx: 0.125, fy: 0.5,         span: 0.09,       fill: [0.2, 0.42],  ax: [0.27, 0.5],  ay: [0.5, 0.24] },
   };
@@ -126,7 +127,9 @@
     /* the sharper close-up plates come in once the camera is clearly zoomed */
     lods.style.setProperty("--o", portrait ? "0" : smooth(z / poses[0].z, 1.15, 1.55).toFixed(3));
     /* dust passes while the camera is between rooms */
-    const puff = reduce ? 0 : Math.sin(Math.PI * u);
+    /* no dust when either end of the move is up in the sky (the Workshop, the Earth) */
+    const inSky = poses[k].fy < 0.4 || (k + 1 < poses.length && poses[k + 1].fy < 0.4);
+    const puff = reduce || inSky ? 0 : Math.sin(Math.PI * u);
     dust.style.setProperty("--o", (puff * 0.72).toFixed(3));
     if (puff > 0.01) {
       dustA.style.transform = `translate3d(${((0.5 - u) * 16).toFixed(2)}%, ${((1 - puff) * 10).toFixed(2)}%, 0) scale(${(1.08 + u * 0.14).toFixed(3)})`;
