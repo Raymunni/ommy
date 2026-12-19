@@ -44,14 +44,10 @@
     return;
   }
 
-  
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () { root.classList.add('ready'); });
-  });
   mods.forEach(function (m, i) {
-    setTimeout(function () { m.classList.add('on'); }, 650 + i * 170);
+    setTimeout(function () { m.classList.add('on'); }, 300 + i * 170);
   });
-  setTimeout(blink, 650 + mods.length * 170 + 150);
+  setTimeout(blink, 300 + mods.length * 170 + 150);
 
   var turn = 0;
   (function next() {
