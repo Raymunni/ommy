@@ -1,0 +1,91 @@
+/* Ommy motion kit. One file of CSS, one of JS (kit.js). No dependencies.
+   Opt in with data-om="name name". Full list and notes: /lab/ and hq/ANIMATIONS.md */
+
+:root {
+  --om-out: cubic-bezier(.23, 1, .32, 1);      /* enters and exits */
+  --om-move: cubic-bezier(.77, 0, .175, 1);    /* things that travel */
+  --om-sheet: cubic-bezier(.32, .72, 0, 1);    /* sheets and morphs */
+  --om-spring: cubic-bezier(.3, 1.55, .45, 1); /* settle with a little overshoot */
+  --om-tilt: cubic-bezier(.03, .98, .52, .99);
+}
+
+/* press: everything clickable sinks 3% */
+[data-om~="press"] { transition: transform .16s var(--om-out); }
+[data-om~="press"]:active { transform: scale(.97); }
+
+/* magnetic: kit.js moves the element; this handles the settle */
+[data-om~="magnetic"] { position: relative; transition: transform .16s var(--om-out); will-change: transform; }
+[data-om~="magnetic"]::before { content: ""; position: absolute; inset: -16px; border-radius: inherit; }
+[data-om~="magnetic"] > span { display: inline-block; transition: transform .16s var(--om-out); }
+[data-om~="magnetic"].om-back, [data-om~="magnetic"].om-back > span { transition: transform .6s var(--om-spring); }
+[data-om~="magnetic"]:active { transform: scale(.97); }
+
+/* spot: a light that follows the cursor round the rim and across the face */
+[data-om~="spot"] { position: relative; --mx: 50%; --my: 50%; --om-c: #8fb6ff; }
+[data-om~="spot"]::before, [data-om~="spot"]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .5s ease; z-index: 3; }
+[data-om~="spot"]::before { padding: 1.5px; background: radial-gradient(260px circle at var(--mx) var(--my), color-mix(in srgb, var(--om-c) 85%, #fff), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+[data-om~="spot"]::after { background: radial-gradient(460px circle at var(--mx) var(--my), color-mix(in srgb, var(--om-c) 14%, transparent), transparent 62%); }
+@media (hover: hover) and (pointer: fine) { [data-om~="spot"]:hover::before, [data-om~="spot"]:hover::after { opacity: 1; } }
+
+/* tilt: leans toward the cursor and catches the light */
+[data-om~="tilt"] { position: relative; transition: transform .3s var(--om-tilt), box-shadow .3s ease; --om-c: #8fb6ff; }
+.om-glare { position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, .26), transparent 46%); opacity: 0; transition: opacity .3s ease; pointer-events: none; z-index: 2; }
+[data-om~="tilt"].om-hot { box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .7), 0 0 0 1px color-mix(in srgb, var(--om-c) 45%, transparent); }
+[data-om~="tilt"].om-hot .om-glare { opacity: 1; }
+[data-om~="tilt"]:active { transform: scale(.97); }
+
+/* nudge: underline draws in, arrow steps forward */
+[data-om~="nudge"] { text-decoration: none; padding-bottom: 2px; background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; transition: background-size .28s var(--om-out); }
+[data-om~="nudge"] > i { display: inline-block; width: 7px; height: 7px; margin-left: 7px; position: relative; top: -1px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); transition: transform .28s var(--om-out); }
+[data-om~="nudge"]:hover, [data-om~="nudge"]:focus-visible { background-size: 100% 1px; }
+[data-om~="nudge"]:hover > i, [data-om~="nudge"]:focus-visible > i { transform: translateX(4px) rotate(45deg); }
+
+/* rise: words climb out of a mask */
+[data-om~="rise"] .om-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+[data-om~="rise"] .om-w > span { display: inline-block; }
+.om-js [data-om~="rise"] .om-w > span { transform: translateY(112%); }
+.om-js [data-om~="rise"].is-on .om-w > span { transform: none; transition: transform .8s var(--om-out); transition-delay: calc(var(--i) * 70ms); }
+
+/* stagger: children switch on one after another */
+.om-js [data-om~="stagger"] > * { opacity: 0; transform: translateY(10px) scale(.96); }
+.om-js [data-om~="stagger"].is-on > * { opacity: 1; transform: none; transition: opacity .5s var(--om-out), transform .5s var(--om-out); transition-delay: calc(var(--i, 0) * 60ms); }
+
+/* wipe: opens from the middle like an airlock */
+.om-js [data-om~="wipe"] { clip-path: inset(0 50% 0 50% round var(--om-r, 12px)); }
+.om-js [data-om~="wipe"] > img { transform: scale(1.14); }
+.om-js [data-om~="wipe"].is-on { clip-path: inset(0 0 0 0 round var(--om-r, 12px)); transition: clip-path .8s var(--om-out); }
+.om-js [data-om~="wipe"].is-on > img { transform: none; transition: transform 1.2s var(--om-out); }
+
+/* reveal: fade up once on scroll */
+.om-js [data-om~="reveal"] { opacity: 0; transform: translateY(16px); }
+.om-js [data-om~="reveal"].is-on { opacity: 1; transform: none; transition: opacity .6s var(--om-out), transform .6s var(--om-out); transition-delay: var(--om-d, 0ms); }
+
+/* pulse: a ring leaves the spot you clicked */
+[data-om~="pulse"] { position: relative; overflow: hidden; }
+.om-ring { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; border: 2px solid var(--om-ring, #ff6a3d); pointer-events: none; animation: om-ring .65s var(--om-out) forwards; }
+@keyframes om-ring { from { transform: scale(.2); opacity: 1; } to { transform: scale(9); opacity: 0; } }
+
+/* deck: swipeable strip of screens (native scroll snap) */
+[data-om~="deck"] { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
+[data-om~="deck"]::-webkit-scrollbar { display: none; }
+[data-om~="deck"] > * { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; scroll-snap-stop: always; }
+[data-om~="deck"].om-drag { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+[data-om~="deck"] img { -webkit-user-drag: none; user-select: none; }
+
+/* compare: before and after under one handle */
+[data-om~="compare"] { position: relative; overflow: hidden; user-select: none; --pos: 50%; }
+[data-om~="compare"] > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+[data-om~="compare"] > img + img { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+[data-om~="compare"] > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.om-bar { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+.om-bar::after { content: ""; position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, .45); }
+
+/* morph: timing for shared element moves (kit.js Om.morph) */
+::view-transition-group(om-a), ::view-transition-group(om-b) { animation-duration: .5s; animation-timing-function: var(--om-sheet); }
+::view-transition-old(om-a), ::view-transition-new(om-a), ::view-transition-old(om-b), ::view-transition-new(om-b) { height: 100%; object-fit: cover; }
+.om-pop { animation: om-pop .35s var(--om-sheet); }
+@keyframes om-pop { from { opacity: 0; transform: scale(.94); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

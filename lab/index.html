@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Workshop | Ommy Base</title>
+<meta name="description" content="The design archive behind the Ommy apps and games: every animation with a working demo and its code, the house rules, the toolbox and the sites worth learning from.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://ommybase.xyz/lab/">
+<meta name="theme-color" content="#070a14">
+<link rel="icon" href="../img/ommy-mark.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/kit.css">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="demos.css">
+</head>
+<body>
+<a class="skip" href="#motion">Skip to the archive</a>
+<header class="top">
+  <a class="brand" href="../" data-om="press"><img src="../img/ommy-mark.svg" alt="" width="30" height="30">Ommy Base</a>
+  <nav aria-label="Workshop sections"><a href="#motion">Motion</a><a href="#rules">Rules</a><a href="#toolbox">Toolbox</a><a href="#sites">Sites</a></nav>
+</header>
+
+<section class="lab-hero">
+  <div class="lab-art" data-om="wipe" data-om-when="view" style="--om-r:0px"><img src="../img/scene-workshop.webp" alt="Inside the workshop dome: benches of dome models, blueprints and a wall of drawers" width="2000" height="1125" fetchpriority="high"></div>
+  <div class="lab-hero-text">
+    <h1 data-om="rise" data-om-when="view">The Workshop</h1>
+    <p>Every animation, rule and tool behind the Ommy apps and games, kept in one place. Play with them, then copy the code.</p>
+    <ul class="tally" data-om="stagger" data-om-when="view">
+      <li><a href="#motion" data-om="press"><b>60</b> animations</a></li>
+      <li><a href="#rules" data-om="press"><b>53</b> house rules</a></li>
+      <li><a href="#toolbox" data-om="press"><b>38</b> tools</a></li>
+      <li><a href="#sites" data-om="press"><b>11</b> sites</a></li>
+    </ul>
+  </div>
+</section>
+
+<main>
+  <section id="motion" class="band">
+    <div class="band-head">
+      <h2>Motion</h2>
+      <p>40 working demos. The Ommy Base ones run on the same two small files as the site. The app ones are rebuilt here for the web from the values the apps use.</p>
+      <div class="filters" role="group" aria-label="Show animations from"><button type="button" class="chip" data-om="press" data-filter="all" aria-pressed="true" style="--c:#e4e0d6">Everything<i>40</i></button><button type="button" class="chip" data-om="press" data-filter="ommy" aria-pressed="false" style="--c:#ff6a3d">Ommy Base<i>16</i></button><button type="button" class="chip" data-om="press" data-filter="jib" aria-pressed="false" style="--c:#73aaff">Jib<i>13</i></button><button type="button" class="chip" data-om="press" data-filter="daytile" aria-pressed="false" style="--c:#ffc85c">Daytile<i>7</i></button><button type="button" class="chip" data-om="press" data-filter="trivia" aria-pressed="false" style="--c:#6dbb6a">Trivia games<i>4</i></button></div>
+    </div>
+    <div class="grid" id="grid">
+    <article class="card" id="m-press" data-src="ommy" data-om="spot" style="--om-c:#ff6a3d;--c:#ff6a3d">
+      <div class="bench">
+        <div class="stage" data-id="press" data-mode="self"><button class="d-btn" data-om="press">Press me</button></div>
+        
+      </div>
+      <div class="info">
+        <header><h3>Press</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
+        <p>Everything you can click sinks a hair under the cursor and comes back.</p>
+        
+        <ul class="vals"><li>scale 0.97</li><li>160 ms</li><li>ease-out</li></ul>
+        <p class="used">Every button and tile on Ommy Base</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;button class="d-btn" data-om="press"&gt;Press me&lt;/button&gt;
+
+/* CSS, from kit.css */
+/* press: everything clickable sinks 3% */
+[data-om~="press"] { transition: transform .16s var(--om-out); }
+[data-om~="press"]:active { transform: scale(.97); }
+
+/* Easing used above */
+--om-out: cubic-bezier(.23, 1, .32, 1); --om-spring: cubic-bezier(.3, 1.55, .45, 1); --om-sheet: cubic-bezier(.32, .72, 0, 1); --om-tilt: cubic-bezier(.03, .98, .52, .99);</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-magnetic" data-src="ommy" data-om="spot" style="--om-c:#ff6a3d;--c:#ff6a3d">
+      <div class="bench">
+        <div class="stage" data-id="magnetic" data-mode="self"><button class="d-btn" data-om="magnetic"><span>Pull me</span></button></div>
+        
+      </div>
+      <div class="info">
+        <header><h3>Magnetic button</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
+        <p>The button leans toward the cursor, then springs back to exactly where it sat.</p>
+        <p class="why">Loved on 19 Dec: it sticks to your cursor a little. The pull is measured from the resting spot, so it always lands back in line with its neighbours.</p>
+        <ul class="vals"><li>pull 0.3 of the distance</li><li>label 0.4 of that</li><li>spring back 600 ms</li></ul>
+        <p class="used">Get Jib, Get Daytile, Open the Workshop</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;button class="d-btn" data-om="magnetic"&gt;&lt;span&gt;Pull me&lt;/span&gt;&lt;/button&gt;
+
+/* CSS, from kit.css */
+/* magnetic: kit.js moves the element; this handles the settle */
+[data-om~="magnetic"] { position: relative; transition: transform .16s var(--om-out); will-change: transform; }
+[data-om~="magnetic"]::before { content: ""; position: absolute; inset: -16px; border-radius: inherit; }
+[data-om~="magnetic"] &gt; span { display: inline-block; transition: transform .16s var(--om-out); }
+[data-om~="magnetic"].om-back, [data-om~="magnetic"].om-back &gt; span { transition: transform .6s var(--om-spring); }
+[data-om~="magnetic"]:active { transform: scale(.97); }
+
+// JS, from kit.js
+/* magnetic: pull is measured from where the button rests, so it never chases itself */
+if (fine &amp;&amp; !reduce) all(root, "magnetic").forEach((el) =&gt; {
+  if (!fresh(el, "omMag")) return;
+  const inner = el.querySelector(":scope &gt; span");
+  const pull = +el.dataset.omPull || 0.3;
+  let rest = null;
+  const home = () =&gt; { el.classList.add("om-back"); el.style.transform = ""; if (inner) inner.style.transform = ""; rest = null; };
+  el.addEventListener("pointerenter", () =&gt; {
+    if (el.style.transform) return;
+    const r = el.getBoundingClientRect();
+    rest = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  });
+  el.addEventListener("pointermove", (e) =&gt; {
+    if (!rest) { const r = el.getBoundingClientRect(); rest = { x: r.left + r.width / 2, y: r.top + r.height / 2 }; if (el.style.transform) return; }
+    const dx = e.clientX - rest.x, dy = e.clientY - rest.y;
+    el.classList.remove("om-back");
+    el.style.transform = `translate(${(dx * pull).toFixed(1)}px, ${(dy * pull).toFixed(1)}px)`;
+    if (inner) inner.style.transform = `translate(${(dx * pull * 0.4).toFixed(1)}px, ${(dy * pull * 0.4).toFixed(1)}px)`;
+  });
+  ["pointerleave", "pointercancel", "blur"].forEach((ev) =&gt; el.addEventListener(ev, home));
+  addEventListener("scroll", () =&gt; { if (el.style.transform) home(); }, { passive: true });
+});
+
+/* Easing used above */
+--om-out: cubic-bezier(.23, 1, .32, 1); --om-spring: cubic-bezier(.3, 1.55, .45, 1); --om-sheet: cubic-bezier(.32, .72, 0, 1); --om-tilt: cubic-bezier(.03, .98, .52, .99);</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-spot" data-src="ommy" data-om="spot" style="--om-c:#ff6a3d;--c:#ff6a3d">
+      <div class="bench">
+        <div class="stage" data-id="spot" data-mode="self"><div class="d-card" data-om="spot" style="--om-c:#ffc85c"><b>Move across me</b></div></div>
+        
+      </div>
+      <div class="info">
+        <header><h3>Spotlight</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
+        <p>A soft light follows the cursor round the rim of a card and across its face.</p>
+        <p class="why">Loved on 19 Dec: the spotlight moves with the cursor. Kept on every card.</p>
+        <ul class="vals"><li>260 px rim light</li><li>460 px face light at 14%</li><li>fades in over 500 ms</li></ul>
+        <p class="used">Product panels, game tiles, every card on this page</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-card" data-om="spot" style="--om-c:#ffc85c"&gt;&lt;b&gt;Move across me&lt;/b&gt;&lt;/div&gt;
+
+/* CSS, from kit.css */
+/* spot: a light that follows the cursor round the rim and across the face */
+[data-om~="spot"] { position: relative; --mx: 50%; --my: 50%; --om-c: #8fb6ff; }
+[data-om~="spot"]::before, [data-om~="spot"]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .5s ease; z-index: 3; }
+[data-om~="spot"]::before { padding: 1.5px; background: radial-gradient(260px circle at var(--mx) var(--my), color-mix(in srgb, var(--om-c) 85%, #fff), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+[data-om~="spot"]::after { background: radial-gradient(460px circle at var(--mx) var(--my), color-mix(in srgb, var(--om-c) 14%, transparent), transparent 62%); }
+@media (hover: hover) and (pointer: fine) { [data-om~="spot"]:hover::before, [data-om~="spot"]:hover::after { opacity: 1; } }
+
+// JS, from kit.js
+/* spot */
+if (fine) all(root, "spot").forEach((el) =&gt; {
+  if (!fresh(el, "omSpot")) return;
+  el.addEventListener("pointermove", (e) =&gt; {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+  });
+});
+
+/* Easing used above */
+--om-out: cubic-bezier(.23, 1, .32, 1); --om-spring: cubic-bezier(.3, 1.55, .45, 1); --om-sheet: cubic-bezier(.32, .72, 0, 1); --om-tilt: cubic-bezier(.03, .98, .52, .99);</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-tilt" data-src="ommy" data-om="spot" style="--om-c:#ff6a3d;--c:#ff6a3d">
+      <div class="bench">
+        <div class="stage" data-id="tilt" data-mode="self"><div class="d-card" data-om="tilt" style="--om-c:#6dbb6a"><b>Lean on me</b></div></div>
+        
+      </div>
+      <div class="info">
+        <header><h3>Tilt and glare</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
+        <p>A tile leans toward the cursor and catches a glare, like a card held under a lamp.</p>
+        
+        <ul class="vals"><li>up to 7 degrees</li><li>perspective 900 px</li><li>scale 1.02</li><li>settles in 300 ms</li></ul>
+        <p class="used">The four game tiles</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-card" data-om="tilt" style="--om-c:#6dbb6a"&gt;&lt;b&gt;Lean on me&lt;/b&gt;&lt;/div&gt;
+
+/* CSS, from kit.css */
+/* tilt: leans toward the cursor and catches the light */
+[data-om~="tilt"] { position: relative; transition: transform .3s var(--om-tilt), box-shadow .3s ease; --om-c: #8fb6ff; }
+.om-glare { position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, .26), transparent 46%); opacity: 0; transition: opacity .3s ease; pointer-events: none; z-index: 2; }
+[data-om~="tilt"].om-hot { box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .7), 0 0 0 1px color-mix(in srgb, var(--om-c) 45%, transparent); }
+[data-om~="tilt"].om-hot .om-glare { opacity: 1; }
+[data-om~="tilt"]:active { transform: scale(.97); }
+
+// JS, from kit.js
+/* tilt */
+all(root, "tilt").forEach((el) =&gt; {
+  if (!fresh(el, "omTilt")) return;
+  if (!el.querySelector(":scope &gt; .om-glare")) el.insertAdjacentHTML("beforeend", '&lt;span class="om-glare" aria-hidden="true"&gt;&lt;/span&gt;');
+  if (!fine || reduce) return;
+  const max = +el.dataset.omMax || 7;
+  el.addEventListener("pointermove", (e) =&gt; {
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    el.classList.add("om-hot");
+    el.style.transform = `perspective(900px) rotateX(${((0.5 - py) * 2 * max).toFixed(2)}deg) rotateY(${((px - 0.5) * 2 * max).toFixed(2)}deg) scale(1.02)`;
+    el.style.setProperty("--gx", `${px * 100}%`);
+    el.style.setProperty("--gy", `${py * 100}%`);
+  });
+  el.addEventListener("pointerleave", () =&gt; { el.classList.remove("om-hot"); el.style.transform = ""; });
+});
+
+/* Easing used above */
+--om-out: cubic-bezier(.23, 1, .32, 1); --om-spring: cubic-bezier(.3, 1.55, .45, 1); --om-sheet: cubic-bezier(.32, .72, 0, 1); --om-tilt: cubic-bezier(.03, .98, .52, .99);</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-nudge" data-src="ommy" data-om="spot" style="--om-c:#ff6a3d;--c:#ff6a3d">
+      <div class="bench">
+        <div class="stage" data-id="nudge" data-mode="self"><a class="d-link" data-om="nudge" href="#motion">Plan in your browser<i></i></a></div>
+        
+      </div>
+      <div class="info">
+        <header><h3>Link nudge</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
+        <p>The underline draws in from the left and the arrow takes one step forward.</p>
+        
+        <ul class="vals"><li>280 ms</li><li>arrow moves 4 px</li></ul>
+        <p class="used">App Store and Google Play links</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;a class="d-link" data-om="nudge" href="#motion"&gt;Plan in your browser&lt;i&gt;&lt;/i&gt;&lt;/a&gt;
+
+/* CSS, from kit.css */
+/* nudge: underline draws in, arrow steps forward */
+[data-om~="nudge"] { text-decoration: none; padding-bottom: 2px; background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; transition: background-size .28s var(--om-out); }
+[data-om~="nudge"] &gt; i { display: inline-block; width: 7px; height: 7px; margin-left: 7px; position: relative; top: -1px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); transition: transform .28s var(--om-out); }
+[data-om~="nudge"]:hover, [data-om~="nudge"]:focus-visible { background-size: 100% 1px; }
+[data-om~="nudge"]:hover &gt; i, [data-om~="nudge"]:focus-visible &gt; i { transform: translateX(4px) rotate(45deg); }
+
+/* Easing used above */
+--om-out: cubic-bezier(.23, 1, .32, 1); --om-spring: cubic-bezier(.3, 1.55, .45, 1); --om-sheet: cubic-bezier(.32, .72, 0, 1); --om-tilt: cubic-bezier(.03, .98, .52, .99);</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-rise" data-src="ommy" data-om="spot" style="--om-c:#ff6a3d;--c:#ff6a3d">
+      <div class="bench">
+        <div class="stage" data-id="rise" data-mode="play"><h3 class="d-rise" data-om="rise">Plans you can see.</h3></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Word rise"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
+      </div>
+      <div class="info">
+        <header><h3>Word rise</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
+        <p>A headline climbs out of a mask one word at a time.</p>
+        
+        <ul class="vals"><li>800 ms a word</li><li>70 ms apart</li><li>from 112% below</li></ul>
+        <p class="used">The Ommy Base title, the Workshop title</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;h3 class="d-rise" data-om="rise"&gt;Plans you can see.&lt;/h3&gt;
+
+/* CSS, from kit.css */
+/* rise: words climb out of a mask */
+[data-om~="rise"] .om-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+[data-om~="rise"] .om-w &gt; span { display: inline-block; }
+.om-js [data-om~="rise"] .om-w &gt; span { transform: translateY(112%); }
+.om-js [data-om~="rise"].is-on .om-w &gt; span { transform: none; transition: transform .8s var(--om-out); transition-delay: calc(var(--i) * 70ms); }
+
+// JS, from kit.js
+/* rise: split into words */
+all(root, "rise").forEach((el) =&gt; {
+  if (!fresh(el, "omRise")) return;
+  const words = el.textContent.trim().split(/\s+/);
+  el.setAttribute("aria-label", words.join(" "));
+  el.innerHTML = words.map((w, i) =&gt; `&lt;span class="om-w" aria-hidden="true"&gt;&lt;span style="--i:${i}"&gt;${w}&lt;/span&gt;&lt;/span&gt;`).join(" ");
+});
+
+/* Easing used above */
+--om-out: cubic-bezier(.23, 1, .32, 1); --om-spring: cubic-bezier(.3, 1.55, .45, 1); --om-sheet: cubic-bezier(.32, .72, 0, 1); --om-tilt: cubic-bezier(.03, .98, .52, .99);</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-stagger" data-src="ommy" data-om="spot" style="--om-c:#ff6a3d;--c:#ff6a3d">
+      <div class="bench">
+        <div class="stage" data-id="stagger" data-mode="play"><div class="d-domes" data-om="stagger"><i style="--c:#73aaff"></i><i style="--c:#ffc85c"></i><i style="--c:#6dbb6a"></i><i style="--c:#ffd220"></i><i style="--c:#ff6b52"></i><i style="--c:#ffa24d"></i></div></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Power-up stagger"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
+      </div>
+      <div class="info">
+        <header><h3>Power-up stagger</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
+        <p>A row switches on one after another, like the domes powering up.</p>
+        
+        <ul class="vals"><li>500 ms each</li><li>60 ms apart</li><li>up 10 px from 96%</li></ul>
+        <p class="used">Dome labels on arrival, lists on this page</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-domes" data-om="stagger"&gt;&lt;i style="--c:#73aaff"&gt;&lt;/i&gt;&lt;i style="--c:#ffc85c"&gt;&lt;/i&gt;&lt;i style="--c:#6dbb6a"&gt;&lt;/i&gt;&lt;i style="--c:#ffd220"&gt;&lt;/i&gt;&lt;i style="--c:#ff6b52"&gt;&lt;/i&gt;&lt;i style="--c:#ffa24d"&gt;&lt;/i&gt;&lt;/div&gt;
+
+/* CSS, from kit.css */
+/* stagger: children switch on one after another */
+.om-js [data-om~="stagger"] &gt; * { opacity: 0; transform: translateY(10px) scale(.96); }
+.om-js [data-om~="stagger"].is-on &gt; * { opacity: 1; transform: none; transition: opacity .5s var(--om-out), transform .5s var(--om-out); transition-delay: calc(var(--i, 0) * 60ms); }
+
+// JS, from kit.js
+/* stagger: number the children */
+all(root, "stagger").forEach((el) =&gt; [...el.children].forEach((c, i) =&gt; c.style.setProperty("--i", i)));
+
+/* Easing used above */
+--om-out: cubic-bezier(.23, 1, .32, 1); --om-spring: cubic-bezier(.3, 1.55, .45, 1); --om-sheet: cubic-bezier(.32, .72, 0, 1); --om-tilt: cubic-bezier(.03, .98, .52, .99);
+
+/* CSS */
+.d-domes { display: flex; align-items: flex-end; gap: 8px; }
+.d-domes i { width: 40px; height: 24px; border-radius: 40px 40px 5px 5px; background: linear-gradient(#e8e6df, #9a9890); box-shadow: 0 5px 0 -2px var(--c), 0 8px 18px -4px var(--c); }
+.d-domes i:first-child { width: 58px; height: 34px; }</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-wipe" data-src="ommy" data-om="spot" style="--om-c:#ff6a3d;--c:#ff6a3d">
+      <div class="bench">
+        <div class="stage" data-id="wipe" data-mode="play"><div class="d-wipe" data-om="wipe"><img src="../img/scene-secondyellow.webp" alt="" loading="lazy"></div></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Airlock reveal"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
+      </div>
+      <div class="info">
+        <header><h3>Airlock reveal</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
+        <p>A picture opens from the middle like an airlock while it settles back from a slight zoom.</p>
+        
+        <ul class="vals"><li>clip opens in 800 ms</li><li>picture settles from 114% in 1.2 s</li></ul>
+        <p class="used">Scene pictures</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-wipe" data-om="wipe"&gt;&lt;img src="img/scene-secondyellow.webp" alt=""&gt;&lt;/div&gt;
+
+/* CSS, from kit.css */
+/* wipe: opens from the middle like an airlock */
+.om-js [data-om~="wipe"] { clip-path: inset(0 50% 0 50% round var(--om-r, 12px)); }
+.om-js [data-om~="wipe"] &gt; img { transform: scale(1.14); }
+.om-js [data-om~="wipe"].is-on { clip-path: inset(0 0 0 0 round var(--om-r, 12px)); transition: clip-path .8s var(--om-out); }
+.om-js [data-om~="wipe"].is-on &gt; img { transform: none; transition: transform 1.2s var(--om-out); }
+
+/* Easing used above */
+--om-out: cubic-bezier(.23, 1, .32, 1); --om-spring: cubic-bezier(.3, 1.55, .45, 1); --om-sheet: cubic-bezier(.32, .72, 0, 1); --om-tilt: cubic-bezier(.03, .98, .52, .99);
+
+/* CSS */
+.d-wipe { width: min(300px, 86%); aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; }
+.d-wipe img { width: 100%; height: 100%; object-fit: cover; }</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-pulse" data-src="ommy" data-om="spot" style="--om-c:#ff6a3d;--c:#ff6a3d">
+      <div class="bench">
+        <div class="stage" data-id="pulse" data-mode="self"><button class="d-btn" data-om="pulse press">Radio the base</button></div>
+        
+      </div>
+      <div class="info">
+        <header><h3>Signal ring</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
+        <p>A ring leaves the exact spot you clicked. Feedback that the click landed.</p>
+        
+        <ul class="vals"><li>650 ms</li><li>grows 9x from the click point</li></ul>
+        <p class="used">Send a message, Copy the address</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;button class="d-btn" data-om="pulse press"&gt;Radio the base&lt;/button&gt;
+
+/* CSS, from kit.css */
+/* pulse: a ring leaves the spot you clicked */
+[data-om~="pulse"] { position: relative; overflow: hidden; }
+.om-ring { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; border: 2px solid var(--om-ring, #ff6a3d); pointer-events: none; animation: om-ring .65s var(--om-out) forwards; }
+@keyframes om-ring { from { transform: scale(.2); opacity: 1; } to { transform: scale(9); opacity: 0; } }
+
+// JS, from kit.js
+/* pulse */
+all(root, "pulse").forEach((el) =&gt; {
+  if (!fresh(el, "omPulse")) return;
+  el.addEventListener("click", (e) =&gt; {
+    if (reduce) return;
+    const r = el.getBoundingClientRect(), ring = document.createElement("i");
+    ring.className = "om-ring";
+    ring.style.left = `${(e.clientX || r.left + r.width / 2) - r.left}px`;
+    ring.style.top = `${(e.clientY || r.top + r.height / 2) - r.top}px`;
+    el.appendChild(ring);
+    ring.addEventListener("animationend", () =&gt; ring.remove());
+  });
+});
+
+/* Easing used above */
+--om-out: cubic-bezier(.23, 1, .32, 1); --om-spring: cubic-bezier(.3, 1.55, .45, 1); --om-sheet: cubic-bezier(.32, .72, 0, 1); --om-tilt: cubic-bezier(.03, .98, .52, .99);</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-deck" data-src="ommy" data-om="spot" style="--om-c:#ff6a3d;--c:#ff6a3d">
+      <div class="bench">
+        <div class="stage" data-id="deck" data-mode="self"><div class="d-deck" data-om="deck"><figure><img src="../img/scene-sinbin.webp" alt="" loading="lazy" draggable="false"></figure><figure><img src="../img/scene-speccy.webp" alt="" loading="lazy" draggable="false"></figure><figure><img src="../img/scene-haveago.webp" alt="" loading="lazy" draggable="false"></figure></div></div>
+        
+      </div>
+      <div class="info">
+        <header><h3>Swipe deck</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
+        <p>A strip of screens you can swipe, drag with a mouse, or step with the arrow keys.</p>
+        <p class="why">Asked for on 19 Dec: a phone demo you can click on and scroll through. This is what sits inside every Take a look inside sheet.</p>
+        <ul class="vals"><li>native scroll snap</li><li>drag past 40 px to turn</li><li>fires om:slide with the page number</li></ul>
+        <p class="used">The phone demos for Jib, Daytile and the games</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-deck" data-om="deck"&gt;&lt;figure&gt;&lt;img src="img/scene-sinbin.webp" alt="" draggable="false"&gt;&lt;/figure&gt;&lt;figure&gt;&lt;img src="img/scene-speccy.webp" alt="" draggable="false"&gt;&lt;/figure&gt;&lt;figure&gt;&lt;img src="img/scene-haveago.webp" alt="" draggable="false"&gt;&lt;/figure&gt;&lt;/div&gt;
+
+/* CSS, from kit.css */
+/* deck: swipeable strip of screens (native scroll snap) */
+[data-om~="deck"] { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
+[data-om~="deck"]::-webkit-scrollbar { display: none; }
+[data-om~="deck"] &gt; * { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; scroll-snap-stop: always; }
+[data-om~="deck"].om-drag { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+[data-om~="deck"] img { -webkit-user-drag: none; user-select: none; }
+
+// JS, from kit.js
+/* deck: drag with a mouse, arrow keys, and an "om:slide" event with the current index */
+all(root, "deck").forEach((el) =&gt; {
+  if (!fresh(el, "omDeck")) return;
+  el.tabIndex = 0;
+  let down = false, startX = 0, startL = 0, moved = 0, idx = 0;
+  const go = (i) =&gt; { const n = el.children.length; i = Math.max(0, Math.min(n - 1, i)); el.scrollTo({ left: el.children[i].offsetLeft - el.offsetLeft, behavior: reduce ? "auto" : "smooth" }); };
+  el._omGo = go;
+  el.addEventListener("pointerdown", (e) =&gt; { if (e.pointerType !== "mouse") return; down = true; moved = 0; startX = e.clientX; startL = el.scrollLeft; el.classList.add("om-drag"); el.setPointerCapture(e.pointerId); });
+  el.addEventListener("pointermove", (e) =&gt; { if (!down) return; moved = e.clientX - startX; el.scrollLeft = startL - moved; });
+  const up = () =&gt; { if (!down) return; down = false; el.classList.remove("om-drag"); go(Math.abs(moved) &gt; 40 ? idx + (moved &lt; 0 ? 1 : -1) : idx); };
+  el.addEventListener("pointerup", up);
+  el.addEventListener("pointercancel", up);
+  el.addEventListener("keydown", (e) =&gt; { if (e.key === "ArrowRight") { e.preventDefault(); go(idx + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1); } });
+  let tick = 0;
+  el.addEventListener("scroll", () =&gt; {
+    cancelAnimationFrame(tick);
+    tick = requestAnimationFrame(() =&gt; {
+      const i = Math.round(el.scrollLeft / el.clientWidth);
+      if (i !== idx &amp;&amp; !down) { idx = i; el.dispatchEvent(new CustomEvent("om:slide", { detail: i, bubbles: true })); }
+      else if (down) idx = i;
+    });
+  }, { passive: true });
+});
+
+/* Easing used above */
+--om-out: cubic-bezier(.23, 1, .32, 1); --om-spring: cubic-bezier(.3, 1.55, .45, 1); --om-sheet: cubic-bezier(.32, .72, 0, 1); --om-tilt: cubic-bezier(.03, .98, .52, .99);
+
+/* CSS */
+.d-deck { width: min(300px, 86%); aspect-ratio: 16 / 9; border-radius: 12px; }
+.d-deck figure { margin: 0; }
+.d-deck img { width: 100%; height: 100%; object-fit: cover; }</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-compare" data-src="ommy" data-om="spot" style="--om-c:#ff6a3d;--c:#ff6a3d">
+      <div class="bench">
+        <div class="stage" data-id="compare" data-mode="self"><div class="d-compare" data-om="compare"><img src="../img/lab-finished.webp" alt="" loading="lazy"><img src="../img/lab-blockin.webp" alt="" loading="lazy"><input type="range" min="0" max="100" value="50" aria-label="Compare the block-in with the finished art"></div></div>
+        
+      </div>
+      <div class="info">
+        <header><h3>Compare slider</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
+        <p>Two pictures under one handle. Here: the Blender block-in against the finished base.</p>
+        
+        <ul class="vals"><li>follows the finger exactly, no easing</li></ul>
+        <p class="used">The overhaul pitch; Jib's Visualise uses the same idea</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-compare" data-om="compare"&gt;&lt;img src="img/lab-finished.webp" alt=""&gt;&lt;img src="img/lab-blockin.webp" alt=""&gt;&lt;input type="range" min="0" max="100" value="50" aria-label="Compare the block-in with the finished art"&gt;&lt;/div&gt;
+
+/* CSS, from kit.css */
+/* compare: before and after under one handle */
+[data-om~="compare"] { position: relative; overflow: hidden; user-select: none; --pos: 50%; }
+[data-om~="compare"] &gt; img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+[data-om~="compare"] &gt; img + img { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+[data-om~="compare"] &gt; input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.om-bar { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+.om-bar::after { content: ""; position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, .45); }
+
+// JS, from kit.js
+/* compare */
+all(root, "compare").forEach((el) =&gt; {
+  if (!fresh(el, "omCmp")) return;
+  const input = el.querySelector("input");
+  if (!el.querySelector(".om-bar")) el.insertAdjacentHTML("beforeend", '&lt;span class="om-bar" aria-hidden="true"&gt;&lt;/span&gt;');
+  const set = () =&gt; el.style.setProperty("--pos", input.value + "%");
+  input.addEventListener("input", set);
+  set();
+});
+
+/* Easing used above */
+--om-out: cubic-bezier(.23, 1, .32, 1); --om-spring: cubic-bezier(.3, 1.55, .45, 1); --om-sheet: cubic-bezier(.32, .72, 0, 1); --om-tilt: cubic-bezier(.03, .98, .52, .99);
+
+/* CSS */
+.d-compare { width: min(320px, 90%); aspect-ratio: 16 / 9; border-radius: 12px; }</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-scramble" data-src="ommy" data-om="spot" style="--om-c:#ff6a3d;--c:#ff6a3d">
+      <div class="bench">
+        <div class="stage" data-id="scramble" data-mode="play"><span class="d-mono" data-om="scramble">LAT 0.67 N  LON 23.47 E</span></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Readout scramble"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
+      </div>
+      <div class="info">
+        <header><h3>Readout scramble</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
+        <p>A readout settles letter by letter out of noise, like an instrument finding its signal.</p>
+        
+        <ul class="vals"><li>900 ms</li><li>left to right</li></ul>
+        <p class="used">The coordinates on the Ommy Base hero</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;span class="d-mono" data-om="scramble"&gt;LAT 0.67 N  LON 23.47 E&lt;/span&gt;
+
+// JS, from kit.js
+/* scramble */
+const glyphs = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789";
+all(root, "scramble").forEach((el) =&gt; {
+  if (!fresh(el, "omScr")) return;
+  const text = el.dataset.omText || el.textContent;
+  el.setAttribute("aria-label", text);
+  let raf = 0;
+  el._omRun = () =&gt; {
+    if (reduce) return;
+    cancelAnimationFrame(raf);
+    const t0 = performance.now(), dur = +el.dataset.omMs || 900;
+    const step = (now) =&gt; {
+      const p = Math.min((now - t0) / dur, 1), done = Math.floor(p * text.length);
+      let out = "";
+      for (let i = 0; i &lt; text.length; i++) out += i &lt; done || text[i] === " " ? text[i] : glyphs[(Math.random() * glyphs.length) | 0];
+      el.textContent = out;
+      if (p &lt; 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  };
+  el.addEventListener("pointerenter", el._omRun);
+});
+
+/* Easing used above */
+--om-out: cubic-bezier(.23, 1, .32, 1); --om-spring: cubic-bezier(.3, 1.55, .45, 1); --om-sheet: cubic-bezier(.32, .72, 0, 1); --om-tilt: cubic-bezier(.03, .98, .52, .99);</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-morph" data-src="ommy" data-om="spot" style="--om-c:#ff6a3d;--c:#ff6a3d">
+      <div class="bench">
+        <div class="stage" data-id="morph" data-mode="self"><div class="d-morph"><button class="d-morph-s" aria-label="Open"><img src="../img/scene-speccy.webp" alt="" loading="lazy"></button><button class="d-morph-b" hidden aria-label="Close"><img src="../img/scene-speccy.webp" alt="" loading="lazy"><b>Speccy</b></button></div></div>
+        
+      </div>
+      <div class="info">
+        <header><h3>Shared element morph</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
+        <p>The thing you tapped becomes the thing that opens. The picture travels and grows into the card.</p>
+        <p class="why">Asked for on 19 Dec: use shared element, so the picture moves and morphs into the next tile.</p>
+        <ul class="vals"><li>500 ms</li><li>sheet curve (.32, .72, 0, 1)</li><li>falls back to a quick pop where the browser can't do it</li></ul>
+        <p class="used">Game tiles into their sheet, panels into the phone demo</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-morph"&gt;&lt;button class="d-morph-s" aria-label="Open"&gt;&lt;img src="img/scene-speccy.webp" alt=""&gt;&lt;/button&gt;&lt;button class="d-morph-b" hidden aria-label="Close"&gt;&lt;img src="img/scene-speccy.webp" alt=""&gt;&lt;b&gt;Speccy&lt;/b&gt;&lt;/button&gt;&lt;/div&gt;
+
+/* CSS, from kit.css */
+/* morph: timing for shared element moves (kit.js Om.morph) */
+::view-transition-group(om-a), ::view-transition-group(om-b) { animation-duration: .5s; animation-timing-function: var(--om-sheet); }
+::view-transition-old(om-a), ::view-transition-new(om-a), ::view-transition-old(om-b), ::view-transition-new(om-b) { height: 100%; object-fit: cover; }
+.om-pop { animation: om-pop .35s var(--om-sheet); }
+@keyframes om-pop { from { opacity: 0; transform: scale(.94); } }
+
+// JS, from kit.js
+/* morph: shared element move. pairs = [[fromEl, toEl], ...] (max two), change() swaps the DOM. */
+const morph = (pairs, change) =&gt; {
+  const names = ["om-a", "om-b"];
+  const live = pairs.filter(([a, b]) =&gt; a &amp;&amp; b).slice(0, 2);
+  if (!document.startViewTransition || reduce) { change(); live.forEach(([, b]) =&gt; { b.classList.add("om-pop"); b.addEventListener("animationend", () =&gt; b.classList.remove("om-pop"), { once: true }); }); return Promise.resolve(); }
+  live.forEach(([a], i) =&gt; (a.style.viewTransitionName = names[i]));
+  const t = document.startViewTransition(() =&gt; {
+    live.forEach(([a, b], i) =&gt; { a.style.viewTransitionName = ""; b.style.viewTransitionName = names[i]; });
+    change();
+  });
+  const clear = () =&gt; live.forEach(([, b]) =&gt; (b.style.viewTransitionName = ""));
+  return t.finished.then(clear, clear);
+};
+
+/* Easing used above */
+--om-out: cubic-bezier(.23, 1, .32, 1); --om-spring: cubic-bezier(.3, 1.55, .45, 1); --om-sheet: cubic-bezier(.32, .72, 0, 1); --om-tilt: cubic-bezier(.03, .98, .52, .99);
+
+/* CSS */
+.d-morph { position: relative; width: min(320px, 90%); aspect-ratio: 16 / 9; }
+.d-morph button { all: unset; cursor: pointer; overflow: hidden; display: block; }
+.d-morph .d-morph-s { position: absolute; left: 0; bottom: 0; width: 84px; height: 60px; border-radius: 10px; }
+.d-morph .d-morph-b { position: absolute; inset: 0; border-radius: 14px; }
+.d-morph .d-morph-b[hidden], .d-morph .d-morph-s[hidden] { display: none; }
+.d-morph img { width: 100%; height: 100%; object-fit: cover; }
+.d-morph-b b { position: absolute; left: 14px; bottom: 10px; font: 600 1rem var(--head); text-shadow: 0 2px 12px #000; }
+
+// JS
+const demo = (stage) =&gt; {
+  const small = stage.querySelector(".d-morph-s"), big = stage.querySelector(".d-morph-b");
+  small.onclick = () =&gt; Om.morph([[small, big]], () =&gt; { small.hidden = true; big.hidden = false; });
+  big.onclick = () =&gt; Om.morph([[big, small]], () =&gt; { big.hidden = true; small.hidden = false; });
+};
+demo(document.querySelector(".stage"));</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-camera" data-src="ommy" data-om="spot" style="--om-c:#ff6a3d;--c:#ff6a3d">
+      <div class="bench">
+        <div class="stage" data-id="camera" data-mode="self"><div class="d-cam"><img src="../img/hero-1600.webp" alt="" loading="lazy"></div><input class="d-range" type="range" min="0" max="100" value="0" aria-label="Scroll the camera"></div>
+        
+      </div>
+      <div class="info">
+        <header><h3>Scroll camera</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
+        <p>The whole site is one picture and scrolling flies a camera through it. Drag the slider: it is the scroll bar.</p>
+        <p class="why">Asked for on 19 Dec after igloo.inc: scrolling should change the place you are in, not just move a page.</p>
+        <ul class="vals"><li>zoom blended in log space</li><li>position eased in and out</li><li>scroll smoothed by 0.16 a frame</li><li>a small pull-back mid flight</li></ul>
+        <p class="used">The Ommy Base home page, top to bottom</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-cam"&gt;&lt;img src="img/hero-1600.webp" alt=""&gt;&lt;/div&gt;&lt;input class="d-range" type="range" min="0" max="100" value="0" aria-label="Scroll the camera"&gt;
+
+/* CSS */
+.d-cam { width: min(320px, 90%); aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; }
+.d-cam img { width: 100%; height: 100%; object-fit: cover; transform-origin: 0 0; will-change: transform; }
+
+// JS
+const demo = (stage) =&gt; {
+  const box = stage.querySelector(".d-cam"), img = box.querySelector("img"), range = stage.querySelector("input");
+  const A = { fx: 0.5, fy: 0.5, z: 1 }, B = { fx: 0.264, fy: 0.615, z: 3.6 };   // wide shot, then Jib's dome
+  const set = () =&gt; {
+    const t = range.value / 100, e = t &lt; 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const z = Math.exp(Math.log(A.z) + (Math.log(B.z) - Math.log(A.z)) * e);
+    const w = box.clientWidth, h = box.clientHeight;
+    const x = Math.min(0, Math.max(w - w * z, w / 2 - (A.fx + (B.fx - A.fx) * e) * w * z));
+    const y = Math.min(0, Math.max(h - h * z, h / 2 - (A.fy + (B.fy - A.fy) * e) * h * z));
+    img.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) scale(" + z.toFixed(3) + ")";
+  };
+  range.addEventListener("input", set);
+};
+demo(document.querySelector(".stage"));</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-callout" data-src="ommy" data-om="spot" style="--om-c:#ff6a3d;--c:#ff6a3d">
+      <div class="bench">
+        <div class="stage" data-id="callout" data-mode="self"><a class="d-call" href="#motion"><span class="d-call-tag"><b>Daytile</b><em>Travel planner</em></span><i></i></a></div>
+        
+      </div>
+      <div class="info">
+        <header><h3>Dome label</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
+        <p>A small name tag on a hairline. On hover it opens to show the icon and what the thing is, and the dome lights up.</p>
+        <p class="why">Replaced the row of pill chips on 19 Dec. The picture itself is now the menu.</p>
+        <ul class="vals"><li>opens in 300 ms</li><li>lifts 4 px</li><li>glow in the product's colour</li></ul>
+        <p class="used">The six domes on the Ommy Base hero</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;a class="d-call" href="#motion"&gt;&lt;span class="d-call-tag"&gt;&lt;b&gt;Daytile&lt;/b&gt;&lt;em&gt;Travel planner&lt;/em&gt;&lt;/span&gt;&lt;i&gt;&lt;/i&gt;&lt;/a&gt;
+
+/* CSS */
+.d-call { position: relative; display: grid; justify-items: center; text-decoration: none; padding-top: 6px; }
+.d-call-tag { display: grid; padding: 6px 12px; border-radius: 10px; background: rgba(7, 10, 20, .8); border: 1px solid rgba(255, 255, 255, .16); text-align: left; transition: transform .3s var(--om-out), border-color .2s ease, padding .3s var(--om-out); }
+.d-call-tag b { font: 600 .78rem/1.25 var(--head); }
+.d-call-tag em { font-style: normal; font-size: .76rem; line-height: 1.25; color: #ffc85c; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .3s var(--om-out), opacity .2s ease; }
+.d-call::before { content: ""; order: 2; width: 1px; height: 22px; background: linear-gradient(#ffc85c, transparent); }
+.d-call i { order: 3; width: 86px; height: 46px; border-radius: 86px 86px 6px 6px; background: linear-gradient(#e8e6df, #8d8b84); transition: box-shadow .3s ease; box-shadow: 0 5px 0 -2px #ffc85c; }
+.d-call:hover .d-call-tag, .d-call:focus-visible .d-call-tag { transform: translateY(-4px); border-color: #ffc85c; padding: 8px 14px; }
+.d-call:hover em, .d-call:focus-visible em { max-height: 1.4em; opacity: 1; }
+.d-call:hover i, .d-call:focus-visible i { box-shadow: 0 5px 0 -2px #ffc85c, 0 0 44px 6px rgba(255, 200, 92, .55); }</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-beacon" data-src="ommy" data-om="spot" style="--om-c:#ff6a3d;--c:#ff6a3d">
+      <div class="bench">
+        <div class="stage" data-id="beacon" data-mode="self"><span class="d-beacon"></span></div>
+        
+      </div>
+      <div class="info">
+        <header><h3>Beacon burst</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
+        <p>The mast light blinks twice, then rests. Nothing on the site moves non-stop.</p>
+        <p class="why">The house rule since Jib, 13 Nov: bursts, never loops.</p>
+        <ul class="vals"><li>two blinks at the start of a 6.5 s cycle, dark for the rest</li></ul>
+        <p class="used">The radio mast on Ommy Base</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;span class="d-beacon"&gt;&lt;/span&gt;
+
+/* CSS */
+.d-beacon { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle, #fff 0 18%, #ff9a5c 30%, rgba(255, 106, 61, .55) 48%, transparent 70%); animation: d-blink 6.5s linear infinite; }
+@keyframes d-blink { 0%, 4%, 8%, 12%, 100% { opacity: .2; transform: scale(1); } 2%, 10% { opacity: 1; transform: scale(2.6); } }</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-jib-press" data-src="jib" data-om="spot" style="--om-c:#73aaff;--c:#73aaff">
+      <div class="bench">
+        <div class="stage" data-id="jib-press" data-mode="self"><button class="d-btn d-jpress">Hold, then let go</button></div>
+        
+      </div>
+      <div class="info">
+        <header><h3>Press feel</h3><span class="src" style="--c:#73aaff">Jib</span></header>
+        <p>Whatever you touch sinks a hair and springs back just past its size. It stands in for a buzz.</p>
+        <p class="why">Decided 15 Nov, for everything: it almost feels like going over something. Haptics were removed in its favour.</p>
+        <ul class="vals"><li>sinks 4% in 90 ms</li><li>release on a spring, stiffness 620, damping ratio 0.42</li></ul>
+        <p class="used">Every tappable thing in Jib</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;button class="d-btn d-jpress"&gt;Hold, then let go&lt;/button&gt;
+
+/* CSS */
+.d-jpress { transition: transform .5s cubic-bezier(.3, 1.9, .5, 1); }
+.d-jpress:active { transform: scale(.96); transition: transform 90ms ease-out; }</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-jelly" data-src="jib" data-om="spot" style="--om-c:#73aaff;--c:#73aaff">
+      <div class="bench">
+        <div class="stage" data-id="jelly" data-mode="play"><button class="d-jelly" aria-label="Play the jelly icon"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Jelly icon"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
+      </div>
+      <div class="info">
+        <header><h3>Jelly icon</h3><span class="src" style="--c:#73aaff">Jib</span></header>
+        <p>A tapped icon squashes, hops up stretched tall, then wobbles to rest, less each time.</p>
+        
+        <ul class="vals"><li>760 ms</li><li>wobble = e^(-5.2t) x cos(2 pi 2.6 t)</li><li>width +20%, height -24%</li><li>6 px hop</li></ul>
+        <p class="used">Jib's bottom bar icons</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;button class="d-jelly" aria-label="Play the jelly icon"&gt;&lt;svg viewBox="0 0 24 24" width="30" height="30"&gt;&lt;path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/&gt;&lt;/svg&gt;&lt;/button&gt;
+
+/* CSS */
+.d-jelly { all: unset; cursor: pointer; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; color: #73aaff; background: rgba(115, 170, 255, .12); transform-origin: 50% 100%; }
+
+// JS
+const demo = (stage) =&gt; {
+  const icon = stage.querySelector(".d-jelly");
+  const frames = Array.from({ length: 41 }, (_, i) =&gt; {
+    const t = i / 40, ramp = Math.min(t / 0.09, 1);
+    const wobble = ramp * Math.exp(-5.2 * t) * Math.cos(2 * Math.PI * 2.6 * t);
+    const hop = t &gt; 0.1 &amp;&amp; t &lt; 0.42 ? Math.sin(Math.PI * (t - 0.1) / 0.32) : 0;
+    return { transform: "translateY(" + (-6 * hop).toFixed(2) + "px) scale(" + (1 + 0.2 * wobble).toFixed(3) + "," + (1 - 0.24 * wobble).toFixed(3) + ")" };
+  });
+  stage._run = () =&gt; icon.animate(frames, { duration: 760, easing: "linear" });
+  icon.onclick = (e) =&gt; { e.stopPropagation(); stage._run(); };
+};
+demo(document.querySelector(".stage"));</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-tickoff" data-src="jib" data-om="spot" style="--om-c:#73aaff;--c:#73aaff">
+      <div class="bench">
+        <div class="stage" data-id="tickoff" data-mode="play"><div class="d-tick"><svg viewBox="0 0 230 60" aria-hidden="true"><rect x="1.5" y="1.5" width="227" height="57" rx="12" pathLength="100"/></svg><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></span><b>Fix the gate latch</b></div></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Tick-off line"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
+      </div>
+      <div class="info">
+        <header><h3>Tick-off line</h3><span class="src" style="--c:#73aaff">Jib</span></header>
+        <p>Ticking a job off runs a green line once round the tile until it meets itself, then the tick draws.</p>
+        <p class="why">Decided 15 Nov: every reward should feel like a light coming on in a house. No confetti.</p>
+        <ul class="vals"><li>1000 ms</li><li>line 0 to 58%</li><li>fades to 70%</li><li>tick draws 72 to 94%</li></ul>
+        <p class="used">Jib's Home tiles, the Sorted button, plan rows</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-tick"&gt;&lt;svg viewBox="0 0 230 60" aria-hidden="true"&gt;&lt;rect x="1.5" y="1.5" width="227" height="57" rx="12" pathLength="100"/&gt;&lt;/svg&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;b&gt;Fix the gate latch&lt;/b&gt;&lt;/div&gt;
+
+/* CSS */
+.d-tick { position: relative; display: flex; align-items: center; gap: 12px; width: 230px; height: 60px; padding: 0 16px; border-radius: 12px; background: rgba(115, 170, 255, .12); font-size: .95rem; }
+.d-tick &gt; svg { position: absolute; inset: 0; fill: none; stroke: #5fd08a; stroke-width: 2.5; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.d-tick span { width: 24px; height: 24px; border-radius: 7px; background: rgba(255, 255, 255, .14); }
+.d-tick span path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.go .d-tick &gt; svg { animation: d-line 1s both; }
+.go .d-tick span { animation: d-boxon 1s both; }
+.go .d-tick span path { animation: d-draw 1s both; }
+@keyframes d-line { 0% { stroke-dashoffset: 100; opacity: 1; animation-timing-function: cubic-bezier(.65, 0, .35, 1); } 58% { stroke-dashoffset: 0; opacity: 1; } 70%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes d-draw { 0%, 72% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.33, 1, .68, 1); } 94%, 100% { stroke-dashoffset: 0; } }
+@keyframes d-boxon { 0%, 70% { background: rgba(255, 255, 255, .14); } 82%, 100% { background: #2fa866; } }
+/* .go is added to a parent to play it; remove and re-add to replay. */</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-sorted" data-src="jib" data-om="spot" style="--om-c:#73aaff;--c:#73aaff">
+      <div class="bench">
+        <div class="stage" data-id="sorted" data-mode="play"><div class="d-sorted"><i></i><i></i><i></i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 25l8 8 15-17" pathLength="1"/></svg></div></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play The big tick"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
+      </div>
+      <div class="info">
+        <header><h3>The big tick</h3><span class="src" style="--c:#73aaff">Jib</span></header>
+        <p>A glass disc lands, the tick writes itself left to right, and rings go out like a pebble in water.</p>
+        <p class="why">Decided 15 Nov: really good. Stock ticks were rejected as lame the day before.</p>
+        <ul class="vals"><li>1900 ms in the app</li><li>tick starts at 14% and takes 30%</li><li>rings 0.07 apart</li></ul>
+        <p class="used">Jib, when a job is sorted</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-sorted"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;svg viewBox="0 0 48 48" aria-hidden="true"&gt;&lt;path d="M13 25l8 8 15-17" pathLength="1"/&gt;&lt;/svg&gt;&lt;/div&gt;
+
+/* CSS */
+.d-sorted { position: relative; width: 84px; height: 84px; border-radius: 50%; background: rgba(115, 170, 255, .18); box-shadow: inset 0 0 0 2px #73aaff; display: grid; place-items: center; }
+.d-sorted svg { width: 48px; height: 48px; }
+.d-sorted path { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.d-sorted i { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid #73aaff; opacity: 0; }
+.go .d-sorted { animation: d-land 1.9s both; }
+.go .d-sorted path { animation: d-write 1.9s both; }
+.go .d-sorted i { animation: d-pebble 1.1s cubic-bezier(.23, 1, .32, 1) .3s both; }
+.go .d-sorted i:nth-child(2) { animation-delay: .43s; }
+.go .d-sorted i:nth-child(3) { animation-delay: .56s; }
+@keyframes d-land { 0% { transform: scale(.6); opacity: 0; } 10% { transform: scale(1.06); opacity: 1; } 16%, 100% { transform: none; opacity: 1; } }
+@keyframes d-write { 0%, 14% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.33, 1, .68, 1); } 44%, 100% { stroke-dashoffset: 0; } }
+@keyframes d-pebble { from { transform: scale(1); opacity: .8; } to { transform: scale(2.3); opacity: 0; } }
+/* .go is added to a parent to play it; remove and re-add to replay. */</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-bounce" data-src="jib" data-om="spot" style="--om-c:#73aaff;--c:#73aaff">
+      <div class="bench">
+        <div class="stage" data-id="bounce" data-mode="play"><span class="d-link d-bounce">Got a code?</span></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play One small bounce"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
+      </div>
+      <div class="info">
+        <header><h3>One small bounce</h3><span class="src" style="--c:#73aaff">Jib</span></header>
+        <p>A quiet link hops once, a moment after the screen settles, to say it is there. Then it stays still.</p>
+        <p class="why">Decided 14 Nov: the bounce on Got a code? is loved.</p>
+        <ul class="vals"><li>900 ms</li><li>after a 1300 ms wait</li><li>5 px high, fading</li></ul>
+        <p class="used">Jib's paywall and Settings code links</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;span class="d-link d-bounce"&gt;Got a code?&lt;/span&gt;
+
+/* CSS */
+.go .d-bounce { display: inline-block; animation: d-bounce .9s ease-in-out .4s both; }
+@keyframes d-bounce { 0%, 50%, 100% { transform: none; } 25% { transform: translateY(-5px); } 75% { transform: translateY(-1.6px); } }
+/* .go is added to a parent to play it; remove and re-add to replay. */</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-glide" data-src="jib" data-om="spot" style="--om-c:#73aaff;--c:#73aaff">
+      <div class="bench">
+        <div class="stage" data-id="glide" data-mode="self"><div class="d-glide"><i></i><button>Photo</button><button>Glass</button><button>Compact</button></div></div>
+        
+      </div>
+      <div class="info">
+        <header><h3>Gliding outline</h3><span class="src" style="--c:#73aaff">Jib</span></header>
+        <p>The only marker is a glowing outline that glides and stretches to the choice you pick.</p>
+        
+        <ul class="vals"><li>position 300 ms ease-out</li><li>stretch 460 ms ease-in-out</li></ul>
+        <p class="used">Jib's Settings choices</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-glide"&gt;&lt;i&gt;&lt;/i&gt;&lt;button&gt;Photo&lt;/button&gt;&lt;button&gt;Glass&lt;/button&gt;&lt;button&gt;Compact&lt;/button&gt;&lt;/div&gt;
+
+/* CSS */
+.d-glide { position: relative; display: flex; padding: 4px; border-radius: 14px; background: rgba(255, 255, 255, .06); }
+.d-glide button { all: unset; cursor: pointer; padding: 9px 16px; font-size: .9rem; position: relative; }
+.d-glide i { position: absolute; top: 4px; bottom: 4px; left: 4px; width: 60px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px #73aaff, 0 0 16px -2px rgba(115, 170, 255, .7); transition: left .3s cubic-bezier(.33, 1, .68, 1), width .46s cubic-bezier(.65, 0, .35, 1); }
+
+// JS
+const demo = (stage) =&gt; {
+  const mark = stage.querySelector(".d-glide i"), buttons = [...stage.querySelectorAll(".d-glide button")];
+  const pick = (b) =&gt; { mark.style.left = b.offsetLeft + "px"; mark.style.width = b.offsetWidth + "px"; };
+  buttons.forEach((b) =&gt; (b.onclick = () =&gt; pick(b)));
+  pick(buttons[0]);
+};
+demo(document.querySelector(".stage"));</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-fan" data-src="jib" data-om="spot" style="--om-c:#73aaff;--c:#73aaff">
+      <div class="bench">
+        <div class="stage" data-id="fan" data-mode="toggle"><div class="d-fan"><span style="--i:0;--x:-96px;--y:-34px">Say</span><span style="--i:1;--x:-34px;--y:-58px">Snap</span><span style="--i:2;--x:34px;--y:-58px">See</span><span style="--i:3;--x:96px;--y:-34px">Plan</span><b>AI</b></div></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Fan out"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Open and close</button>
+      </div>
+      <div class="info">
+        <header><h3>Fan out</h3><span class="src" style="--c:#73aaff">Jib</span></header>
+        <p>Four actions fan out of one button in a shallow arc, one after another, and fold back a touch slower.</p>
+        
+        <ul class="vals"><li>out 360 ms, back 420 ms</li><li>each starts 0.12 of the way after the last</li><li>overshoot on the way out</li></ul>
+        <p class="used">Jib's AI button: Say, Snap, Visualise, Plan</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-fan"&gt;&lt;span style="--i:0;--x:-96px;--y:-34px"&gt;Say&lt;/span&gt;&lt;span style="--i:1;--x:-34px;--y:-58px"&gt;Snap&lt;/span&gt;&lt;span style="--i:2;--x:34px;--y:-58px"&gt;See&lt;/span&gt;&lt;span style="--i:3;--x:96px;--y:-34px"&gt;Plan&lt;/span&gt;&lt;b&gt;AI&lt;/b&gt;&lt;/div&gt;
+
+/* CSS */
+.d-fan { position: relative; display: grid; place-items: center; margin-top: 60px; }
+.d-fan b { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #ff38d1, #8a4bff 60%, #4f8bff); font: 600 .85rem var(--head); cursor: pointer; }
+.d-fan span { position: absolute; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: rgba(255, 255, 255, .1); font-size: .74rem; opacity: 0; transform: scale(.2); transition: transform .27s cubic-bezier(.32, 0, .67, 0), opacity .2s ease; transition-delay: calc((3 - var(--i)) * 50ms); }
+.go .d-fan span { opacity: 1; transform: translate(var(--x), var(--y)) scale(1); transition: transform .23s cubic-bezier(.34, 1.56, .64, 1), opacity .15s ease; transition-delay: calc(var(--i) * 43ms); }
+/* .go is added to a parent to play it; remove and re-add to replay. */</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-bead" data-src="jib" data-om="spot" style="--om-c:#73aaff;--c:#73aaff">
+      <div class="bench">
+        <div class="stage" data-id="bead" data-mode="self"><div class="d-bead"><i></i><span></span><span></span><span></span><span></span><b></b></div><button class="d-mini">Next step</button></div>
+        
+      </div>
+      <div class="info">
+        <header><h3>Bead line</h3><span class="src" style="--c:#73aaff">Jib</span></header>
+        <p>Progress as a line with a stop per step. A bead runs to the next stop, which ripples. Finished stops turn green for good.</p>
+        <p class="why">A senior design rule from 15 Nov: show progress as a bead line.</p>
+        <ul class="vals"><li>run 700 ms plus 1300 ms per step travelled</li><li>ripple 1700 ms</li></ul>
+        <p class="used">Jib's plan screen</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-bead"&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;b&gt;&lt;/b&gt;&lt;/div&gt;&lt;button class="d-mini"&gt;Next step&lt;/button&gt;
+
+/* CSS */
+.d-bead { position: relative; width: min(260px, 80%); height: 28px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.d-bead i { position: absolute; left: 6px; right: 6px; top: 50%; height: 2px; margin-top: -1px; background: #73aaff; opacity: .5; }
+.d-bead span { position: relative; width: 12px; height: 12px; border-radius: 50%; background: #1b2540; box-shadow: inset 0 0 0 2px #73aaff; transition: background .3s ease, box-shadow .3s ease; }
+.d-bead span.done { background: #2fa866; box-shadow: inset 0 0 0 2px #5fd08a; }
+.d-bead span.now::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 1.5px solid #73aaff; animation: d-ripple 1.7s cubic-bezier(.23, 1, .32, 1) .7s 2 both; }
+.d-bead b { position: absolute; left: 0; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(115, 170, 255, .45); transition: left .7s cubic-bezier(.65, 0, .35, 1); }
+@keyframes d-ripple { from { transform: scale(1); opacity: .9; } to { transform: scale(3); opacity: 0; } }
+
+// JS
+const demo = (stage) =&gt; {
+  const stops = [...stage.querySelectorAll(".d-bead span")], bead = stage.querySelector(".d-bead b");
+  let at = 0;
+  const paint = () =&gt; {
+    bead.style.left = "calc(" + (at / (stops.length - 1)) * 100 + "% - " + (at / (stops.length - 1)) * 12 + "px)";
+    stops.forEach((s, i) =&gt; { s.classList.toggle("done", i &lt; at); s.classList.toggle("now", i === at); });
+  };
+  stage.querySelector(".d-mini").onclick = () =&gt; { at = (at + 1) % stops.length; paint(); };
+  paint();
+};
+demo(document.querySelector(".stage"));</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-hinge" data-src="jib" data-om="spot" style="--om-c:#73aaff;--c:#73aaff">
+      <div class="bench">
+        <div class="stage" data-id="hinge" data-mode="toggle"><div class="d-hinge"><button aria-label="Options">•••</button><div><span>Make a fresh plan</span><span>Change what you're after</span><span>Remove plan</span></div></div></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Swing hinge menu"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Open and close</button>
+      </div>
+      <div class="info">
+        <header><h3>Swing hinge menu</h3><span class="src" style="--c:#73aaff">Jib</span></header>
+        <p>A panel swings down from a hinge under the dots and settles with a sway. It folds back up quickly.</p>
+        
+        <ul class="vals"><li>900 ms in on an elastic curve from about 60 degrees</li><li>fades in over the first 18%</li></ul>
+        <p class="used">Jib's plan options menu</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-hinge"&gt;&lt;button aria-label="Options"&gt;•••&lt;/button&gt;&lt;div&gt;&lt;span&gt;Make a fresh plan&lt;/span&gt;&lt;span&gt;Change what you're after&lt;/span&gt;&lt;span&gt;Remove plan&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+
+/* CSS */
+.d-hinge { position: relative; width: 220px; height: 150px; }
+.d-hinge button { all: unset; cursor: pointer; position: absolute; right: 0; top: 0; padding: 2px 10px; border-radius: 10px; background: rgba(255, 255, 255, .1); letter-spacing: 2px; }
+.d-hinge div { position: absolute; right: 0; top: 32px; display: grid; gap: 2px; padding: 8px; border-radius: 14px; background: rgba(12, 18, 34, .92); box-shadow: 0 16px 34px -12px #000, inset 0 0 0 1px rgba(255, 255, 255, .1); transform-origin: calc(100% - 16px) -8px; transform: rotate(52deg); opacity: 0; transition: transform .25s ease-in, opacity .2s ease-in; }
+.d-hinge span { padding: 6px 12px; font-size: .86rem; white-space: nowrap; }
+.go .d-hinge div { opacity: 1; transform: none; animation: d-swing .9s both; transition: none; }
+@keyframes d-swing { 0% { transform: rotate(60deg); opacity: 0; } 18% { opacity: 1; } 36% { transform: rotate(-10deg); } 56% { transform: rotate(5deg); } 74% { transform: rotate(-2deg); } 100% { transform: rotate(0); opacity: 1; } }
+/* .go is added to a parent to play it; remove and re-add to replay. */</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-dissolve" data-src="jib" data-om="spot" style="--om-c:#73aaff;--c:#73aaff">
+      <div class="bench">
+        <div class="stage" data-id="dissolve" data-mode="toggle"><div class="d-screens"><div class="d-scr a"><b>Home</b><i></i><i></i><i></i></div><div class="d-scr b"><b>Fix the gate latch</b><i></i><i></i></div></div></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Blur dissolve"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Open and close</button>
+      </div>
+      <div class="info">
+        <header><h3>Blur dissolve</h3><span class="src" style="--c:#73aaff">Jib</span></header>
+        <p>The old screen blurs and dims away while the new one sharpens into focus.</p>
+        
+        <ul class="vals"><li>in 420 ms, out 340 ms</li><li>ease-out</li><li>blur up to 14</li><li>blur switches off once settled</li></ul>
+        <p class="used">Jib: opening a job, Settings, the AI screens</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-screens"&gt;&lt;div class="d-scr a"&gt;&lt;b&gt;Home&lt;/b&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class="d-scr b"&gt;&lt;b&gt;Fix the gate latch&lt;/b&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+
+/* CSS */
+.d-screens { position: relative; width: 150px; height: 170px; cursor: pointer; }
+.d-scr { position: absolute; inset: 0; display: grid; align-content: start; gap: 8px; padding: 14px; border-radius: 18px; background: #0c1426; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); transition: filter .42s cubic-bezier(.33, 1, .68, 1), opacity .42s cubic-bezier(.33, 1, .68, 1); }
+.d-scr b { font: 600 .8rem var(--head); }
+.d-scr i { height: 30px; border-radius: 9px; background: rgba(115, 170, 255, .16); }
+.d-scr.b { background: #10203c; filter: blur(14px); opacity: 0; }
+.d-scr.b i { height: 46px; }
+.go .d-scr.a { filter: blur(14px); opacity: 0; }
+.go .d-scr.b { filter: blur(0); opacity: 1; }
+/* .go is added to a parent to play it; remove and re-add to replay. */</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-doors" data-src="jib" data-om="spot" style="--om-c:#73aaff;--c:#73aaff">
+      <div class="bench">
+        <div class="stage" data-id="doors" data-mode="toggle"><div class="d-doors"><div class="d-doors-new"><b>New job</b><i></i></div><div class="d-door l"><div><b>Home</b><i></i><i></i></div></div><div class="d-door r"><div><b>Home</b><i></i><i></i></div></div></div></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Split doors"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Open and close</button>
+      </div>
+      <div class="info">
+        <header><h3>Split doors</h3><span class="src" style="--c:#73aaff">Jib</span></header>
+        <p>The screen splits down the middle and the halves slide apart like doors. The new screen settles in behind.</p>
+        <p class="why">Decided 13 Nov for Add job.</p>
+        <ul class="vals"><li>560 ms open</li><li>ease-in-out</li><li>each door travels 1.04 of half the width</li><li>new screen from 94%</li></ul>
+        <p class="used">Jib: New job, and job screens opened from lists</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-doors"&gt;&lt;div class="d-doors-new"&gt;&lt;b&gt;New job&lt;/b&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class="d-door l"&gt;&lt;div&gt;&lt;b&gt;Home&lt;/b&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="d-door r"&gt;&lt;div&gt;&lt;b&gt;Home&lt;/b&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+
+/* CSS */
+.d-doors { position: relative; width: 150px; height: 170px; border-radius: 18px; overflow: hidden; cursor: pointer; }
+.d-doors-new { position: absolute; inset: 0; display: grid; align-content: start; gap: 8px; padding: 14px; background: #10203c; transform: scale(.94); transition: transform .56s cubic-bezier(.65, 0, .35, 1); }
+.d-door { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; transition: transform .56s cubic-bezier(.65, 0, .35, 1); }
+.d-door.l { left: 0; box-shadow: 6px 0 8px -4px rgba(0, 0, 0, .45); }
+.d-door.r { right: 0; box-shadow: -6px 0 8px -4px rgba(0, 0, 0, .45); }
+.d-door &gt; div { width: 150px; height: 100%; display: grid; align-content: start; gap: 8px; padding: 14px; background: #0c1426; }
+.d-door.r &gt; div { margin-left: -75px; }
+.d-doors b { font: 600 .8rem var(--head); }
+.d-doors i { height: 30px; border-radius: 9px; background: rgba(115, 170, 255, .16); }
+.d-doors-new i { height: 80px; }
+.go .d-door.l { transform: translateX(-104%); }
+.go .d-door.r { transform: translateX(104%); }
+.go .d-doors-new { transform: none; }
+/* .go is added to a parent to play it; remove and re-add to replay. */</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-shimmer" data-src="jib" data-om="spot" style="--om-c:#73aaff;--c:#73aaff">
+      <div class="bench">
+        <div class="stage" data-id="shimmer" data-mode="play"><div class="d-skel"><i></i><i></i><i></i></div></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Glass shimmer"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
+      </div>
+      <div class="info">
+        <header><h3>Glass shimmer</h3><span class="src" style="--c:#73aaff">Jib</span></header>
+        <p>Loading shows the shape of what is coming with a light passing across it. No spinners.</p>
+        
+        <ul class="vals"><li>1600 ms a pass</li><li>only while loading</li></ul>
+        <p class="used">Jib and Daytile lists while they load</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-skel"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+
+/* CSS */
+.d-skel { display: grid; gap: 8px; width: min(240px, 80%); }
+.d-skel i { height: 34px; border-radius: 10px; background: linear-gradient(100deg, rgba(255, 255, 255, .07) 40%, rgba(255, 255, 255, .2) 50%, rgba(255, 255, 255, .07) 60%) 100% 0 / 250% 100%; }
+.go .d-skel i { animation: d-shimmer 1.6s linear 2; }
+@keyframes d-shimmer { to { background-position: -50% 0; } }
+/* .go is added to a parent to play it; remove and re-add to replay. */</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-words" data-src="jib" data-om="spot" style="--om-c:#73aaff;--c:#73aaff">
+      <div class="bench">
+        <div class="stage" data-id="words" data-mode="play"><div class="d-words"><span>Reading the job...</span></div></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Working words"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
+      </div>
+      <div class="info">
+        <header><h3>Working words</h3><span class="src" style="--c:#73aaff">Jib</span></header>
+        <p>While the AI works, a short line says what it is doing. Each new line slides up into place.</p>
+        
+        <ul class="vals"><li>a new line every 2200 ms</li><li>slides up 35% of its height in 320 ms</li></ul>
+        <p class="used">Jib, while a plan is being written</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-words"&gt;&lt;span&gt;Reading the job...&lt;/span&gt;&lt;/div&gt;
+
+/* CSS */
+.d-words { height: 1.6em; overflow: hidden; font-size: 1rem; color: #cdd0db; }
+.d-words span { display: block; }
+
+// JS
+const demo = (stage) =&gt; {
+  const line = stage.querySelector(".d-words span"), lines = ["Reading the job...", "Pricing it up...", "Checking the rules...", "Writing the steps..."];
+  let timer = 0;
+  stage._run = () =&gt; {
+    clearInterval(timer);
+    let i = 0;
+    const next = () =&gt; {
+      line.textContent = lines[i % lines.length];
+      line.animate([{ transform: "translateY(35%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 320, easing: "cubic-bezier(.33,1,.68,1)" });
+      if (++i &gt;= lines.length) clearInterval(timer);
+    };
+    next();
+    timer = setInterval(next, 2200);
+  };
+};
+demo(document.querySelector(".stage"));</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-heart" data-src="daytile" data-om="spot" style="--om-c:#ffc85c;--c:#ffc85c">
+      <div class="bench">
+        <div class="stage" data-id="heart" data-mode="self"><button class="d-heart" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 20s-7-4.4-7-9.6A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg></button></div>
+        
+      </div>
+      <div class="info">
+        <header><h3>Heart pop</h3><span class="src" style="--c:#ffc85c">Daytile</span></header>
+        <p>The save heart fills and pops once.</p>
+        
+        <ul class="vals"><li>scale 1 to 1.3 to 1</li><li>500 ms</li><li>spring curve (.34, 1.56, .64, 1)</li></ul>
+        <p class="used">Daytile's activity card</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;button class="d-heart" aria-label="Save" aria-pressed="false"&gt;&lt;svg viewBox="0 0 24 24" width="34" height="34"&gt;&lt;path d="M12 20s-7-4.4-7-9.6A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7 2.4C19 15.6 12 20 12 20z"/&gt;&lt;/svg&gt;&lt;/button&gt;
+
+/* CSS */
+.d-heart { all: unset; cursor: pointer; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(255, 255, 255, .08); }
+.d-heart path { fill: none; stroke: #e4e0d6; stroke-width: 1.8; stroke-linejoin: round; transition: fill .2s ease, stroke .2s ease; }
+.d-heart[aria-pressed="true"] path { fill: #ffc85c; stroke: #ffc85c; }
+.d-heart[aria-pressed="true"] svg { animation: d-heart .5s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes d-heart { 40% { transform: scale(1.3); } }
+
+// JS
+const demo = (stage) =&gt; { const b = stage.querySelector(".d-heart"); b.onclick = () =&gt; b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); };</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-trace" data-src="daytile" data-om="spot" style="--om-c:#ffc85c;--c:#ffc85c">
+      <div class="bench">
+        <div class="stage" data-id="trace" data-mode="play"><div class="d-trace"><svg viewBox="0 0 200 70" aria-hidden="true"><rect x="1.5" y="1.5" width="197" height="67" rx="14" pathLength="100"/></svg><b>Tsukiji market</b><span>11 am, 2 hours</span></div></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Trace round a tile"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
+      </div>
+      <div class="info">
+        <header><h3>Trace round a tile</h3><span class="src" style="--c:#ffc85c">Daytile</span></header>
+        <p>An amber line draws once round a new plan, then fades. It marks the thing that just changed.</p>
+        
+        <ul class="vals"><li>1.3 s ease-out</li><li>drawn by 55%, faded by 100%</li></ul>
+        <p class="used">Daytile: the first plan on a day, and celebrations</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-trace"&gt;&lt;svg viewBox="0 0 200 70" aria-hidden="true"&gt;&lt;rect x="1.5" y="1.5" width="197" height="67" rx="14" pathLength="100"/&gt;&lt;/svg&gt;&lt;b&gt;Tsukiji market&lt;/b&gt;&lt;span&gt;11 am, 2 hours&lt;/span&gt;&lt;/div&gt;
+
+/* CSS */
+.d-trace { position: relative; display: grid; align-content: center; gap: 2px; width: 200px; height: 70px; padding: 0 16px; border-radius: 14px; background: rgba(255, 200, 92, .1); }
+.d-trace b { font-size: .95rem; } .d-trace span { font-size: .8rem; color: #a9adbd; }
+.d-trace svg { position: absolute; inset: 0; fill: none; stroke: #ffc85c; stroke-width: 2.5; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; }
+.go .d-trace svg { animation: d-trace 1.3s ease-out both; }
+@keyframes d-trace { 0% { stroke-dashoffset: 100; opacity: 1; } 55% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+/* .go is added to a parent to play it; remove and re-add to replay. */</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-nope" data-src="daytile" data-om="spot" style="--om-c:#ffc85c;--c:#ffc85c">
+      <div class="bench">
+        <div class="stage" data-id="nope" data-mode="play"><div class="d-nope"><b>Thu 12</b><span>You're in Kyoto that day</span></div></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Refusal shake"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
+      </div>
+      <div class="info">
+        <header><h3>Refusal shake</h3><span class="src" style="--c:#ffc85c">Daytile</span></header>
+        <p>Drop a plan on a day you spend somewhere else: the day flashes red and shakes its head.</p>
+        <p class="why">Asked for on 8 Dec.</p>
+        <ul class="vals"><li>±7 px, then ±5, then ±4</li><li>450 ms ease-out</li><li>tint only with reduced motion</li></ul>
+        <p class="used">Daytile's calendar</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-nope"&gt;&lt;b&gt;Thu 12&lt;/b&gt;&lt;span&gt;You're in Kyoto that day&lt;/span&gt;&lt;/div&gt;
+
+/* CSS */
+.d-nope { display: grid; gap: 2px; padding: 12px 18px; border-radius: 14px; background: rgba(255, 255, 255, .07); text-align: center; }
+.d-nope span { font-size: .8rem; color: #a9adbd; }
+.go .d-nope { animation: d-nope .45s ease-out; }
+@keyframes d-nope { 0%, 100% { transform: none; background: rgba(255, 255, 255, .07); } 12% { transform: translateX(-7px); background: rgba(255, 90, 80, .3); } 26% { transform: translateX(7px); } 42% { transform: translateX(-5px); } 58% { transform: translateX(5px); } 74% { transform: translateX(-4px); } 88% { transform: translateX(4px); background: rgba(255, 90, 80, .3); } }
+/* .go is added to a parent to play it; remove and re-add to replay. */</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-roll" data-src="daytile" data-om="spot" style="--om-c:#ffc85c;--c:#ffc85c">
+      <div class="bench">
+        <div class="stage" data-id="roll" data-mode="play"><span class="d-btn d-roll">Add <b>25</b> plans</span></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Number roll"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
+      </div>
+      <div class="info">
+        <header><h3>Number roll</h3><span class="src" style="--c:#ffc85c">Daytile</span></header>
+        <p>When a count changes, only the digits that changed roll up into place. The rest stay still.</p>
+        
+        <ul class="vals"><li>350 ms</li><li>tabular figures so nothing shifts sideways</li></ul>
+        <p class="used">Daytile: Add 25 plans becoming Add 31 plans</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;span class="d-btn d-roll"&gt;Add &lt;b&gt;25&lt;/b&gt; plans&lt;/span&gt;
+
+/* CSS */
+.d-roll { gap: .3em; }
+.d-roll b { display: inline-flex; overflow: hidden; font-variant-numeric: tabular-nums; vertical-align: bottom; }
+.d-roll b i { font-style: normal; display: inline-block; }
+
+// JS
+const demo = (stage) =&gt; {
+  const el = stage.querySelector(".d-roll b");
+  let n = 25;
+  stage._run = () =&gt; {
+    const old = String(n);
+    n += 1 + Math.floor(Math.random() * 9);
+    const now = String(n);
+    el.innerHTML = [...now].map((d) =&gt; "&lt;i&gt;" + d + "&lt;/i&gt;").join("");
+    [...el.children].forEach((c, i) =&gt; {
+      if (old[i] !== now[i]) c.animate([{ transform: "translateY(80%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 350, easing: "cubic-bezier(.22,1,.36,1)" });
+    });
+  };
+};
+demo(document.querySelector(".stage"));</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-fold" data-src="daytile" data-om="spot" style="--om-c:#ffc85c;--c:#ffc85c">
+      <div class="bench">
+        <div class="stage" data-id="fold" data-mode="self"><div class="d-fold"><button aria-expanded="false"><b>Trip details</b><span>6 days, 2 people</span></button><div><p>Tokyo, then Kyoto. Leaving on the 9th, home on the 15th. Two adults, a slow pace.</p></div></div></div>
+        
+      </div>
+      <div class="info">
+        <header><h3>Fold</h3><span class="src" style="--c:#ffc85c">Daytile</span></header>
+        <p>A section folds down to one line that says how it is set, and opens without the page jumping.</p>
+        
+        <ul class="vals"><li>grid-template-rows 0fr to 1fr</li><li>500 ms</li><li>content fades in 120 ms after</li></ul>
+        <p class="used">Daytile: trip details, Settings, filters</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-fold"&gt;&lt;button aria-expanded="false"&gt;&lt;b&gt;Trip details&lt;/b&gt;&lt;span&gt;6 days, 2 people&lt;/span&gt;&lt;/button&gt;&lt;div&gt;&lt;p&gt;Tokyo, then Kyoto. Leaving on the 9th, home on the 15th. Two adults, a slow pace.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+
+/* CSS */
+.d-fold { width: min(260px, 86%); border-radius: 14px; background: rgba(255, 255, 255, .07); }
+.d-fold button { all: unset; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; width: 100%; box-sizing: border-box; padding: 12px 16px; font-size: .9rem; }
+.d-fold button span { color: #a9adbd; }
+.d-fold &gt; div { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.22, 1, .36, 1); }
+.d-fold p { overflow: hidden; margin: 0; padding: 0 16px; font-size: .86rem; color: #cdd0db; opacity: 0; transition: opacity .2s ease, padding .5s cubic-bezier(.22, 1, .36, 1); }
+.d-fold.open &gt; div { grid-template-rows: 1fr; }
+.d-fold.open p { opacity: 1; padding-bottom: 14px; transition-delay: .12s, 0s; }
+
+// JS
+const demo = (stage) =&gt; {
+  const fold = stage.querySelector(".d-fold"), b = fold.querySelector("button");
+  b.onclick = () =&gt; b.setAttribute("aria-expanded", fold.classList.toggle("open"));
+};
+demo(document.querySelector(".stage"));</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-loader" data-src="daytile" data-om="spot" style="--om-c:#ffc85c;--c:#ffc85c">
+      <div class="bench">
+        <div class="stage" data-id="loader" data-mode="play"><div class="d-loader"><i></i><i></i><i></i><i></i></div></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Tiles trading places"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
+      </div>
+      <div class="info">
+        <header><h3>Tiles trading places</h3><span class="src" style="--c:#ffc85c">Daytile</span></header>
+        <p>While the planner thinks, the logo's four tiles step round each other with a small overshoot.</p>
+        
+        <ul class="vals"><li>3.2 s a lap</li><li>each step on (.5, 1.5, .45, 1)</li><li>rebuilt here in a simpler form</li></ul>
+        <p class="used">Daytile, while days are being planned</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-loader"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+
+/* CSS */
+.d-loader { position: relative; width: 46px; height: 46px; }
+.d-loader i { position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 6px; background: #ffc85c; animation: d-orbit 3.2s cubic-bezier(.5, 1.5, .45, 1) infinite paused; }
+.d-loader i:nth-child(2) { background: #6fd6c8; animation-delay: -.8s; }
+.d-loader i:nth-child(3) { background: #9db8ff; animation-delay: -1.6s; }
+.d-loader i:nth-child(4) { background: #e4e0d6; animation-delay: -2.4s; }
+.go .d-loader i { animation-play-state: running; }
+@keyframes d-orbit { 0%, 20% { transform: translate(0, 0); } 25%, 45% { transform: translate(26px, 0); } 50%, 70% { transform: translate(26px, 26px); } 75%, 95% { transform: translate(0, 26px); } 100% { transform: translate(0, 0); } }
+/* .go is added to a parent to play it; remove and re-add to replay. */
+
+// JS
+const demo = (stage) =&gt; { let t = 0; stage._run = () =&gt; { stage.classList.add("go"); clearTimeout(t); t = setTimeout(() =&gt; stage.classList.remove("go"), 6400); }; };</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-hop" data-src="daytile" data-om="spot" style="--om-c:#ffc85c;--c:#ffc85c">
+      <div class="bench">
+        <div class="stage" data-id="hop" data-mode="play"><button class="d-hop" aria-label="Play the hop"><i></i><i></i></button></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Mascot hop"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
+      </div>
+      <div class="info">
+        <header><h3>Mascot hop</h3><span class="src" style="--c:#ffc85c">Daytile</span></header>
+        <p>The helper's button hops with a squash when you reach for it. The one mascot allowed.</p>
+        <p class="why">Asked for twice: more life in Tilly.</p>
+        <ul class="vals"><li>620 ms</li><li>up 7 px at 28%</li><li>squash at 52%</li><li>small rebound at 70%</li></ul>
+        <p class="used">Daytile's Ask Tilly button on a computer</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;button class="d-hop" aria-label="Play the hop"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/button&gt;
+
+/* CSS */
+.d-hop { all: unset; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 9px; width: 62px; height: 62px; border-radius: 50%; background: #ffc85c; transform-origin: 50% 100%; }
+.d-hop i { width: 7px; height: 11px; border-radius: 4px; background: #131a30; }
+.go .d-hop, .d-hop:hover { animation: d-hop .62s cubic-bezier(.3, .7, .4, 1); }
+@keyframes d-hop { 28% { transform: translateY(-7px) scale(.97, 1.05); } 52% { transform: translateY(0) scale(1.06, .92); } 70% { transform: translateY(-2px) scale(1); } 100% { transform: none; } }
+/* .go is added to a parent to play it; remove and re-add to replay. */</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-flight" data-src="trivia" data-om="spot" style="--om-c:#6dbb6a;--c:#6dbb6a">
+      <div class="bench">
+        <div class="stage" data-id="flight" data-mode="self"><div class="d-fly"><button class="d-fly-tile" aria-label="Open the pack"><img src="../img/scene-sinbin.webp" alt="" loading="lazy"></button><div class="d-fly-sheet" hidden><img src="../img/scene-sinbin.webp" alt="" loading="lazy"><b>Origin pack</b><span>60 questions. Tap to close.</span></div></div></div>
+        
+      </div>
+      <div class="info">
+        <header><h3>Picture flight</h3><span class="src" style="--c:#6dbb6a">Trivia games</span></header>
+        <p>Tap a tile and its own picture flies up into a full sheet. The words rise in after it. Closing flies it home.</p>
+        <p class="why">Loved on 19 Dec: I love that whole flow.</p>
+        <ul class="vals"><li>flight 440 ms on (.2, 0, 0, 1)</li><li>colour fades in after 140 ms</li><li>words rise 12 px, 50 ms apart</li><li>back in 340 ms</li></ul>
+        <p class="used">Every pack tile on the four trivia sites</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-fly"&gt;&lt;button class="d-fly-tile" aria-label="Open the pack"&gt;&lt;img src="img/scene-sinbin.webp" alt=""&gt;&lt;/button&gt;&lt;div class="d-fly-sheet" hidden&gt;&lt;img src="img/scene-sinbin.webp" alt=""&gt;&lt;b&gt;Origin pack&lt;/b&gt;&lt;span&gt;60 questions. Tap to close.&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+
+/* CSS */
+.d-fly { position: relative; width: min(300px, 88%); height: 180px; }
+.d-fly-tile { all: unset; cursor: pointer; position: absolute; left: 0; bottom: 0; width: 92px; height: 66px; border-radius: 10px; overflow: hidden; }
+.d-fly-tile img, .d-fly-sheet img { width: 100%; height: 100%; object-fit: cover; }
+.d-fly-sheet { position: absolute; inset: 0; display: grid; grid-template-rows: 110px auto auto; align-content: start; row-gap: 4px; border-radius: 14px; overflow: hidden; background: #12251a; cursor: pointer; }
+.d-fly-sheet[hidden] { display: none; }
+.d-fly-sheet img { transform-origin: 0 0; }
+.d-fly-sheet b { padding: 8px 14px 0; font: 600 .95rem var(--head); } .d-fly-sheet span { padding: 0 14px; font-size: .82rem; color: #a9adbd; }
+
+// JS
+const demo = (stage) =&gt; {
+  const tile = stage.querySelector(".d-fly-tile"), sheet = stage.querySelector(".d-fly-sheet");
+  const art = tile.querySelector("img"), big = sheet.querySelector("img"), ease = "cubic-bezier(.2,0,0,1)";
+  const fromTile = () =&gt; {
+    const a = art.getBoundingClientRect(), b = big.getBoundingClientRect();
+    return { transform: "translate(" + (a.left - b.left) + "px," + (a.top - b.top) + "px) scale(" + a.width / b.width + "," + a.height / b.height + ")" };
+  };
+  tile.onclick = () =&gt; {
+    sheet.hidden = false;
+    tile.style.visibility = "hidden";
+    big.animate([fromTile(), { transform: "none" }], { duration: 440, easing: ease });
+    sheet.animate([{ backgroundColor: "transparent" }, { backgroundColor: "#12251a" }], { duration: 260, delay: 140, fill: "backwards" });
+    [...sheet.querySelectorAll("b, span")].forEach((el, i) =&gt; el.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: 200 + i * 50, easing: "ease-out", fill: "backwards" }));
+  };
+  sheet.onclick = () =&gt; {
+    sheet.animate([{ backgroundColor: "#12251a" }, { backgroundColor: "transparent" }], { duration: 180, fill: "forwards" });
+    [...sheet.querySelectorAll("b, span")].forEach((el) =&gt; el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "forwards" }));
+    big.animate([{ transform: "none" }, fromTile()], { duration: 340, easing: ease }).finished.then(() =&gt; {
+      sheet.getAnimations({ subtree: true }).forEach((a) =&gt; a.cancel());
+      sheet.hidden = true;
+      tile.style.visibility = "";
+    });
+  };
+};
+demo(document.querySelector(".stage"));</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-plates" data-src="trivia" data-om="spot" style="--om-c:#6dbb6a;--c:#6dbb6a">
+      <div class="bench">
+        <div class="stage" data-id="plates" data-mode="play"><div class="d-plates"><b>1</b><b>8</b><span></span><b>1</b><b>2</b></div></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Flip-plate digits"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
+      </div>
+      <div class="info">
+        <header><h3>Flip-plate digits</h3><span class="src" style="--c:#6dbb6a">Trivia games</span></header>
+        <p>Each digit sits on its own tin plate. When the score changes the plates turn over one after another, like a hand-hung scoreboard.</p>
+        <p class="why">The old suburban scoreboard redesign, approved 17 Dec: I like it. Do everything.</p>
+        <ul class="vals"><li>340 ms a plate</li><li>45 ms apart</li></ul>
+        <p class="used">The daily games and in-game scoreboards on all four sites</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-plates"&gt;&lt;b&gt;1&lt;/b&gt;&lt;b&gt;8&lt;/b&gt;&lt;span&gt;&lt;/span&gt;&lt;b&gt;1&lt;/b&gt;&lt;b&gt;2&lt;/b&gt;&lt;/div&gt;
+
+/* CSS */
+.d-plates { display: flex; align-items: center; gap: 5px; perspective: 400px; }
+.d-plates b { display: grid; place-items: center; width: 40px; height: 54px; border-radius: 5px; background: linear-gradient(#f4efe2, #d9d2bf); color: #16181d; font: 700 1.6rem var(--head); box-shadow: 0 3px 0 rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(0, 0, 0, .15); backface-visibility: hidden; }
+.d-plates span { width: 14px; }
+
+// JS
+const demo = (stage) =&gt; {
+  const plates = [...stage.querySelectorAll(".d-plates b")];
+  stage._run = () =&gt; plates.forEach((p, i) =&gt; {
+    const digit = i % 2 === 0 ? Math.floor(Math.random() * 4) : Math.floor(Math.random() * 10);
+    p.animate([{ transform: "rotateX(0)" }, { transform: "rotateX(-90deg)" }], { duration: 170, delay: i * 45, easing: "ease-in", fill: "forwards" }).finished.then(() =&gt; {
+      p.textContent = digit;
+      p.animate([{ transform: "rotateX(90deg)" }, { transform: "rotateX(0)" }], { duration: 170, easing: "ease-out", fill: "forwards" });
+    });
+  });
+};
+demo(document.querySelector(".stage"));</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-ping" data-src="trivia" data-om="spot" style="--om-c:#6dbb6a;--c:#6dbb6a">
+      <div class="bench">
+        <div class="stage" data-id="ping" data-mode="self"><span class="d-daily">Daily<i></i></span></div>
+        
+      </div>
+      <div class="info">
+        <header><h3>Daily dot ping</h3><span class="src" style="--c:#6dbb6a">Trivia games</span></header>
+        <p>A gold dot pings twice, rests a few seconds, and repeats until today's game is played.</p>
+        <p class="why">Approved 18 Dec with the daily games look.</p>
+        <ul class="vals"><li>4.5 s cycle</li><li>two pings in the first third, each growing 3x while fading</li><li>rest for the remainder</li></ul>
+        <p class="used">The Daily link in the top bar of all four trivia sites</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;span class="d-daily"&gt;Daily&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+
+/* CSS */
+.d-daily { position: relative; font-weight: 600; padding-right: 16px; }
+.d-daily i, .d-daily i::after { position: absolute; right: 0; top: 2px; width: 8px; height: 8px; border-radius: 50%; background: #f2c14e; }
+.d-daily i::after { content: ""; right: 0; top: 0; animation: d-ping 4.5s cubic-bezier(.2, 0, 0, 1) 1s infinite; }
+@keyframes d-ping { 0% { transform: scale(1); opacity: .75; } 14% { transform: scale(3); opacity: 0; } 20% { transform: scale(1); opacity: .75; } 34%, 100% { transform: scale(3); opacity: 0; } }</code></pre></details>
+      </div>
+    </article>
+    <article class="card" id="m-burger" data-src="trivia" data-om="spot" style="--om-c:#6dbb6a;--c:#6dbb6a">
+      <div class="bench">
+        <div class="stage" data-id="burger" data-mode="toggle"><div class="d-burger"><button aria-label="Menu"><span></span><span></span><span></span></button><div><span>Packs</span><span>Log in</span><span>Stats</span></div></div></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Burger to X"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Open and close</button>
+      </div>
+      <div class="info">
+        <header><h3>Burger to X</h3><span class="src" style="--c:#6dbb6a">Trivia games</span></header>
+        <p>The three lines turn into an X while the menu grows out of the same corner.</p>
+        <p class="why">Asked for on 18 Dec: a polished animation.</p>
+        <ul class="vals"><li>250 ms on (.2, 0, 0, 1)</li><li>menu from 96% and 8 px up</li><li>closes in 150 ms</li></ul>
+        <p class="used">The top bar on all four trivia sites</p>
+        <details class="code"><summary data-om="press">Code</summary><button class="copy" type="button" data-om="press">Copy</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-burger"&gt;&lt;button aria-label="Menu"&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/button&gt;&lt;div&gt;&lt;span&gt;Packs&lt;/span&gt;&lt;span&gt;Log in&lt;/span&gt;&lt;span&gt;Stats&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+
+/* CSS */
+.d-burger { position: relative; width: 170px; height: 150px; }
+.d-burger button { all: unset; cursor: pointer; position: absolute; right: 0; top: 0; display: grid; gap: 4px; padding: 10px; }
+.d-burger button span { display: block; width: 20px; height: 2px; border-radius: 2px; background: #e4e0d6; transition: transform .25s cubic-bezier(.2, 0, 0, 1), opacity .15s ease; }
+.d-burger &gt; div { position: absolute; right: 0; top: 40px; display: grid; padding: 8px; border-radius: 12px; background: #12251a; box-shadow: 0 16px 30px -12px #000; transform-origin: 100% 0; transform: translateY(-8px) scale(.96); opacity: 0; transition: transform .15s ease-out, opacity .15s ease-out; }
+.d-burger &gt; div span { padding: 7px 26px 7px 12px; font-size: .9rem; }
+.go .d-burger button span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.go .d-burger button span:nth-child(2) { opacity: 0; }
+.go .d-burger button span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.go .d-burger &gt; div { transform: none; opacity: 1; transition: transform .25s cubic-bezier(.2, 0, 0, 1), opacity .25s ease; }
+/* .go is added to a parent to play it; remove and re-add to replay. */</code></pre></details>
+      </div>
+    </article>
+    </div>
+    <div class="more-wrap">
+      <h3>In the apps, not rebuilt here yet</h3>
+      <p>20 more, with the values they run on. Any of them can be built as a demo on request.</p>
+      <details class="more" style="--c:#73aaff"><summary data-om="press">Jib<i>12</i></summary>
+        <ul><li><b>Sticky swipe (the bump)</b><p>Swiping between rooms gets heavier as you pull, tips over a bump and drops into the next one with a small settle. Decided 14 Nov, tuned 18 Nov. Daytile's day swipe copies it.</p><ul class="vals"><li>bump at 0.15 of a page</li><li>a flick over 450 px/s also carries it</li><li>drop spring stiffness 200, damping ratio 0.8</li><li>roll back 170, 0.9</li></ul></li><li><b>Space slider carousel</b><p>The chosen room always sits in the middle. A flick spins the strip with momentum and it glides to rest on the nearest room.</p><ul class="vals"><li>friction 0.12</li><li>settle spring stiffness 90, no bounce</li><li>tap 280 ms ease-out</li></ul></li><li><b>Tile wall switch</b><p>Switching Home, Gallery and Shopping moves only the tiles, as one clean wall. Everything above stays still.</p><ul class="vals"><li>420 ms</li><li>ease-in-out</li><li>one full screen width</li></ul></li><li><b>Photo grows out of its card</b><p>A photo opens from the card you tapped, like an app opening, and shrinks back into it.</p><ul class="vals"><li>420 ms open, 360 ms close</li><li>corner 14 to 0</li><li>backdrop to black 55%</li></ul></li><li><b>AI bloom</b><p>Starting AI work: the screen behind blurs deep and dims to navy, a bloom of the AI colours rises from the button, and the new screen sharpens in from slightly larger.</p><ul class="vals"><li>880 ms</li><li>blur to 20 with navy at 55%</li><li>new screen from 105%, starting at 28% of the time</li></ul></li><li><b>Inventory drawer</b><p>A side sheet springs in from the left, follows the finger, and slides away past a third or on a flick.</p><ul class="vals"><li>in 420 ms with overshoot</li><li>out 380 ms</li><li>drag spring stiffness 420, damping 34</li></ul></li><li><b>Bottom bar press</b><p>Bottom buttons sink well in, travel a hair down and gather a faint light under the finger. Built to feel expensive.</p><ul class="vals"><li>down 90 ms, back 380 ms</li><li>1.6 px travel</li><li>sink 10%</li></ul></li><li><b>Moment pictures (house at dusk)</b><p>A small layered house rises from the ground, then its windows light warm, one more per milestone.</p><ul class="vals"><li>3000 ms</li><li>arrives with overshoot in the first 16%</li></ul></li><li><b>Every light on</b><p>A whole plan finished: the room's picture arrives in a glass frame at dusk, a band of warm light passes and it comes alive.</p><ul class="vals"><li>4200 ms</li><li>once per plan</li></ul></li><li><b>Gooey drops</b><p>Six actions come out of one button like drops: stretch, then snap round, one after another.</p><ul class="vals"><li>320 ms out, 200 ms back</li><li>22 ms apart</li><li>560 ms was too slow</li></ul></li><li><b>Paywall photo sweep</b><p>A line sweeps across a run-down house and leaves it finished, then the house slowly tires again.</p><ul class="vals"><li>10 s cycle</li><li>sweep from 0.8 s to 3.2 s</li><li>hold to 8.6 s</li></ul></li><li><b>Cold start line-up</b><p>On first open the Home tiles arrive one after another, once.</p><ul class="vals"><li>700 ms each, 150 ms apart</li><li>up 18 px from 95%</li><li>the fast version flew in too quickly</li></ul></li></ul>
+      </details>
+      <details class="more" style="--c:#ffc85c"><summary data-om="press">Daytile<i>7</i></summary>
+        <ul><li><b>Tile grows into its card</b><p>On a phone the full card opens out of the tile's own rectangle with a clip. On a computer the tile itself grows into the card. Picked 15 Dec: the calm morph.</p><ul class="vals"><li>phone 460 ms on (.2, .9, .25, 1), close 320 ms</li><li>computer: morph spring, stiffness 230, damping 31</li></ul></li><li><b>Cinematic card photo</b><p>The photo settles in from a slight zoom, drifts very slowly, and moves at a third of scroll speed. Picked 15 Dec.</p><ul class="vals"><li>settle 1.12 to 1 in 700 ms</li><li>drift to 1.08 over 26 s</li><li>parallax 0.35</li></ul></li><li><b>Hold and carry a tile</b><p>Hold a tile: it lifts, the calendar slides in under the finger, and the tile becomes the plan, snapped to the quarter hour. Asked for 9 Dec.</p><ul class="vals"><li>edge page turns after 0.5 s, then every 0.85 s</li></ul></li><li><b>Auto plan flow</b><p>One question at a time. Each answer folds to one line with a tick and the next step opens. Picked 15 Dec.</p><ul class="vals"><li>fold 500 ms</li><li>tick from scale 0 and -30 degrees</li></ul></li><li><b>Route draws stop to stop</b><p>The route line draws from stop to stop and each pin drops as the line reaches it.</p><ul class="vals"><li>900 ms plus 450 ms a leg, after 250 ms</li></ul></li><li><b>Plans settling</b><p>New plans drop in one by one from just above.</p><ul class="vals"><li>from 18 px up and 94%</li><li>spring stiffness 520, damping 26</li><li>90 ms apart, at most 12</li></ul></li><li><b>Laptop tilt on scroll</b><p>The one website moment: the laptop tilts up into place as it scrolls into view.</p><ul class="vals"><li>rotateX 18 degrees and 93% to flat</li><li>driven by the scroll position itself</li></ul></li></ul>
+      </details>
+      <details class="more" style="--c:#6dbb6a"><summary data-om="press">Trivia games<i>1</i></summary>
+        <ul><li><b>Footy burst</b><p>A painted ball is booted at the camera, swells to fill the screen and bursts into ragged pieces that turn over and drop. Every piece is a real piece of the picture. Part of the pack flow loved on 19 Dec.</p><ul class="vals"><li>980 ms full</li><li>900 ms for an unlock</li></ul></li></ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="rules" class="band">
+    <div class="band-head"><h2>House rules</h2><p>What was liked, when, and why. Every new app and site starts from these.</p></div>
+    <div class="rules">
+      <section class="rule-group"><h3>Motion</h3>
+        <ul><li style="--c:#73aaff"><p>Bursts, never loops. Things move together in one short burst, then rest. Loading is the only thing allowed to keep moving.</p><p class="note">Non-stop loops kept a phone drawing frames the whole time the app was open.</p><span class="meta"><b>Jib</b>13 Nov</span></li><li style="--c:#ffc85c"><p>Motion explains a change. If nothing changed, nothing moves.</p><span class="meta"><b>Daytile</b>15 Dec</span></li><li style="--c:#e4e0d6"><p>The thing you tapped becomes the thing that opens. Pictures travel; they don't cut.</p><p class="note">The pack tiles on the trivia sites and the game tiles on Ommy Base both do this.</p><span class="meta"><b>All products</b>19 Dec</span></li><li style="--c:#73aaff"><p>Everything you can press answers the press, within a frame.</p><p class="note">Press feel replaced phone buzzes altogether.</p><span class="meta"><b>Jib</b>15 Nov</span></li><li style="--c:#ffc85c"><p>Springs for things you touch, curves for fades.</p><span class="meta"><b>Daytile</b>15 Dec</span></li><li style="--c:#ffc85c"><p>Exits take about two thirds of the entrance time and never bounce.</p><span class="meta"><b>Daytile</b>15 Dec</span></li><li style="--c:#ffc85c"><p>Animate only transform, opacity and clipping. Never width, height or position.</p><span class="meta"><b>Daytile</b>15 Dec</span></li><li style="--c:#ffc85c"><p>Stagger lists by 40 to 60 ms, and stop after about eight items.</p><span class="meta"><b>Daytile</b>15 Dec</span></li><li style="--c:#73aaff"><p>Rewards feel like a light coming on in a house. No confetti, no cartoon mascots.</p><p class="note">Daytile's Tilly is the one mascot, by request.</p><span class="meta"><b>Jib</b>15 Nov</span></li><li style="--c:#e4e0d6"><p>People who turn on Reduce Motion get a short fade in place of every swoop, slide and spin. No switch inside the app.</p><span class="meta"><b>All products</b>1 Dec</span></li><li style="--c:#ff6a3d"><p>Buttons that matter can be magnetic, but they always spring back to exactly where they sat.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><p>Scrolling can move a camera, not just a page.</p><p class="note">From igloo.inc. The whole of Ommy Base is one picture you fly through.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li></ul>
+      </section>
+      <section class="rule-group"><h3>Colour</h3>
+        <ul><li style="--c:#e4e0d6"><p>One colour means press me. In Jib that is blue; in Daytile, lantern yellow; on the trivia sites, gold only for the next thing to tap.</p><span class="meta"><b>All products</b>9 Nov</span></li><li style="--c:#e4e0d6"><p>AI gets its own colours, used only where AI is doing the work. Never as a brand colour.</p><span class="meta"><b>All products</b>9 Nov</span></li><li style="--c:#e4e0d6"><p>Each product owns a pair: Jib navy and blue, Daytile navy and lantern yellow, Sin Bin green and gold, Second Yellow navy and card yellow, Speccy maroon and sky blue, Have a Go teal and orange.</p><span class="meta"><b>All products</b>17 Dec</span></li><li style="--c:#73aaff"><p>Coloured words don't read on glass. Put them in a pill, or use white.</p><span class="meta"><b>Jib</b>17 Nov</span></li><li style="--c:#73aaff"><p>To make a tile stand out, reach for a real photo before a new colour.</p><span class="meta"><b>Jib</b>17 Nov</span></li><li style="--c:#ffc85c"><p>No reddish or mauve tones in an app's own colours.</p><span class="meta"><b>Daytile</b>8 Dec</span></li></ul>
+      </section>
+      <section class="rule-group"><h3>Surfaces and tiles</h3>
+        <ul><li style="--c:#ff6a3d"><p>No sharp photo edges. A picture fades into its tile; it never stops at a hard line.</p><p class="note">Also the trivia rule from 18 Dec: pictures fade into their tiles.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#6dbb6a"><p>Borderless everywhere. Edges come from light and shadow, not outlines and not glows.</p><span class="meta"><b>Trivia games</b>18 Dec</span></li><li style="--c:#73aaff"><p>Frosted glass is the house surface: a dark wash, a light tint, a thin ring.</p><span class="meta"><b>Jib</b>9 Nov</span></li><li style="--c:#ffc85c"><p>A tile is the photo. Words sit on a small tinted blur behind the words only.</p><p class="note">A full colour wash was way too opaque.</p><span class="meta"><b>Daytile</b>8 Dec</span></li><li style="--c:#73aaff"><p>Fewer tiles is better. Full-screen photo views have no panels at all.</p><span class="meta"><b>Jib</b>18 Nov</span></li><li style="--c:#73aaff"><p>Photo grids like Google Photos: three across, hairline gaps, edge to edge.</p><span class="meta"><b>Jib</b>24 Nov</span></li><li style="--c:#6dbb6a"><p>Show the whole picture, never a thin crop.</p><p class="note">A tight crop read as a weird close-up.</p><span class="meta"><b>Trivia games</b>17 Dec</span></li></ul>
+      </section>
+      <section class="rule-group"><h3>Layout</h3>
+        <ul><li style="--c:#e4e0d6"><p>One main action per screen.</p><span class="meta"><b>All products</b>15 Nov</span></li><li style="--c:#73aaff"><p>Style, not size, shows what matters.</p><span class="meta"><b>Jib</b>15 Nov</span></li><li style="--c:#e4e0d6"><p>Tap targets are at least 44 px, and the whole row taps.</p><span class="meta"><b>All products</b>15 Nov</span></li><li style="--c:#6dbb6a"><p>Full-width buttons on phones. It is the kind of thing that makes a site feel premium.</p><span class="meta"><b>Trivia games</b>18 Dec</span></li><li style="--c:#ff6a3d"><p>Buttons in a row sit on one line, level with each other.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#e4e0d6"><p>Open straight into the product. No sign-in wall, no tour, one light tip per feature.</p><span class="meta"><b>All products</b>14 Nov</span></li><li style="--c:#73aaff"><p>A short page: one heading per section, no small labels above headings, one line per tile.</p><span class="meta"><b>Jib</b>1 Dec</span></li><li style="--c:#6dbb6a"><p>On a phone, a daily game plays without scrolling.</p><span class="meta"><b>Trivia games</b>18 Dec</span></li><li style="--c:#ff6a3d"><p>No pill chips as a menu when the picture can be the menu.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li></ul>
+      </section>
+      <section class="rule-group"><h3>Type</h3>
+        <ul><li style="--c:#e4e0d6"><p>Two families at most, clearly different. A display face for headings, a plain sans for everything else.</p><span class="meta"><b>All products</b>17 Dec</span></li><li style="--c:#6dbb6a"><p>Five text sizes only.</p><span class="meta"><b>Trivia games</b>17 Dec</span></li><li style="--c:#e4e0d6"><p>Text is never clipped. Check the tails of y and g.</p><span class="meta"><b>All products</b>10 Nov</span></li><li style="--c:#6dbb6a"><p>Numbers that change sit in straight columns.</p><span class="meta"><b>Trivia games</b>19 Dec</span></li></ul>
+      </section>
+      <section class="rule-group"><h3>Pictures and art</h3>
+        <ul><li style="--c:#e4e0d6"><p>Generated pictures must pass as real. Check every one at full size: hands, hinges, roofs, text.</p><p class="note">The most repeated request of all.</p><span class="meta"><b>All products</b>13 Nov</span></li><li style="--c:#ff6a3d"><p>Block it in first in Blender, then finish the look. The camera and layout stay exactly where they were put.</p><p class="note">How the moon base and every dome interior were made.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#6dbb6a"><p>Hand-made, not AI-looking.</p><span class="meta"><b>Trivia games</b>30 Oct</span></li><li style="--c:#73aaff"><p>Show a whole room transformed, not a close-up of some floorboards.</p><span class="meta"><b>Jib</b>17 Nov</span></li><li style="--c:#6dbb6a"><p>No logos or marks that belong to a league or club. The words say the sport.</p><span class="meta"><b>Trivia games</b>9 Nov</span></li></ul>
+      </section>
+      <section class="rule-group"><h3>Words</h3>
+        <ul><li style="--c:#e4e0d6"><p>Plain Australian English. Short, warm, no dashes for effect, nothing that reads as written by a machine.</p><span class="meta"><b>All products</b>6 Nov</span></li><li style="--c:#e4e0d6"><p>Name things by what people call them, not by how they are built.</p><span class="meta"><b>All products</b>15 Nov</span></li><li style="--c:#73aaff"><p>Gentler words: Needs a tradie, not Tradie required. Safety notes, not Warnings.</p><span class="meta"><b>Jib</b>15 Nov</span></li><li style="--c:#73aaff"><p>A title claims only what the picture pays off.</p><span class="meta"><b>Jib</b>26 Nov</span></li><li style="--c:#ffc85c"><p>Undo instead of Are you sure.</p><span class="meta"><b>Daytile</b>15 Dec</span></li></ul>
+      </section>
+      <section class="rule-group"><h3>Films</h3>
+        <ul><li style="--c:#73aaff"><p>Animation over AI live action.</p><span class="meta"><b>Jib</b>10 Dec</span></li><li style="--c:#73aaff"><p>Action in the first frame, and a camera that never rests.</p><span class="meta"><b>Jib</b>19 Nov</span></li><li style="--c:#73aaff"><p>Premium detail, never low-poly.</p><span class="meta"><b>Jib</b>19 Nov</span></li><li style="--c:#73aaff"><p>Speed ramps in and out. It never snaps.</p><span class="meta"><b>Jib</b>14 Dec</span></li><li style="--c:#73aaff"><p>Words in the top third. End on the phone.</p><span class="meta"><b>Jib</b>4 Dec</span></li></ul>
+      </section>
+    </div>
+    <div class="band-head sub" id="dropped"><h2>Tried and dropped</h2><p>Just as useful. These came out, and this is why.</p></div>
+    <ul class="dropped"><li style="--c:#ff6a3d"><b>Pill chips as the hero menu</b><p>Not interesting enough. The domes became the menu.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><b>A store feature graphic dropped into a card with a hard edge</b><p>It looked lifted from the App Store. Art is now made for the spot and blended in.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><b>A magnetic button that came to rest out of line</b><p>Fun while it jiggles, wrong when it lands. It now measures from its resting spot.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#73aaff"><b>Non-stop decorative loops</b><p>Battery and half a processor core. Replaced by bursts.</p><span class="meta"><b>Jib</b>13 Nov</span></li><li style="--c:#73aaff"><b>Parallax swipes between tabs</b><p>The previous page sort of lags.</p><span class="meta"><b>Jib</b>13 Nov</span></li><li style="--c:#73aaff"><b>Confetti, cartoon mascots, low-poly bits</b><p>Not cosy or classy enough.</p><span class="meta"><b>Jib</b>15 Nov</span></li><li style="--c:#73aaff"><b>Phone buzzes</b><p>Removed. Press feel does the job.</p><span class="meta"><b>Jib</b>14 Nov</span></li><li style="--c:#73aaff"><b>Rings and flashes on button presses</b><p>Less cheap, make it feel expensive.</p><span class="meta"><b>Jib</b>15 Nov</span></li><li style="--c:#73aaff"><b>Stock ticks for a finished job</b><p>Lame. The tick is now cut from the Jib mark and writes itself.</p><span class="meta"><b>Jib</b>14 Nov</span></li><li style="--c:#73aaff"><b>A fast line-up on first open</b><p>Flew in too quickly. Slowed to 700 ms, 150 ms apart.</p><span class="meta"><b>Jib</b>15 Nov</span></li><li style="--c:#73aaff"><b>A swipe that needed 22% of a page and bounced 5%</b><p>Too much pull, too bouncy. Now 15% and under 2%.</p><span class="meta"><b>Jib</b>18 Nov</span></li><li style="--c:#73aaff"><b>Gooey drops at 560 ms</b><p>Too slow. Now 320 ms.</p><span class="meta"><b>Jib</b>21 Nov</span></li><li style="--c:#73aaff"><b>Glows, fog and spinning gradients round buttons</b><p>All rejected in the new look trials.</p><span class="meta"><b>Jib</b>9 Nov</span></li><li style="--c:#73aaff"><b>Chevrons inside discs, pills or strips</b><p>Just a chevron is enough of a cue.</p><span class="meta"><b>Jib</b>17 Nov</span></li><li style="--c:#ffc85c"><b>Dashed or dotted route lines</b><p>They looked cheap. Now a solid line with a dot at each end.</p><span class="meta"><b>Daytile</b>9 Dec</span></li><li style="--c:#ffc85c"><b>A colour wash over a whole photo tile</b><p>Way too opaque.</p><span class="meta"><b>Daytile</b>8 Dec</span></li><li style="--c:#ffc85c"><b>Heavy blur behind tile text</b><p>Halved, and kept behind the name only.</p><span class="meta"><b>Daytile</b>8 Dec</span></li><li style="--c:#6dbb6a"><b>A soft pastel look for the first trivia game</b><p>Wrong for footy and pub culture.</p><span class="meta"><b>Trivia games</b>30 Oct</span></li><li style="--c:#6dbb6a"><b>A Wordle look for the daily games</b><p>Each daily game is its own design. No grid, no green and yellow tiles.</p><span class="meta"><b>Trivia games</b>18 Dec</span></li><li style="--c:#6dbb6a"><b>Border glows</b><p>Borderless everywhere.</p><span class="meta"><b>Trivia games</b>18 Dec</span></li><li style="--c:#6dbb6a"><b>Points for answering fast</b><p>No countdown pressure.</p><span class="meta"><b>Trivia games</b>30 Oct</span></li><li style="--c:#73aaff"><b>AI live action in films</b><p>They performed worst. Animations only.</p><span class="meta"><b>Jib</b>10 Dec</span></li><li style="--c:#73aaff"><b>Fast flicker and racing lines in films</b><p>Hard on the eyes. Slow, dim dots instead.</p><span class="meta"><b>Jib</b>20 Nov</span></li><li style="--c:#73aaff"><b>Drawn impact rings over footage</b><p>Too flat. A hit warps the real picture instead.</p><span class="meta"><b>Jib</b>26 Nov</span></li><li style="--c:#73aaff"><b>Parts that pop into place</b><p>It loses the pleasure of watching a part travel.</p><span class="meta"><b>Jib</b>27 Nov</span></li></ul>
+  </section>
+
+  <section id="toolbox" class="band">
+    <div class="band-head"><h2>Toolbox</h2><p>What each tool does and when to reach for it.</p></div>
+    <div class="tools">
+      <section class="tool-group"><h3>Motion and 3D</h3>
+        <dl><div><dt>Ommy motion kit</dt><dd>Two small files, kit.css and kit.js, with every effect on this page. Add data-om to an element and it works. No dependencies.<span>The default for any new Ommy site.</span></dd></div><div><dt>View Transitions</dt><dd>Built into the browser. Lets one element become another across a change.<span>Shared element moves, like a tile opening into a sheet.</span></dd></div><div><dt>Web Animations API</dt><dd>Built into the browser. Runs keyframes from script and tells you when they finish.<span>Flights and anything that needs measuring first.</span></dd></div><div><dt>GSAP skills (8)</dt><dd>Reference for GSAP: core tweens, timelines, ScrollTrigger, plugins, performance, React and framework use.<span>When a sequence outgrows CSS: long scroll stories, pinned scenes, text effects.</span></dd></div><div><dt>Three.js skills (13)</dt><dd>Reference for real 3D in the browser: scenes, lighting, materials, shaders, loaders, post-processing, performance.<span>When a site needs a live 3D scene instead of a picture.</span></dd></div><div><dt>Motion (Framer Motion)</dt><dd>The spring and shared-layout library inside Daytile.<span>React apps.</span></dd></div><div><dt>better-motion</dt><dd>Exact values for enters, exits, springs and drags.<span>Before writing any new animation.</span></dd></div><div><dt>emil-design-eng, make-interfaces-feel-better, animate, choreograph</dt><dd>Short craft guides on the small things that make an interface feel good.<span>A polish pass.</span></dd></div></dl>
+      </section>
+      <section class="tool-group"><h3>Design checks</h3>
+        <dl><div><dt>frontend-design</dt><dd>Sets a distinct visual direction and warns off the looks every generated page shares.<span>At the start of any new site or screen.</span></dd></div><div><dt>better-interface</dt><dd>One ranked review across accessibility, layout, writing, type, colour, polish and motion.<span>Before anything is shown.</span></dd></div><div><dt>better-accessibility, better-layout, better-typography, better-colors, better-ui, better-writing</dt><dd>A focused pass on one aspect each.<span>When one thing feels off.</span></dd></div><div><dt>impeccable</dt><dd>A design, critique and polish engine.<span>The premium pass on an app or site.</span></dd></div><div><dt>Design plugin</dt><dd>Critique, accessibility review and interface copy.<span>A second opinion on a screen.</span></dd></div><div><dt>Mobile App Design</dt><dd>Reviews onboarding, paywalls and settings against real iPhone apps.<span>Before an iPhone flow ships.</span></dd></div><div><dt>hallmark</dt><dd>A website quality check with a quick lint.<span>Only when asked for by name.</span></dd></div><div><dt>humanizer</dt><dd>Strips machine tells from writing.<span>Captions, store notes, any public copy.</span></dd></div><div><dt>ui-ux-pro-max, web-design-guidelines, redesign-existing-projects</dt><dd>Broad references for interface work.<span>When stuck.</span></dd></div></dl>
+      </section>
+      <section class="tool-group"><h3>Art and film</h3>
+        <dl><div><dt>Blender</dt><dd>Free 3D. Builds the scene so the camera, layout and light are decided by hand.<span>The first step of any hero picture or film.</span></dd></div><div><dt>Google Flow</dt><dd>Image editing and short video clips. Takes a Blender render and finishes the look without moving anything.<span>Hero art, dome interiors, film clips. Images are free; video costs credits.</span></dd></div><div><dt>Gemini image and voice</dt><dd>Photos for posts and guides, and free voice-overs.<span>Any new picture or narration.</span></dd></div><div><dt>ffmpeg</dt><dd>Encodes, trims, re-times and checks video.<span>Every film and clip.</span></dd></div><div><dt>sharp</dt><dd>Resizes and converts images in bulk.<span>Every image on every site.</span></dd></div><div><dt>image-generation skill</dt><dd>Prompt craft for image models.<span>Before generating anything.</span></dd></div></dl>
+      </section>
+      <section class="tool-group"><h3>Building and shipping</h3>
+        <dl><div><dt>Flutter</dt><dd>Jib and the trivia games.<span>Phone apps and the game engine.</span></dd></div><div><dt>React, Vite and Capacitor</dt><dd>Daytile: one web app wrapped for iPhone and Android.<span>Web-first apps.</span></dd></div><div><dt>Astro</dt><dd>The Jib website and guides.<span>Content sites.</span></dd></div><div><dt>Plain HTML, CSS and a little script</dt><dd>Ommy Base and the trivia sites.<span>Small fast sites with no build step.</span></dd></div><div><dt>Firebase</dt><dd>Hosting, sign-in, database and server functions.<span>The back end of every product.</span></dd></div><div><dt>RevenueCat and Stripe</dt><dd>Subscriptions and web checkout.<span>Anything paid.</span></dd></div><div><dt>Codemagic</dt><dd>iPhone builds.<span>App Store releases.</span></dd></div><div><dt>GitHub Pages</dt><dd>Hosts Ommy Base.<span>Static sites.</span></dd></div><div><dt>Dart and Flutter plugin</dt><dd>Analysis, layout fixes, tests and hot reload.<span>Any Flutter work.</span></dd></div></dl>
+      </section>
+      <section class="tool-group"><h3>Checking and growth</h3>
+        <dl><div><dt>Headless Chrome</dt><dd>Opens a page with no window, at any size, and takes pictures of it.<span>Checking every change on desktop and phone before it goes live.</span></dd></div><div><dt>Claude in Chrome</dt><dd>Works in the real browser with the owner's own sign-ins.<span>Stores, dashboards, schedulers, domain settings.</span></dd></div><div><dt>SEO Audit</dt><dd>Page, technical and Search Console reviews.<span>Every site.</span></dd></div><div><dt>Search Console, Bing Webmaster Tools, IndexNow</dt><dd>Indexing and search data.<span>After every publish.</span></dd></div><div><dt>Google Analytics</dt><dd>Visits and events.<span>Every product.</span></dd></div><div><dt>Social Media Skills, Marketing</dt><dd>Hooks, captions, carousels, scripts, campaign plans.<span>Every post.</span></dd></div></dl>
+      </section>
+    </div>
+  </section>
+
+  <section id="sites" class="band">
+    <div class="band-head"><h2>Sites worth learning from</h2><p>Point at one and say what to take from it.</p></div>
+    <div class="sites"><a class="site" href="https://www.igloo.inc" target="_blank" rel="noopener" data-om="spot press" style="--om-c:#8fb6ff"><b>igloo.inc</b><p>The benchmark for Ommy Base. Scrolling moves you through one 3D place. Take: the whole page as one scene, a camera on the scroll bar, small readouts that make it feel like an instrument.</p><span data-om="nudge">Open the site<i></i></span></a><a class="site" href="https://landonorris.com" target="_blank" rel="noopener" data-om="spot press" style="--om-c:#8fb6ff"><b>landonorris.com</b><p>Personality through motion. Take: big confident type, hover states with character, one strong accent colour.</p><span data-om="nudge">Open the site<i></i></span></a><a class="site" href="https://lusion.co" target="_blank" rel="noopener" data-om="spot press" style="--om-c:#8fb6ff"><b>lusion.co</b><p>A studio site as a showpiece. Take: buttery scroll, elements that react to the cursor, transitions that carry a picture from one page to the next.</p><span data-om="nudge">Open the site<i></i></span></a><a class="site" href="https://linear.app" target="_blank" rel="noopener" data-om="spot press" style="--om-c:#8fb6ff"><b>linear.app</b><p>Restraint. Take: dark surfaces with thin light edges, cards lit by the cursor, tiny well-timed motion.</p><span data-om="nudge">Open the site<i></i></span></a><a class="site" href="https://emilkowal.ski" target="_blank" rel="noopener" data-om="spot press" style="--om-c:#8fb6ff"><b>emilkowal.ski</b><p>Interface craft written down. Take: press scales, easing choices, why exits are faster than entrances.</p><span data-om="nudge">Open the site<i></i></span></a><a class="site" href="https://vercel.com" target="_blank" rel="noopener" data-om="spot press" style="--om-c:#8fb6ff"><b>vercel.com</b><p>Clean product pages. Take: grid discipline, spotlight borders, short copy.</p><span data-om="nudge">Open the site<i></i></span></a><a class="site" href="https://rauno.me" target="_blank" rel="noopener" data-om="spot press" style="--om-c:#8fb6ff"><b>rauno.me</b><p>Interaction details. Take: magnetic and spring effects that stay subtle.</p><span data-om="nudge">Open the site<i></i></span></a><a class="site" href="https://tympanus.net/codrops" target="_blank" rel="noopener" data-om="spot press" style="--om-c:#8fb6ff"><b>Codrops</b><p>A library of web experiments with source. Take: a starting point for any effect seen elsewhere.</p><span data-om="nudge">Open the site<i></i></span></a><a class="site" href="https://uiverse.io" target="_blank" rel="noopener" data-om="spot press" style="--om-c:#8fb6ff"><b>Uiverse</b><p>Open source buttons, cards and loaders. Take: small pieces to restyle.</p><span data-om="nudge">Open the site<i></i></span></a><a class="site" href="https://reactbits.dev" target="_blank" rel="noopener" data-om="spot press" style="--om-c:#8fb6ff"><b>React Bits</b><p>Animated components with source. Take: text effects and backgrounds.</p><span data-om="nudge">Open the site<i></i></span></a><a class="site" href="https://magicui.design" target="_blank" rel="noopener" data-om="spot press" style="--om-c:#8fb6ff"><b>Magic UI</b><p>Animated building blocks. Take: borders, beams and number tickers.</p><span data-om="nudge">Open the site<i></i></span></a></div>
+    <div class="band-head sub"><h2>Benchmarks from the apps</h2></div>
+    <ul class="bench-list"><li><b>Google Calendar</b><p>Month, week and day views, and narrow week columns. Daytile's layout.</p></li><li><b>Google Photos</b><p>Photo grids: three across, hairline gaps, bigger tiles for key photos. Jib's gallery.</p></li><li><b>Duolingo, Phantom, Revolut</b><p>Small wins: important actions feel like wins, and the first minute says quality.</p></li><li><b>Zack D. Films</b><p>Animated shorts: action in frame one, a moving camera, see-inside cutaways.</p></li><li><b>A hand-hung suburban scoreboard</b><p>Tin number plates at a local ground. The anchor for the trivia sites.</p></li><li><b>Jib</b><p>The swipe between rooms, app-first onboarding and the empty slate on sign-out. Reused in Daytile.</p></li></ul>
+  </section>
+</main>
+
+<footer class="foot"><p>© 2026 Ommy. Scene art made in Blender and finished with AI.</p><a href="../" data-om="nudge">Back to the base<i></i></a></footer>
+
+<script src="../assets/kit.js"></script>
+<script src="demos.js"></script>
+<script src="lab.js"></script>
+</body>
+</html>

@@ -3,17 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found | Ommy</title>
+<title>Lost in space | Ommy Base</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="/ommy/img/ommy-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/ommy/assets/site.css">
+<meta name="theme-color" content="#070a14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Unbounded:wght@600&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { display: grid; place-items: center; padding: 24px; text-align: center; color: #ece8df; font: 400 1.05rem/1.6 "Instrument Sans", system-ui, sans-serif;
+    background: radial-gradient(1px 1px at 12% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 68% 14%, #cfd6ea 50%, transparent 51%), radial-gradient(1.5px 1.5px at 83% 62%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 31% 78%, #cfd6ea 50%, transparent 51%), radial-gradient(1px 1px at 52% 41%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 8% 61%, #cfd6ea 50%, transparent 51%), radial-gradient(1px 1px at 92% 30%, #fff 50%, transparent 51%), #070a14; }
+  main { max-width: 30rem; }
+  .mark { width: 56px; height: 56px; margin: 0 auto 28px; border-radius: 50%; border: 9px solid #ece8df; position: relative; }
+  .mark::after { content: ""; position: absolute; top: -13px; right: -13px; width: 14px; height: 14px; border-radius: 50%; background: #ff6a3d; }
+  h1 { font: 600 clamp(1.7rem, 6vw, 2.5rem)/1.1 "Unbounded", system-ui, sans-serif; letter-spacing: -.02em; text-wrap: balance; }
+  p { margin-top: 14px; color: #b9bdcb; text-wrap: pretty; }
+  a { display: inline-flex; align-items: center; min-height: 46px; margin-top: 28px; padding: 0 24px; border-radius: 999px; background: #ff6a3d; color: #070a14; font-weight: 600; text-decoration: none; transition: transform .16s cubic-bezier(.23, 1, .32, 1); }
+  a:active { transform: scale(.97); }
+  a:focus-visible { outline: 2px solid #ece8df; outline-offset: 3px; }
+</style>
 </head>
 <body>
-<main class="hero"><div class="wrap">
-<p class="eyebrow">404</p>
-<h1>That page isn't here.</h1>
-<p class="lede">It may have moved. Everything Ommy makes is on the home page.</p>
-<div class="hero-cta"><a class="btn btn-dark" href="/ommy/">Go to the home page</a></div>
-</div></main>
+<main>
+  <div class="mark" aria-hidden="true"></div>
+  <h1>Nothing at these coordinates.</h1>
+  <p>That page isn't here. It may have moved. Everything Ommy makes is back at the base.</p>
+  <a id="home" href="/">Back to the base</a>
+</main>
+<script>if (location.hostname.endsWith("github.io")) document.getElementById("home").href = "/ommy/";</script>
 </body>
 </html>

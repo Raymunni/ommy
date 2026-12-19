@@ -6,7 +6,7 @@
 <title>Ommy Base | Apps and games made in Australia</title>
 <meta name="description" content="Ommy makes Jib, the home jobs planner, Daytile, the travel planner you can see, and the Sin Bin family of free sports trivia games.">
 <link rel="canonical" href="https://raymunni.github.io/ommy/">
-<meta name="theme-color" content="#0b0f1c">
+<meta name="theme-color" content="#070a14">
 <link rel="icon" href="img/ommy-mark.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -25,9 +25,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Unbounded:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/kit.css">
 <link rel="stylesheet" href="assets/site.css">
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js")}</script>
 
 <script type="application/ld+json">
 {
@@ -113,247 +113,164 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#jib">Skip to the apps</a>
 
 <header class="top">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="Ommy Base home">
-      <img src="img/ommy-mark.svg" width="32" height="32" alt=""> Ommy Base
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#apps">Apps</a>
-      <a href="#games" class="hide-s">Games</a>
-      <a href="#about" class="hide-s">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
+  <a class="brand" href="#base"><img src="img/ommy-mark.svg" alt="" width="28" height="28">Ommy Base</a>
+  <nav aria-label="Sections">
+    <a href="#jib" data-om="nudge">Apps</a>
+    <a href="#games" data-om="nudge">Games</a>
+    <a href="lab/" data-om="nudge">Workshop</a>
+    <a href="#radio" data-om="nudge">Contact</a>
+  </nav>
 </header>
 
-<main id="main">
-  <section class="hero" aria-labelledby="hero-h">
-    <svg class="stars" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="0" cy="755" r="0.54" opacity="0.69"/><circle cx="767" cy="270" r="1.03" opacity="0.58"/><circle cx="986" cy="521" r="0.57" opacity="0.47"/><circle cx="1019" cy="572" r="0.97" opacity="0.53"/><circle cx="1328" cy="662" r="0.81" opacity="0.80"/><circle cx="991" cy="528" r="1.17" opacity="0.80"/><circle cx="536" cy="275" r="0.65" opacity="0.34"/><circle cx="429" cy="351" r="1.19" opacity="0.58"/><circle cx="1050" cy="720" r="0.60" opacity="0.59"/><circle cx="733" cy="346" r="1.17" opacity="0.28"/><circle cx="526" cy="282" r="1.18" opacity="0.56"/><circle cx="238" cy="333" r="0.68" opacity="0.50"/><circle cx="479" cy="436" r="0.56" opacity="0.79"/><circle cx="659" cy="708" r="0.92" opacity="0.56"/><circle cx="727" cy="565" r="1.42" opacity="0.67"/><circle cx="362" cy="481" r="0.65" opacity="0.48"/><circle cx="1144" cy="720" r="1.09" opacity="0.30"/><circle cx="586" cy="126" r="1.25" opacity="0.38"/><circle cx="911" cy="118" r="0.88" opacity="0.33"/><circle cx="1327" cy="725" r="1.81" opacity="0.79"/><circle cx="1096" cy="226" r="0.57" opacity="0.30"/><circle cx="2" cy="506" r="1.02" opacity="0.54"/><circle cx="990" cy="195" r="1.29" opacity="0.47"/><circle cx="1288" cy="97" r="0.35" opacity="0.80"/><circle cx="917" cy="756" r="1.16" opacity="0.36"/><circle cx="1395" cy="464" r="0.59" opacity="0.38"/><circle cx="301" cy="463" r="1.04" opacity="0.67"/><circle cx="1028" cy="409" r="0.45" opacity="0.80"/><circle cx="188" cy="564" r="1.13" opacity="0.78"/><circle cx="1240" cy="814" r="1.71" opacity="0.50"/><circle cx="357" cy="597" r="1.42" opacity="0.39"/><circle cx="583" cy="727" r="0.67" opacity="0.62"/><circle cx="1058" cy="275" r="0.73" opacity="0.37"/><circle cx="449" cy="808" r="1.61" opacity="0.77"/><circle cx="1322" cy="164" r="0.47" opacity="0.55"/><circle cx="803" cy="633" r="1.49" opacity="0.36"/><circle cx="643" cy="136" r="0.82" opacity="0.59"/><circle cx="730" cy="621" r="1.03" opacity="0.27"/><circle cx="430" cy="444" r="1.00" opacity="0.42"/><circle cx="339" cy="541" r="0.42" opacity="0.71"/><circle cx="1185" cy="751" r="1.64" opacity="0.83"/><circle cx="36" cy="625" r="1.00" opacity="0.79"/><circle cx="53" cy="111" r="0.45" opacity="0.30"/><circle cx="14" cy="496" r="1.25" opacity="0.33"/><circle cx="291" cy="553" r="0.76" opacity="0.85"/><circle cx="609" cy="552" r="0.71" opacity="0.50"/><circle cx="88" cy="189" r="1.23" opacity="0.34"/><circle cx="1333" cy="417" r="0.54" opacity="0.61"/><circle cx="246" cy="64" r="0.93" opacity="0.58"/><circle cx="692" cy="815" r="0.72" opacity="0.44"/><circle cx="6" cy="5" r="0.43" opacity="0.39"/><circle cx="1331" cy="638" r="0.74" opacity="0.76"/><circle cx="1386" cy="657" r="0.86" opacity="0.46"/><circle cx="586" cy="408" r="0.86" opacity="0.68"/><circle cx="958" cy="519" r="1.15" opacity="0.76"/><circle cx="1423" cy="359" r="1.21" opacity="0.84"/><circle cx="515" cy="65" r="1.14" opacity="0.68"/><circle cx="1063" cy="783" r="0.54" opacity="0.39"/><circle cx="1150" cy="85" r="1.74" opacity="0.63"/><circle cx="1025" cy="439" r="1.13" opacity="0.59"/><circle cx="1258" cy="222" r="0.74" opacity="0.49"/><circle cx="270" cy="483" r="1.16" opacity="0.74"/><circle cx="487" cy="560" r="0.45" opacity="0.43"/><circle cx="1326" cy="1" r="0.71" opacity="0.26"/><circle cx="998" cy="736" r="0.54" opacity="0.82"/><circle cx="1008" cy="144" r="0.91" opacity="0.26"/><circle cx="1169" cy="485" r="0.47" opacity="0.45"/><circle cx="1029" cy="783" r="0.88" opacity="0.72"/><circle cx="1012" cy="602" r="0.44" opacity="0.28"/><circle cx="883" cy="184" r="0.58" opacity="0.38"/><circle cx="893" cy="516" r="0.57" opacity="0.79"/><circle cx="76" cy="566" r="1.06" opacity="0.65"/><circle cx="1159" cy="86" r="1.50" opacity="0.74"/><circle cx="612" cy="710" r="1.00" opacity="0.79"/><circle cx="1236" cy="156" r="0.49" opacity="0.33"/><circle cx="1366" cy="783" r="0.42" opacity="0.41"/><circle cx="1355" cy="713" r="1.32" opacity="0.37"/><circle cx="43" cy="385" r="0.48" opacity="0.44"/><circle cx="693" cy="186" r="0.39" opacity="0.31"/><circle cx="906" cy="384" r="1.01" opacity="0.56"/><circle cx="1009" cy="318" r="1.22" opacity="0.71"/><circle cx="1385" cy="583" r="1.07" opacity="0.35"/><circle cx="94" cy="596" r="0.74" opacity="0.58"/><circle cx="557" cy="405" r="0.41" opacity="0.30"/><circle cx="510" cy="283" r="0.93" opacity="0.33"/><circle cx="75" cy="1" r="1.13" opacity="0.28"/><circle cx="1106" cy="261" r="1.17" opacity="0.73"/><circle cx="17" cy="815" r="0.93" opacity="0.51"/><circle cx="48" cy="142" r="1.03" opacity="0.40"/><circle cx="1235" cy="667" r="0.76" opacity="0.43"/><circle cx="365" cy="723" r="0.96" opacity="0.55"/><circle cx="1248" cy="672" r="1.03" opacity="0.83"/><circle cx="996" cy="234" r="0.64" opacity="0.77"/><circle cx="235" cy="693" r="1.08" opacity="0.53"/><circle cx="1146" cy="680" r="0.56" opacity="0.37"/><circle cx="34" cy="474" r="0.91" opacity="0.76"/><circle cx="1246" cy="667" r="0.86" opacity="0.53"/><circle cx="556" cy="441" r="0.82" opacity="0.48"/><circle cx="720" cy="201" r="1.04" opacity="0.43"/><circle cx="367" cy="503" r="1.19" opacity="0.59"/><circle cx="455" cy="492" r="0.92" opacity="0.59"/><circle cx="233" cy="171" r="0.65" opacity="0.63"/><circle cx="1259" cy="528" r="0.66" opacity="0.49"/><circle cx="181" cy="127" r="0.78" opacity="0.48"/><circle cx="132" cy="520" r="0.76" opacity="0.31"/><circle cx="1210" cy="225" r="0.46" opacity="0.37"/><circle cx="630" cy="164" r="0.87" opacity="0.70"/><circle cx="1130" cy="404" r="0.97" opacity="0.32"/><circle cx="898" cy="604" r="1.56" opacity="0.83"/><circle cx="418" cy="816" r="0.44" opacity="0.43"/><circle cx="1233" cy="737" r="0.84" opacity="0.39"/><circle cx="770" cy="637" r="1.08" opacity="0.66"/><circle cx="838" cy="780" r="0.38" opacity="0.69"/><circle cx="741" cy="504" r="0.96" opacity="0.28"/><circle cx="1017" cy="804" r="0.96" opacity="0.59"/><circle cx="314" cy="517" r="0.75" opacity="0.26"/><circle cx="1242" cy="535" r="1.35" opacity="0.70"/><circle cx="1351" cy="468" r="0.53" opacity="0.40"/><circle cx="643" cy="355" r="0.86" opacity="0.72"/><circle cx="1210" cy="70" r="0.90" opacity="0.50"/><circle cx="457" cy="238" r="0.68" opacity="0.51"/><circle cx="915" cy="413" r="0.74" opacity="0.62"/><circle cx="1293" cy="775" r="1.10" opacity="0.84"/><circle cx="934" cy="332" r="0.40" opacity="0.42"/><circle cx="41" cy="689" r="0.57" opacity="0.65"/><circle cx="319" cy="223" r="1.03" opacity="0.43"/><circle cx="899" cy="620" r="1.09" opacity="0.80"/><circle cx="1106" cy="782" r="0.51" opacity="0.27"/><circle cx="1416" cy="391" r="0.82" opacity="0.75"/><circle cx="1019" cy="648" r="0.45" opacity="0.62"/><circle cx="1079" cy="72" r="0.71" opacity="0.71"/><circle cx="973" cy="518" r="1.19" opacity="0.85"/><circle cx="890" cy="592" r="1.15" opacity="0.35"/><circle cx="495" cy="571" r="0.77" opacity="0.84"/><circle cx="645" cy="452" r="0.44" opacity="0.35"/><circle cx="266" cy="687" r="1.25" opacity="0.57"/><circle cx="185" cy="392" r="0.36" opacity="0.58"/><circle cx="1179" cy="356" r="0.41" opacity="0.63"/><circle cx="627" cy="107" r="0.37" opacity="0.80"/><circle cx="1037" cy="730" r="0.96" opacity="0.75"/><circle cx="396" cy="554" r="0.35" opacity="0.32"/><circle cx="128" cy="48" r="0.46" opacity="0.38"/><circle cx="520" cy="537" r="0.57" opacity="0.68"/><circle cx="1080" cy="558" r="0.51" opacity="0.42"/><circle cx="787" cy="331" r="0.72" opacity="0.58"/><circle cx="1266" cy="699" r="0.67" opacity="0.83"/><circle cx="1065" cy="768" r="1.21" opacity="0.80"/><circle cx="1027" cy="466" r="1.16" opacity="0.36"/><circle cx="693" cy="362" r="1.02" opacity="0.67"/><circle cx="881" cy="5" r="1.03" opacity="0.59"/></svg>
-    <div class="earth" aria-hidden="true"></div>
-    <div class="meteor" aria-hidden="true"></div>
-
-    <div class="wrap hero-copy">
-      <h1 id="hero-h">Ommy Base</h1>
-      <p class="sub">Useful apps and good games, made at one small base.</p>
-      <p class="lede">Ommy makes Jib for jobs around the house, Daytile for planning trips, and four trivia games for nights in with your mates.</p>
-      <ul class="dock" aria-label="What we make">
-        <li><a href="#jib-h" data-mod="jib" style="--c:#73aaff"><img src="img/icon-jib.webp" width="30" height="30" alt=""> Jib</a></li>
-        <li><a href="#daytile-h" data-mod="daytile" style="--c:#ffc85c"><img src="img/icon-daytile.webp" width="30" height="30" alt=""> Daytile</a></li>
-        <li><a href="#sinbin-h" data-mod="sinbin" style="--c:#6dbb6a"><img src="img/icon-sinbin.webp" width="30" height="30" alt=""> Sin Bin</a></li>
-        <li><a href="#sy-h" data-mod="sy" style="--c:#ffd220"><img src="img/icon-secondyellow.webp" width="30" height="30" alt=""> Second Yellow</a></li>
-        <li><a href="#speccy-h" data-mod="speccy" style="--c:#d9452f"><img src="img/icon-speccy.webp" width="30" height="30" alt=""> Speccy</a></li>
-        <li><a href="#hag-h" data-mod="hag" style="--c:#ffa24d"><img src="img/icon-haveago.webp" width="30" height="30" alt=""> Have a Go</a></li>
-      </ul>
+<!-- The fixed scene. journey.js flies the camera as the page scrolls. -->
+<div class="stage" id="stage">
+  <div class="cam" id="cam">
+    <img class="plate" src="img/hero-2720.webp" srcset="img/hero-1600.webp 1600w, img/hero-2720.webp 2720w" sizes="(max-width: 800px) 1600px, 2720px" width="2720" height="1530" alt="Ommy Base on the moon: six lit domes in a row, a radio mast, and Earth in the sky" fetchpriority="high">
+    <video class="plate live" id="live" muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="img/hero-loop.mp4"></video>
+    <i class="beacon" id="beacon" aria-hidden="true"></i>
+    <i class="tw t1" aria-hidden="true"></i><i class="tw t2" aria-hidden="true"></i><i class="tw t3" aria-hidden="true"></i><i class="tw t4" aria-hidden="true"></i><i class="tw t5" aria-hidden="true"></i>
+    <div class="calls" id="calls">
+      <a class="call" data-p="jib" href="#jib" style="--x:26.4%;--y:63.5%;--w:16%;--c:#73aaff;--lift:22px"><span class="glow"></span><span class="tag"><img src="img/icon-jib.webp" alt="" width="26" height="26"><b>Jib</b><em>Home jobs planner</em></span></a>
+      <a class="call" data-p="daytile" href="#daytile" style="--x:40.7%;--y:64%;--w:13%;--c:#ffc85c;--lift:70px"><span class="glow"></span><span class="tag"><img src="img/icon-daytile.webp" alt="" width="26" height="26"><b>Daytile</b><em>Travel planner</em></span></a>
+      <a class="call" data-p="sinbin" href="#games" style="--x:52.6%;--y:64.6%;--w:10.6%;--c:#6dbb6a;--lift:22px"><span class="glow"></span><span class="tag"><img src="img/icon-sinbin.webp" alt="" width="26" height="26"><b>Sin Bin</b><em>NRL trivia</em></span></a>
+      <a class="call" data-p="sy" href="#games" style="--x:62.4%;--y:65.4%;--w:8.8%;--c:#ffd220;--lift:70px"><span class="glow"></span><span class="tag"><img src="img/icon-secondyellow.webp" alt="" width="26" height="26"><b>Second Yellow</b><em>Soccer trivia</em></span></a>
+      <a class="call" data-p="speccy" href="#games" style="--x:70%;--y:66.2%;--w:7.6%;--c:#ff6b52;--lift:22px"><span class="glow"></span><span class="tag"><img src="img/icon-speccy.webp" alt="" width="26" height="26"><b>Speccy</b><em>AFL trivia</em></span></a>
+      <a class="call" data-p="hag" href="#games" style="--x:76.5%;--y:67%;--w:6.6%;--c:#ffa24d;--lift:70px"><span class="glow"></span><span class="tag"><img src="img/icon-haveago.webp" alt="" width="26" height="26"><b>Have a Go</b><em>Aussie sports trivia</em></span></a>
     </div>
-
-    <div class="moon">
-      <svg viewBox="0 0 1440 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ommy Base on the moon: six lit domes, one for each product, beside a radio mast, with Earth in the sky">
-        <defs>
-          <linearGradient id="ground" gradientUnits="userSpaceOnUse" x1="0" y1="220" x2="0" y2="440">
-            <stop offset="0" stop-color="#dcd8ce"/>
-            <stop offset=".18" stop-color="#aeaba3"/>
-            <stop offset=".6" stop-color="#4a4c54"/>
-            <stop offset="1" stop-color="#1a1e29"/>
-          </linearGradient>
-          <radialGradient id="dome" cx=".32" cy=".25" r=".9">
-            <stop offset="0" stop-color="#f4f1ea"/>
-            <stop offset=".45" stop-color="#bdbab2"/>
-            <stop offset="1" stop-color="#6f6e6a"/>
-          </radialGradient>
-          <filter id="soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
-        </defs>
-        <ellipse cx="720" cy="1700" rx="1700" ry="1480" fill="url(#ground)"/>
-        <ellipse cx="720" cy="1700" rx="1700" ry="1480" fill="none" stroke="#f6f2e9" stroke-opacity=".55" stroke-width="1.5"/>
-        <g fill="#000" fill-opacity=".16">
-          <ellipse cx="290" cy="300" rx="74" ry="11"/>
-          <ellipse cx="1170" cy="286" rx="92" ry="13"/>
-          <ellipse cx="1010" cy="352" rx="128" ry="20"/>
-          <ellipse cx="400" cy="384" rx="160" ry="25"/>
-          <ellipse cx="1330" cy="398" rx="118" ry="19"/>
-          <ellipse cx="130" cy="362" rx="62" ry="10"/>
-          <ellipse cx="730" cy="404" rx="92" ry="14"/>
-        </g>
-        <g fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="1.5">
-          <path d="M218 302 a74 11 0 0 0 144 0"/>
-          <path d="M1080 288 a92 13 0 0 0 180 0"/>
-          <path d="M884 355 a128 20 0 0 0 254 0"/>
-          <path d="M242 388 a160 25 0 0 0 316 0"/>
-        </g>
-
-        <ellipse cx="760" cy="236" rx="270" ry="9" fill="#000" fill-opacity=".28"/>
-        <rect x="560" y="220" width="400" height="9" rx="4" fill="#8e8b84"/>
-
-        <g class="mast">
-          <line x1="528" y1="234" x2="528" y2="158" stroke="#bdbab2" stroke-width="3"/>
-          <line x1="528" y1="190" x2="546" y2="234" stroke="#8e8b84" stroke-width="2"/>
-          <line x1="528" y1="190" x2="510" y2="234" stroke="#8e8b84" stroke-width="2"/>
-          <path d="M512 176 q16 -14 32 0" fill="none" stroke="#bdbab2" stroke-width="3"/>
-          <circle class="beacon-halo" cx="528" cy="152" r="6"/>
-          <circle class="beacon" cx="528" cy="152" r="4.5"/>
-        </g>
-
-        <g class="mod" data-mod="jib"><ellipse class="glow" cx="600" cy="238" rx="74" ry="11" fill="#73aaff" filter="url(#soft)"/><path d="M554 233 A46 46 0 0 1 646 233 Z" fill="url(#dome)"/><rect class="lamp" x="575" y="212" width="50" height="7" rx="3.5" fill="#73aaff"/><rect x="592" y="222" width="16" height="11" rx="2" fill="#3a3a3d"/></g>
-        <g class="mod" data-mod="daytile"><ellipse class="glow" cx="702" cy="238" rx="58" ry="10" fill="#ffc85c" filter="url(#soft)"/><path d="M666 233 A36 36 0 0 1 738 233 Z" fill="url(#dome)"/><rect class="lamp" x="683" y="217" width="38" height="6" rx="3" fill="#ffc85c"/></g>
-        <g class="mod" data-mod="sinbin"><ellipse class="glow" cx="786" cy="238" rx="50" ry="9" fill="#6dbb6a" filter="url(#soft)"/><path d="M756 233 A30 30 0 0 1 816 233 Z" fill="url(#dome)"/><rect class="lamp" x="770" y="220" width="32" height="5" rx="2.5" fill="#6dbb6a"/></g>
-        <g class="mod" data-mod="sy"><ellipse class="glow" cx="848" cy="238" rx="40" ry="8" fill="#ffd220" filter="url(#soft)"/><path d="M824 233 A24 24 0 0 1 872 233 Z" fill="url(#dome)"/><rect class="lamp" x="836" y="223" width="24" height="4.5" rx="2.25" fill="#ffd220"/></g>
-        <g class="mod" data-mod="speccy"><ellipse class="glow" cx="900" cy="238" rx="38" ry="8" fill="#d9452f" filter="url(#soft)"/><path d="M878 233 A22 22 0 0 1 922 233 Z" fill="url(#dome)"/><rect class="lamp" x="889" y="224" width="22" height="4.5" rx="2.25" fill="#d9452f"/></g>
-        <g class="mod" data-mod="hag"><ellipse class="glow" cx="948" cy="238" rx="36" ry="8" fill="#ffa24d" filter="url(#soft)"/><path d="M928 233 A20 20 0 0 1 968 233 Z" fill="url(#dome)"/><rect class="lamp" x="938" y="225" width="20" height="4" rx="2" fill="#ffa24d"/></g>
-      </svg>
-    </div>
-  </section>
-
-  <div class="surface">
-    <section class="section" id="apps" aria-labelledby="apps-h">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="apps-h">The apps</h2>
-          <p>Two apps for the busy parts of life. One keeps the house on track, the other lays out the holiday.</p>
-        </div>
-
-        <div class="grid">
-          <article class="card feature card-jib" aria-labelledby="jib-h">
-            <div class="card-body">
-              <div class="card-top">
-                <img class="card-icon" src="img/icon-jib.webp" width="56" height="56" alt="Jib app icon">
-                <div><h3 id="jib-h">Jib</h3><p class="kind">Home jobs planner</p></div>
-              </div>
-              <p class="pitch">The home jobs app for people with no time. Snap a photo and Jib writes the steps, shopping list and cost, and flags anything that legally needs a tradie.</p>
-              <ul class="meta" aria-label="Platforms">
-                <li>iPhone</li><li>Android</li><li>Made for Australian homes</li>
-              </ul>
-              <div class="links">
-                <a href="https://jibapp.com.au">Visit jibapp.com.au</a>
-                <a href="https://apps.apple.com/app/id6814005599">App Store</a>
-                <a href="https://play.google.com/store/apps/details?id=com.jibjobs.app">Google Play</a>
-              </div>
-            </div>
-            <div class="card-shot">
-              <img src="img/shot-jib.webp" width="1400" height="788" loading="lazy" alt="Jib on two iPhones: a list of home jobs for Our place, and a living room shown before and after with an AI preview">
-            </div>
-          </article>
-
-          <article class="card feature card-daytile" aria-labelledby="daytile-h">
-            <div class="card-body">
-              <div class="card-top">
-                <img class="card-icon" src="img/icon-daytile.webp" width="56" height="56" alt="Daytile app icon">
-                <div><h3 id="daytile-h">Daytile</h3><p class="kind">Travel planner. Plans you can see.</p></div>
-              </div>
-              <p class="pitch">A travel planner that lays your whole trip out like a week, with every plan as a photo tile you drag onto your days. Tilly, the planner's helper, fills the gaps.</p>
-              <ul class="meta" aria-label="Platforms">
-                <li>iPhone</li><li>Web</li><li>Coming soon to Android</li>
-              </ul>
-              <div class="links">
-                <a href="https://daytile.xyz">Visit daytile.xyz</a>
-                <a href="https://apps.apple.com/au/app/daytile-travel-planner/id6844828507">App Store</a>
-                <a href="https://daytile.xyz/app">Plan in your browser</a>
-              </div>
-            </div>
-            <div class="card-shot">
-              <img src="img/shot-daytile.webp" width="640" height="1138" loading="lazy" alt="Daytile week view on an iPhone, with a trip's plans shown as photo tiles across the days">
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="games" aria-labelledby="games-h">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="games-h">The games</h2>
-          <p>Sin Bin is the original, with three sister sites for other sports. They run in the browser: one person hosts, everyone joins the room on their own phone, and there's nothing to install. Free to play, with optional question packs.</p>
-        </div>
-
-        <div class="grid">
-          <article class="card card-sinbin" aria-labelledby="sinbin-h">
-            <div class="card-art"><img src="img/art-sinbin.webp" width="800" height="450" loading="lazy" alt="Comic poster art of mates on a couch cheering and groaning at the footy on TV, phones in hand"></div>
-            <div class="card-body">
-              <div class="card-top">
-                <img class="card-icon" src="img/icon-sinbin.webp" width="56" height="56" alt="Sin Bin icon">
-                <div><h3 id="sinbin-h">Sin Bin</h3><p class="kind">NRL trivia</p></div>
-              </div>
-              <p class="pitch">Free NRL trivia for footy nights. Grand finals, Origin and legends, plus bluffing, banter and drawing rounds.</p>
-              <div class="links"><a href="https://sinbin.lol">Play at sinbin.lol</a></div>
-            </div>
-          </article>
-
-          <article class="card card-secondyellow" aria-labelledby="sy-h">
-            <div class="card-art"><img src="img/art-secondyellow.webp" width="720" height="720" loading="lazy" alt="Comic poster art of a referee holding up a yellow card under stadium lights"></div>
-            <div class="card-body">
-              <div class="card-top">
-                <img class="card-icon" src="img/icon-secondyellow.webp" width="56" height="56" alt="Second Yellow icon">
-                <div><h3 id="sy-h">Second Yellow</h3><p class="kind">Soccer trivia</p></div>
-              </div>
-              <p class="pitch">Free soccer trivia for match nights. World Cup, Premier League and legends questions, plus bluffing and drawing rounds.</p>
-              <div class="links"><a href="https://secondyellow.lol">Play at secondyellow.lol</a></div>
-            </div>
-          </article>
-
-          <article class="card card-speccy" aria-labelledby="speccy-h">
-            <div class="card-art"><img src="img/art-speccy.webp" width="720" height="720" loading="lazy" alt="Comic poster art of a footballer taking a high mark over an opponent at night"></div>
-            <div class="card-body">
-              <div class="card-top">
-                <img class="card-icon" src="img/icon-speccy.webp" width="56" height="56" alt="Speccy icon">
-                <div><h3 id="speccy-h">Speccy</h3><p class="kind">AFL trivia</p></div>
-              </div>
-              <p class="pitch">Free AFL trivia for footy nights. Hundreds of questions, plus bluffing, banter and guernsey drawing rounds.</p>
-              <div class="links"><a href="https://speccy.lol">Play at speccy.lol</a></div>
-            </div>
-          </article>
-
-          <article class="card card-haveago" aria-labelledby="hag-h">
-            <div class="card-art"><img src="img/art-haveago.webp" width="720" height="720" loading="lazy" alt="Comic poster art of a backyard cricketer celebrating, hat flying, next to a wheelie bin"></div>
-            <div class="card-body">
-              <div class="card-top">
-                <img class="card-icon" src="img/icon-haveago.webp" width="56" height="56" alt="Have a Go icon">
-                <div><h3 id="hag-h">Have a Go</h3><p class="kind">Australian sports trivia</p></div>
-              </div>
-              <p class="pitch">Free Aussie sports trivia for the pub, the barbie or the office. Cricket, the Cup, Bathurst, tennis, netball and more.</p>
-              <div class="links"><a href="https://haveago.lol">Play at haveago.lol</a></div>
-            </div>
-          </article>
-        </div>
-        <p class="fine">The trivia games are independent and fan made. They are not affiliated with or endorsed by any league, club, competition or player.</p>
-      </div>
-    </section>
-
-    <section class="section" id="about" aria-labelledby="about-h">
-      <div class="wrap about">
-        <div class="section-head">
-          <h2 id="about-h">Who runs the base</h2>
-        </div>
-        <div>
-          <p>Ommy is an independent studio based in Australia. Jib was built by a dad in Queensland for his own house, as a better way to keep track of everything that needs doing around it.</p>
-          <p>Ommy also makes Daytile, for planning trips you can see at a glance, and a set of browser trivia games made for nights in with mates. Each one is built to do one job well, look good doing it, and stay simple enough to pick up in seconds.</p>
-          <p>Every product is designed, built and run in house, from the code to the art to the support inbox.</p>
-          <ul class="facts">
-            <li><span>Based in</span><span>Australia</span></li>
-            <li><span>Products</span><span>2 apps, 4 games</span></li>
-            <li><span>Platforms</span><span>iPhone, Android, web</span></li>
-            <li><span>Built with</span><span>Flutter, React, Capacitor, Firebase</span></li>
-            <li><span>On your card statement</span><span>OMMY* and the product name</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact" aria-labelledby="contact-h">
-      <div class="wrap">
-        <div class="contact">
-          <h2 id="contact-h">Radio the base</h2>
-          <p>Support for any Ommy app or game, a question about a charge marked OMMY*, or an idea for working together. One inbox covers it all.</p>
-          <a class="mail" href="mailto:ommybase@gmail.com">ommybase@gmail.com</a>
-        </div>
-      </div>
-    </section>
   </div>
-</main>
+  <div class="scene" data-s="jib" style="--bg:#020d1c;background-image:url(img/scene-jib.webp)"></div>
+  <div class="scene" data-s="daytile" style="--bg:#131a30;background-image:url(img/scene-daytile.webp)"></div>
+  <div class="scene" data-s="workshop" style="--bg:#14120f;background-image:url(img/scene-workshop.webp)"></div>
+  <div class="veil" id="veil"></div>
+</div>
 
-<footer>
-  <div class="wrap">
-    <span>&copy; 2026 Ommy</span>
+<nav class="rail" aria-label="Jump to">
+  <a href="#base"><span>The base</span></a>
+  <a href="#jib"><span>Jib</span></a>
+  <a href="#daytile"><span>Daytile</span></a>
+  <a href="#games"><span>The games</span></a>
+  <a href="#workshop"><span>The Workshop</span></a>
+  <a href="#about"><span>Who runs the base</span></a>
+  <a href="#radio"><span>Radio the base</span></a>
+</nav>
+
+<main>
+
+<section class="hero" id="base" data-pose="wide">
+  <div class="hero-copy">
+    <h1 data-om="rise">Ommy Base</h1>
+    <p class="sub">Useful apps and good games, made at one small base.</p>
+  </div>
+  <ul class="manifest" aria-label="Products">
+    <li><a href="#jib" style="--c:#73aaff"><img src="img/icon-jib.webp" alt="" width="34" height="34"><b>Jib</b><em>Home jobs planner</em></a></li>
+    <li><a href="#daytile" style="--c:#ffc85c"><img src="img/icon-daytile.webp" alt="" width="34" height="34"><b>Daytile</b><em>Travel planner</em></a></li>
+    <li><a href="#games" style="--c:#6dbb6a"><img src="img/icon-sinbin.webp" alt="" width="34" height="34"><b>Sin Bin</b><em>NRL trivia</em></a></li>
+    <li><a href="#games" style="--c:#ffd220"><img src="img/icon-secondyellow.webp" alt="" width="34" height="34"><b>Second Yellow</b><em>Soccer trivia</em></a></li>
+    <li><a href="#games" style="--c:#ff6b52"><img src="img/icon-speccy.webp" alt="" width="34" height="34"><b>Speccy</b><em>AFL trivia</em></a></li>
+    <li><a href="#games" style="--c:#ffa24d"><img src="img/icon-haveago.webp" alt="" width="34" height="34"><b>Have a Go</b><em>Aussie sports trivia</em></a></li>
+  </ul>
+  <p class="hud coords" data-om="scramble" data-om-when="view" data-om-text="LAT 0.67 N   LON 23.47 E">LAT 0.67 N   LON 23.47 E</p>
+  <a class="hud go" href="#jib">Scroll to go inside<i aria-hidden="true"></i></a>
+</section>
+
+<section class="stop" id="jib" data-pose="jib" data-scene="jib" style="--c:#73aaff;--bg:#020d1c" aria-labelledby="jib-h">
+  <div class="pin">
+    <article class="panel" data-om="spot" data-demo-card="jib">
+      <p class="who"><img src="img/icon-jib.webp" alt="" width="48" height="48"><span><b>Jib</b><em>Home jobs planner</em></span></p>
+      <h2 id="jib-h">The home jobs app for people with no time.</h2>
+      <p class="pitch">Snap a photo and Jib writes the steps, shopping list and cost, and flags anything that legally needs a tradie.</p>
+      <ul class="tags" aria-label="Platforms"><li>iPhone</li><li>Android</li><li>Made for Australian homes</li></ul>
+      <div class="btns">
+        <a class="btn primary" data-om="magnetic" href="https://jibapp.com.au"><span>Get Jib</span></a>
+        <button class="btn ghost" data-om="press" data-demo="jib" hidden>Take a look inside</button>
+      </div>
+      <p class="more"><a data-om="nudge" href="https://apps.apple.com/app/id6814005599">App Store<i aria-hidden="true"></i></a><a data-om="nudge" href="https://play.google.com/store/apps/details?id=com.jibjobs.app">Google Play<i aria-hidden="true"></i></a></p>
+    </article>
+  </div>
+</section>
+
+<section class="stop" id="daytile" data-pose="daytile" data-scene="daytile" style="--c:#ffc85c;--bg:#131a30" aria-labelledby="daytile-h">
+  <div class="pin">
+    <article class="panel" data-om="spot" data-demo-card="daytile">
+      <p class="who"><img src="img/icon-daytile.webp" alt="" width="48" height="48"><span><b>Daytile</b><em>Travel planner</em></span></p>
+      <h2 id="daytile-h">Plans you can see.</h2>
+      <p class="pitch">A travel planner that lays your whole trip out like a week, with every plan as a photo tile you drag onto your days. Tilly, the planner's helper, fills the gaps.</p>
+      <ul class="tags" aria-label="Platforms"><li>iPhone</li><li>Web</li><li>Coming soon to Android</li></ul>
+      <div class="btns">
+        <a class="btn primary" data-om="magnetic" href="https://daytile.xyz"><span>Get Daytile</span></a>
+        <button class="btn ghost" data-om="press" data-demo="daytile" hidden>Take a look inside</button>
+      </div>
+      <p class="more"><a data-om="nudge" href="https://apps.apple.com/au/app/daytile-travel-planner/id6844828507">App Store<i aria-hidden="true"></i></a><a data-om="nudge" href="https://daytile.xyz/app">Plan in your browser<i aria-hidden="true"></i></a></p>
+    </article>
+  </div>
+</section>
+
+<section class="stop games" id="games" data-pose="games" style="--c:#6dbb6a;--bg:#0b0f1c" aria-labelledby="games-h">
+  <div class="pin">
+    <div class="games-in">
+      <div class="games-head">
+        <h2 id="games-h">The games</h2>
+        <p>Sin Bin is the original, with three sister sites for other sports. They run in the browser: one person hosts, everyone joins the room on their own phone, and there's nothing to install. Free to play, with optional question packs.</p>
+      </div>
+      <div class="tiles" data-om="stagger" data-om-when="view">
+        <button class="tile" data-om="tilt" data-g="sinbin" style="--c:#6dbb6a;--om-c:#6dbb6a;--bg:#12251a"><img src="img/scene-sinbin.webp" alt="" width="1280" height="720" loading="lazy"><span class="tname"><b>Sin Bin</b><em>NRL trivia</em></span></button>
+        <button class="tile" data-om="tilt" data-g="sy" style="--c:#ffd220;--om-c:#ffd220;--bg:#0f1838"><img src="img/scene-secondyellow.webp" alt="" width="1280" height="720" loading="lazy"><span class="tname"><b>Second Yellow</b><em>Soccer trivia</em></span></button>
+        <button class="tile" data-om="tilt" data-g="speccy" style="--c:#ff6b52;--om-c:#ff6b52;--bg:#3a1217"><img src="img/scene-speccy.webp" alt="" width="1280" height="720" loading="lazy"><span class="tname"><b>Speccy</b><em>AFL trivia</em></span></button>
+        <button class="tile" data-om="tilt" data-g="hag" style="--c:#ffa24d;--om-c:#ffa24d;--bg:#0b2b34"><img src="img/scene-haveago.webp" alt="" width="1280" height="720" loading="lazy"><span class="tname"><b>Have a Go</b><em>Aussie sports trivia</em></span></button>
+      </div>
+      <p class="fine">The trivia games are independent and fan made. They are not affiliated with or endorsed by any league, club, competition or player.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stop" id="workshop" data-pose="yard" data-scene="workshop" style="--c:#ff6a3d;--bg:#14120f" aria-labelledby="workshop-h">
+  <div class="pin">
+    <article class="panel" data-om="spot">
+      <p class="who"><img src="img/ommy-mark.svg" alt="" width="48" height="48"><span><b>The Workshop</b><em>Design archive</em></span></p>
+      <h2 id="workshop-h">Every move, rule and tool, kept in one place.</h2>
+      <p class="pitch">The animations these products use, with working demos and the code behind them. The design rules learned along the way, the toolbox, and the sites worth learning from.</p>
+      <div class="btns">
+        <a class="btn primary" data-om="magnetic" href="lab/"><span>Open the Workshop</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="stop short" id="about" data-pose="earth" style="--c:#8fb6ff;--bg:#0b0f1c" aria-labelledby="about-h">
+  <div class="pin">
+    <article class="panel wide" data-om="spot">
+      <h2 id="about-h">Who runs the base</h2>
+      <p>Ommy is an independent studio based in Australia. Jib was built by a dad in Queensland for his own house, as a better way to keep track of everything that needs doing around it.</p>
+      <p>Ommy also makes Daytile, for planning trips you can see at a glance, and a set of browser trivia games made for nights in with mates. Each one is built to do one job well, look good doing it, and stay simple enough to pick up in seconds.</p>
+      <p>Every product is designed, built and run in house, from the code to the art to the support inbox.</p>
+      <ul class="facts">
+        <li><span>Based in</span><span>Australia</span></li>
+        <li><span>Products</span><span>2 apps, 4 games</span></li>
+        <li><span>Platforms</span><span>iPhone, Android, web</span></li>
+        <li><span>Built with</span><span>Flutter, React, Capacitor, Firebase</span></li>
+        <li><span>On your card statement</span><span>OMMY* and the product name</span></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="stop short right" id="radio" data-pose="mast" style="--c:#ff6a3d;--bg:#0b0f1c" aria-labelledby="radio-h">
+  <div class="pin">
+    <article class="panel" data-om="spot">
+      <h2 id="radio-h">Radio the base</h2>
+      <p class="pitch">Support for any Ommy app or game, a question about a charge marked OMMY*, or an idea for working together. One inbox covers it all.</p>
+      <div class="btns">
+        <a class="btn primary" data-om="magnetic pulse" id="radioBtn" href="mailto:ommybase@gmail.com"><span>Send a message</span></a>
+        <button class="btn ghost" data-om="press pulse" id="copyBtn" data-copy="ommybase@gmail.com">Copy the address</button>
+      </div>
+      <p class="addr">ommybase@gmail.com</p>
+    </article>
+  </div>
+  <footer class="foot">
+    <span>&copy; 2026 Ommy. Scene art made in Blender and finished with AI.</span>
     <nav aria-label="Products">
       <a href="https://jibapp.com.au">Jib</a>
       <a href="https://daytile.xyz">Daytile</a>
@@ -361,10 +278,41 @@
       <a href="https://secondyellow.lol">Second Yellow</a>
       <a href="https://speccy.lol">Speccy</a>
       <a href="https://haveago.lol">Have a Go</a>
-      <a href="mailto:ommybase@gmail.com">Email</a>
+      <a href="lab/">Workshop</a>
     </nav>
+  </footer>
+</section>
+
+</main>
+
+<!-- game sheet: opens out of its tile -->
+<div class="sheet" id="gameSheet" hidden>
+  <div class="sheet-card game-card" id="gameCard" role="dialog" aria-modal="true" aria-labelledby="gameName">
+    <img id="gameImg" src="" alt="" width="1280" height="720">
+    <div class="sheet-txt">
+      <h3 id="gameName"></h3>
+      <p id="gameDesc"></p>
+      <div class="btns"><a class="btn primary" id="gameGo" href="#" data-om="magnetic"><span>Play in your browser</span></a><button class="btn ghost" data-om="press" id="gameDemo" hidden>See the screens</button><button class="btn ghost" data-om="press" data-close>Close</button></div>
+    </div>
   </div>
-</footer>
-<script src="assets/base.js" defer></script>
+</div>
+
+<!-- phone demo: opens out of the product card -->
+<div class="sheet" id="demoSheet" hidden>
+  <div class="sheet-card demo-card" id="demoCard" role="dialog" aria-modal="true" aria-labelledby="demoName">
+    <div class="phone">
+      <div class="deck" id="demoDeck" data-om="deck" aria-label="App screens. Swipe or use the arrow keys."></div>
+    </div>
+    <div class="sheet-txt">
+      <p class="who"><img id="demoIcon" src="" alt="" width="40" height="40"><span><b id="demoName"></b><em id="demoKind"></em></span></p>
+      <ol class="steps" id="demoSteps"></ol>
+      <div class="btns"><button class="btn ghost round" data-om="press" id="demoPrev" aria-label="Previous screen"><i class="chev l"></i></button><button class="btn ghost round" data-om="press" id="demoNext" aria-label="Next screen"><i class="chev r"></i></button><a class="btn primary" id="demoGo" href="#" data-om="magnetic"><span></span></a><button class="btn ghost" data-om="press" data-close>Close</button></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/kit.js"></script>
+<script src="assets/demos.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>

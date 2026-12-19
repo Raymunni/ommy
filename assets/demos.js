@@ -1,0 +1,61 @@
+/* Phone demos opened by "Take a look inside". One entry per product; screens are swiped in order. */
+window.OMMY_DEMOS = {
+  jib: {
+    name: "Jib", kind: "Home jobs planner", icon: "img/icon-jib.webp", c: "#73aaff", bg: "#020d1c",
+    cta: ["Get Jib", "https://jibapp.com.au"],
+    bare: true, w: 640, h: 1297,
+    screens: [
+      { src: "img/demo-jib-1.webp", cap: "Snap a photo, AI plans the whole job." },
+      { src: "img/demo-jib-2.webp", cap: "See it finished, with AI." },
+      { src: "img/demo-jib-3.webp", cap: "Plan. Every step, in the right order." },
+      { src: "img/demo-jib-4.webp", cap: "Check. DIY safe, or a job for a tradie." },
+      { src: "img/demo-jib-5.webp", cap: "Shop. Know the cost. One trip." },
+      { src: "img/demo-jib-6.webp", cap: "Every job in one list, by room, with priorities and due dates." },
+      { src: "img/demo-jib-7.webp", cap: "Your home's progress, in one gallery." },
+    ],
+  },
+  daytile: {
+    name: "Daytile", kind: "Travel planner", icon: "img/icon-daytile.webp", c: "#ffc85c", bg: "#131a30",
+    cta: ["Get Daytile", "https://daytile.xyz"],
+    screens: [
+      { src: "img/demo-daytile-1.webp", cap: "Plans you can see. Every plan is a photo, in its place on the day." },
+      { src: "img/demo-daytile-2.webp", cap: "Your whole trip laid out like a week." },
+      { src: "img/demo-daytile-3.webp", cap: "Find things to do, and save the ones you like." },
+      { src: "img/demo-daytile-4.webp", cap: "Drag what you saved onto your days." },
+      { src: "img/demo-daytile-5.webp", cap: "Ask Tilly, the AI planner, for ideas or changes." },
+      { src: "img/demo-daytile-6.webp", cap: "Month, week and day views of the whole trip." },
+    ],
+  },
+  sinbin: {
+    name: "Sin Bin", kind: "NRL trivia", icon: "img/icon-sinbin.webp", c: "#6dbb6a", bg: "#12251a",
+    cta: ["Play in your browser", "https://sinbin.lol"],
+    screens: [
+      { src: "img/demo-sinbin-1.webp", cap: "Host a game for the room, or play solo." },
+      { src: "img/demo-sinbin-2.webp", cap: "Today's Scoreline, the daily game." },
+    ],
+  },
+  sy: {
+    name: "Second Yellow", kind: "Soccer trivia", icon: "img/icon-secondyellow.webp", c: "#ffd220", bg: "#0f1838",
+    cta: ["Play in your browser", "https://secondyellow.lol"],
+    screens: [
+      { src: "img/demo-secondyellow-1.webp", cap: "Host a game for the room, or play solo." },
+      { src: "img/demo-secondyellow-2.webp", cap: "Today's Final Whistle, the daily game." },
+    ],
+  },
+  speccy: {
+    name: "Speccy", kind: "AFL trivia", icon: "img/icon-speccy.webp", c: "#ff6b52", bg: "#3a1217",
+    cta: ["Play in your browser", "https://speccy.lol"],
+    screens: [
+      { src: "img/demo-speccy-1.webp", cap: "Host a game for the room, or play solo." },
+      { src: "img/demo-speccy-2.webp", cap: "Today's Final Siren, the daily game." },
+    ],
+  },
+  hag: {
+    name: "Have a Go", kind: "Aussie sports trivia", icon: "img/icon-haveago.webp", c: "#ffa24d", bg: "#0b2b34",
+    cta: ["Play in your browser", "https://haveago.lol"],
+    screens: [
+      { src: "img/demo-haveago-1.webp", cap: "Host a game for the room, or play solo." },
+      { src: "img/demo-haveago-2.webp", cap: "Today's Photo Finish, the daily game." },
+    ],
+  },
+};
