@@ -53,7 +53,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .hero h1 { font-size: clamp(2.9rem, 10vw, 6.6rem); font-weight: 700; letter-spacing: -0.035em; line-height: .98; }
 .hero .sub { font: 500 clamp(1.15rem, 2.6vw, 1.5rem)/1.35 var(--body); color: var(--moonlight); margin: 18px 0 0; max-width: 30ch; }
 .hero .lede { color: var(--text-2); margin: 12px 0 0; max-width: 46ch; }
-.dock { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; max-width: 640px; }
+.dock { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; max-width: 760px; }
 .dock a { --c: #fff; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px 0 7px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .9375rem; color: #fff;
   background: rgba(22,27,43,.72); border: 1px solid var(--rim); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: border-color .2s, background-color .2s; }
 .dock a:hover, .dock a:focus-visible { border-color: var(--c); background: rgba(22,27,43,.95); }
