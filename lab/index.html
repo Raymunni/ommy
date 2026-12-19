@@ -13,9 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/kit.css?v=mxu6t0uf">
-<link rel="stylesheet" href="lab.css?v=mxu6t0uf">
-<link rel="stylesheet" href="demos.css?v=mxu6t0uf">
+<link rel="stylesheet" href="../assets/kit.css?v=mxu77l6v">
+<link rel="stylesheet" href="lab.css?v=mxu77l6v">
+<link rel="stylesheet" href="demos.css?v=mxu77l6v">
 </head>
 <body>
 <a class="skip" href="#motion">Skip to the archive</a>
@@ -30,7 +30,7 @@
     <h1 data-om="rise" data-om-when="view">The Workshop</h1>
     <p>Every animation, rule and tool behind the Ommy apps and games, kept in one place. Play with them, then copy the code.</p>
     <ul class="tally" data-om="stagger" data-om-when="view">
-      <li><a href="#motion" data-om="press"><b>60</b> animations</a></li>
+      <li><a href="#motion" data-om="press"><b>68</b> animations</a></li>
       <li><a href="#rules" data-om="press"><b>65</b> house rules</a></li>
       <li><a href="#toolbox" data-om="press"><b>38</b> tools</a></li>
       <li><a href="#sites" data-om="press"><b>11</b> sites</a></li>
@@ -42,8 +42,8 @@
   <section id="motion" class="band">
     <div class="band-head">
       <h2>Motion</h2>
-      <p>40 working demos. The Ommy Base ones run on the same two small files as the site. The app ones are rebuilt here for the web from the values the apps use.</p>
-      <div class="filters" role="group" aria-label="Show animations from"><button type="button" class="chip" data-om="press" data-filter="all" aria-pressed="true" style="--c:#e4e0d6">Everything<i>40</i></button><button type="button" class="chip" data-om="press" data-filter="ommy" aria-pressed="false" style="--c:#ff6a3d">Ommy Base<i>16</i></button><button type="button" class="chip" data-om="press" data-filter="jib" aria-pressed="false" style="--c:#73aaff">Jib<i>13</i></button><button type="button" class="chip" data-om="press" data-filter="daytile" aria-pressed="false" style="--c:#ffc85c">Daytile<i>7</i></button><button type="button" class="chip" data-om="press" data-filter="trivia" aria-pressed="false" style="--c:#6dbb6a">Trivia games<i>4</i></button></div>
+      <p>44 working demos. The Ommy Base ones run on the same two small files as the site. The app ones are rebuilt here for the web from the values the apps use.</p>
+      <div class="filters" role="group" aria-label="Show animations from"><button type="button" class="chip" data-om="press" data-filter="all" aria-pressed="true" style="--c:#e4e0d6">Everything<i>44</i></button><button type="button" class="chip" data-om="press" data-filter="ommy" aria-pressed="false" style="--c:#ff6a3d">Ommy Base<i>16</i></button><button type="button" class="chip" data-om="press" data-filter="jib" aria-pressed="false" style="--c:#73aaff">Jib<i>13</i></button><button type="button" class="chip" data-om="press" data-filter="daytile" aria-pressed="false" style="--c:#ffc85c">Daytile<i>7</i></button><button type="button" class="chip" data-om="press" data-filter="proof" aria-pressed="false" style="--c:#b79cff">Proof Universe<i>4</i></button><button type="button" class="chip" data-om="press" data-filter="trivia" aria-pressed="false" style="--c:#6dbb6a">Trivia games<i>4</i></button></div>
     </div>
     <div class="grid" id="grid">
     <article class="card" id="m-press" data-src="ommy" data-om="spot" style="--om-c:#ff6a3d;--c:#ff6a3d">
@@ -1471,15 +1471,196 @@ demo(document.querySelector(".stage"));</code></pre></div>
         </details>
       </div>
     </article>
+    <article class="card" id="m-proof-orbit" data-src="proof" data-om="spot" style="--om-c:#b79cff;--c:#b79cff">
+      <div class="bench">
+        <div class="stage" data-id="proof-orbit" data-mode="play"><div class="d-orb"><i class="d-orb-star"></i></div></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Evidence in orbit"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
+      </div>
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Evidence in orbit</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
+        <header><h3>Evidence in orbit</h3><span class="src" style="--c:#b79cff">Proof Universe</span></header>
+        <p class="what">Each piece of evidence circles its truth on its own stretched ellipse. The star sits at a focus of the ellipse, not its middle, so a planet swings fast when it is close and slow when it is far, like a real orbit.</p>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
+          
+          <ul class="vals"><li>eccentricity up to 0.82</li><li>one slow lap every 6 minutes in the app</li><li>twinkle 2 s</li><li>shown here as one quick turn</li></ul>
+          <p class="used">Proof Universe, the view of one truth and My Universe</p>
+          <div class="code"><button class="copy" type="button" data-om="press">Copy code</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-orb"&gt;&lt;i class="d-orb-star"&gt;&lt;/i&gt;&lt;/div&gt;
+
+/* CSS */
+.d-orb { position: relative; width: 260px; height: 170px; cursor: pointer; }
+.d-orb svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.d-orb ellipse { fill: none; stroke: rgba(148, 163, 184, .28); stroke-width: 1; }
+.d-orb-star { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px; border-radius: 50%; background: radial-gradient(circle, #fff 0 22%, #fbbf24 45%, #f59e0b 70%); box-shadow: 0 0 22px 6px rgba(245, 158, 11, .55); }
+.d-orb-p { position: absolute; left: 0; top: 0; border-radius: 50%; box-shadow: inset -2px -2px 3px rgba(0, 0, 0, .45); }
+
+// JS
+const demo = (stage) =&gt; {
+  const box = stage.querySelector(".d-orb"), W = 260, H = 170, cx = W / 2, cy = H / 2, NS = "http://www.w3.org/2000/svg";
+  const planets = [
+    { a: 30, e: 0.12, w: 0.4, c: "#fbbf24", s: 7, laps: 3 },
+    { a: 50, e: 0.34, w: 2.2, c: "#06b6d4", s: 9, laps: 2 },
+    { a: 70, e: 0.5, w: 3.5, c: "#f472b6", s: 8, laps: 1 },
+    { a: 92, e: 0.3, w: 5.4, c: "#8b5cf6", s: 11, laps: 1 },
+  ];
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  planets.forEach((p, i) =&gt; {
+    p.b = p.a * Math.sqrt(1 - p.e * p.e); p.m0 = i * 1.7;
+    const ex = cx - Math.cos(p.w) * p.a * p.e, ey = cy - Math.sin(p.w) * p.a * p.e, el = document.createElementNS(NS, "ellipse");
+    el.setAttribute("cx", ex); el.setAttribute("cy", ey); el.setAttribute("rx", p.a); el.setAttribute("ry", p.b);
+    el.setAttribute("transform", "rotate(" + (p.w * 180 / Math.PI) + " " + ex + " " + ey + ")");
+    svg.append(el);
+    p.dot = document.createElement("i"); p.dot.className = "d-orb-p";
+    p.dot.style.cssText = "width:" + p.s + "px;height:" + p.s + "px;background:" + p.c;
+    box.append(p.dot);
+  });
+  box.prepend(svg);
+  /* Kepler: mean anomaly to eccentric anomaly by Newton's method, then the position measured from the focus */
+  const place = (p, M) =&gt; {
+    let E = M;
+    for (let i = 0; i &lt; 6; i++) E -= (E - p.e * Math.sin(E) - M) / (1 - p.e * Math.cos(E));
+    const x = p.a * (Math.cos(E) - p.e), y = p.b * Math.sin(E), c = Math.cos(p.w), s = Math.sin(p.w);
+    p.dot.style.transform = "translate(" + (cx + x * c - y * s - p.s / 2) + "px," + (cy + x * s + y * c - p.s / 2) + "px)";
+  };
+  planets.forEach((p) =&gt; place(p, p.m0));
+  let raf = 0;
+  stage._run = () =&gt; {
+    cancelAnimationFrame(raf);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t0 = performance.now(), D = 6000;
+    const tick = (now) =&gt; {
+      const t = Math.min(1, (now - t0) / D), k = t * t * (3 - 2 * t);
+      planets.forEach((p) =&gt; place(p, p.m0 + k * 2 * Math.PI * p.laps));
+      if (t &lt; 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  };
+};
+demo(document.querySelector(".stage"));</code></pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="m-proof-meteors" data-src="proof" data-om="spot" style="--om-c:#b79cff;--c:#b79cff">
+      <div class="bench">
+        <div class="stage" data-id="proof-meteors" data-mode="play"><div class="d-met"><b>I am reliable</b><span>7 day streak</span></div></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Meteor shower"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
+      </div>
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Meteor shower</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
+        <header><h3>Meteor shower</h3><span class="src" style="--c:#b79cff">Proof Universe</span></header>
+        <p class="what">A streak milestone sends meteors down across the screen at one angle. Each has its own length, speed and start, and the first two flash where they land.</p>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
+          
+          <ul class="vals"><li>16 meteors, 18 at most</li><li>each starts within the first 55% of the pass</li><li>speed 0.7 to 1.3</li><li>fades in and out over 15%</li><li>flash from 82% to 98%</li></ul>
+          <p class="used">Proof Universe, on streak milestones and when evidence is confirmed again</p>
+          <div class="code"><button class="copy" type="button" data-om="press">Copy code</button><pre><code>&lt;!-- HTML --&gt;
+&lt;div class="d-met"&gt;&lt;b&gt;I am reliable&lt;/b&gt;&lt;span&gt;7 day streak&lt;/span&gt;&lt;/div&gt;
+
+/* CSS */
+.d-met { position: relative; display: grid; place-content: center; justify-items: center; gap: 4px; width: min(280px, 92%); height: 160px; border-radius: 14px; overflow: hidden; background: radial-gradient(120% 90% at 50% 100%, #1e1b4b 0%, #0b0f19 60%); cursor: pointer; }
+.d-met b { font: 600 1.05rem Georgia, "Times New Roman", serif; letter-spacing: .04em; color: #f8fafc; }
+.d-met span { font-size: .78rem; color: #94a3b8; }
+.d-met i { position: absolute; left: 0; top: 0; border-radius: 99px; transform-origin: 100% 50%; background: linear-gradient(90deg, rgba(6, 182, 212, 0), #67e8f9); opacity: 0; pointer-events: none; }
+.d-met u { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: #a5f3fc; filter: blur(4px); opacity: 0; pointer-events: none; }
+
+// JS
+const demo = (stage) =&gt; {
+  const box = stage.querySelector(".d-met");
+  stage._run = () =&gt; {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const W = box.clientWidth, H = box.clientHeight, D = 2200, ang = Math.atan2(1, 0.75) * 180 / Math.PI, travel = 0.55 * W + 0.55 * H;
+    for (let i = 0; i &lt; 16; i++) {
+      const len = (0.10 + Math.random() * 0.16) * H * 1.25, x0 = Math.random() * W, y0 = (-0.15 - Math.random() * 0.3) * H;
+      const delay = Math.random() * 0.55 * D, dur = (D - delay) / (0.7 + Math.random() * 0.6);
+      const at = (t) =&gt; [x0 + 0.75 * travel * t, y0 + travel * t];
+      const tf = (t) =&gt; { const p = at(t); return "translate(" + (p[0] - len) + "px," + p[1] + "px) rotate(" + ang + "deg)"; };
+      const m = document.createElement("i");
+      m.style.cssText = "width:" + len + "px;height:" + (1.4 + Math.random() * 2) + "px";
+      box.append(m);
+      m.animate([{ transform: tf(0), opacity: 0 }, { opacity: 0.9, offset: 0.15 }, { opacity: 0.9, offset: 0.85 }, { transform: tf(1), opacity: 0 }], { duration: dur, delay, easing: "linear" }).finished.then(() =&gt; m.remove());
+      if (i &lt; 2) {
+        const f = document.createElement("u"), p = at(0.9);
+        box.append(f);
+        f.animate([{ transform: "translate(" + p[0] + "px," + p[1] + "px) scale(.5)", opacity: 0.7 }, { transform: "translate(" + p[0] + "px," + p[1] + "px) scale(2.2)", opacity: 0 }], { duration: dur * 0.16, delay: delay + dur * 0.82, easing: "ease-out" }).finished.then(() =&gt; f.remove());
+      }
+    }
+  };
+};
+demo(document.querySelector(".stage"));</code></pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="m-proof-shimmer" data-src="proof" data-om="spot" style="--om-c:#b79cff;--c:#b79cff">
+      <div class="bench">
+        <div class="stage" data-id="proof-shimmer" data-mode="play"><b class="d-shim">Proof Universe</b></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Starlight title"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
+      </div>
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Starlight title</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
+        <header><h3>Starlight title</h3><span class="src" style="--c:#b79cff">Proof Universe</span></header>
+        <p class="what">A band of gold, cyan and violet light passes once through the title, the way light catches on glass.</p>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
+          
+          <ul class="vals"><li>4 s a pass</li><li>white, #FFE082, #80DEEA, #CE93D8, white</li><li>the app repeats it; here it runs once</li></ul>
+          <p class="used">Proof Universe, screen titles</p>
+          <div class="code"><button class="copy" type="button" data-om="press">Copy code</button><pre><code>&lt;!-- HTML --&gt;
+&lt;b class="d-shim"&gt;Proof Universe&lt;/b&gt;
+
+/* CSS */
+.d-shim { font: 600 1.6rem/1.2 Georgia, "Times New Roman", serif; letter-spacing: .05em; color: #f8fafc; background: linear-gradient(100deg, #f8fafc 0 38%, #ffe082 45%, #80deea 50%, #ce93d8 55%, #f8fafc 62% 100%) 100% 0 / 320% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; }
+.go .d-shim { animation: d-shim 4s linear 1; }
+@keyframes d-shim { to { background-position: 0% 0; } }
+@media (prefers-reduced-motion: reduce) { .go .d-shim { animation: none; } }
+/* .go is added to a parent to play it; remove and re-add to replay. */</code></pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="card" id="m-proof-blackhole" data-src="proof" data-om="spot" style="--om-c:#b79cff;--c:#b79cff">
+      <div class="bench">
+        <div class="stage" data-id="proof-blackhole" data-mode="play"><span class="d-bh" role="img" aria-label="A black hole with a bright rim"><i></i></span></div>
+        <button class="replay" type="button" data-om="press" aria-label="Play Black hole button"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
+      </div>
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Black hole button</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
+        <header><h3>Black hole button</h3><span class="src" style="--c:#b79cff">Proof Universe</span></header>
+        <p class="what">The button that opens My Universe is a black hole. Its bright rim turns slowly and its glow breathes.</p>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
+          
+          <ul class="vals"><li>rim one turn in 6 s</li><li>glow flickers over 2.5 s, back and forth</li><li>110 px in the app</li><li>here it turns once</li></ul>
+          <p class="used">Proof Universe, the way into My Universe</p>
+          <div class="code"><button class="copy" type="button" data-om="press">Copy code</button><pre><code>&lt;!-- HTML --&gt;
+&lt;span class="d-bh" role="img" aria-label="A black hole with a bright rim"&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+
+/* CSS */
+.d-bh { position: relative; display: block; width: 96px; height: 96px; border-radius: 50%; background: radial-gradient(circle, #000 0 58%, rgba(0, 0, 0, 0) 60%); cursor: pointer; }
+.d-bh::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; background: radial-gradient(circle, rgba(245, 158, 11, .34), rgba(139, 92, 246, .16) 55%, transparent 70%); z-index: -1; opacity: .6; }
+.d-bh i { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, #f59e0b, #fde68a 18%, #06b6d4 42%, #8b5cf6 66%, #f59e0b); -webkit-mask: radial-gradient(circle, transparent 0 60%, #000 62% 68%, transparent 71%); mask: radial-gradient(circle, transparent 0 60%, #000 62% 68%, transparent 71%); filter: blur(.6px); }
+.go .d-bh i { animation: d-bh-spin 6s linear 1; }
+.go .d-bh::before { animation: d-bh-glow 2.5s ease-in-out 2 alternate; }
+@keyframes d-bh-spin { to { transform: rotate(360deg); } }
+@keyframes d-bh-glow { to { opacity: 1; transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .go .d-bh i, .go .d-bh::before { animation: none; } }
+/* .go is added to a parent to play it; remove and re-add to replay. */</code></pre></div>
+        </details>
+      </div>
+    </article>
     </div>
     <div class="more-wrap">
       <h3>In the apps, not rebuilt here yet</h3>
-      <p>20 more, with the values they run on. Any of them can be built as a demo on request.</p>
+      <p>24 more, with the values they run on. Any of them can be built as a demo on request.</p>
       <details class="more" style="--c:#73aaff"><summary data-om="press">Jib<i>12</i></summary>
         <ul><li><b>Sticky swipe (the bump)</b><p>Swiping between rooms gets heavier as you pull, tips over a bump and drops into the next one with a small settle. Decided 14 Nov, tuned 18 Nov. Daytile's day swipe copies it.</p><ul class="vals"><li>bump at 0.15 of a page</li><li>a flick over 450 px/s also carries it</li><li>drop spring stiffness 200, damping ratio 0.8</li><li>roll back 170, 0.9</li></ul></li><li><b>Space slider carousel</b><p>The chosen room always sits in the middle. A flick spins the strip with momentum and it glides to rest on the nearest room.</p><ul class="vals"><li>friction 0.12</li><li>settle spring stiffness 90, no bounce</li><li>tap 280 ms ease-out</li></ul></li><li><b>Tile wall switch</b><p>Switching Home, Gallery and Shopping moves only the tiles, as one clean wall. Everything above stays still.</p><ul class="vals"><li>420 ms</li><li>ease-in-out</li><li>one full screen width</li></ul></li><li><b>Photo grows out of its card</b><p>A photo opens from the card you tapped, like an app opening, and shrinks back into it.</p><ul class="vals"><li>420 ms open, 360 ms close</li><li>corner 14 to 0</li><li>backdrop to black 55%</li></ul></li><li><b>AI bloom</b><p>Starting AI work: the screen behind blurs deep and dims to navy, a bloom of the AI colours rises from the button, and the new screen sharpens in from slightly larger.</p><ul class="vals"><li>880 ms</li><li>blur to 20 with navy at 55%</li><li>new screen from 105%, starting at 28% of the time</li></ul></li><li><b>Inventory drawer</b><p>A side sheet springs in from the left, follows the finger, and slides away past a third or on a flick.</p><ul class="vals"><li>in 420 ms with overshoot</li><li>out 380 ms</li><li>drag spring stiffness 420, damping 34</li></ul></li><li><b>Bottom bar press</b><p>Bottom buttons sink well in, travel a hair down and gather a faint light under the finger. Built to feel expensive.</p><ul class="vals"><li>down 90 ms, back 380 ms</li><li>1.6 px travel</li><li>sink 10%</li></ul></li><li><b>Moment pictures (house at dusk)</b><p>A small layered house rises from the ground, then its windows light warm, one more per milestone.</p><ul class="vals"><li>3000 ms</li><li>arrives with overshoot in the first 16%</li></ul></li><li><b>Every light on</b><p>A whole plan finished: the room's picture arrives in a glass frame at dusk, a band of warm light passes and it comes alive.</p><ul class="vals"><li>4200 ms</li><li>once per plan</li></ul></li><li><b>Gooey drops</b><p>Six actions come out of one button like drops: stretch, then snap round, one after another.</p><ul class="vals"><li>320 ms out, 200 ms back</li><li>22 ms apart</li><li>560 ms was too slow</li></ul></li><li><b>Paywall photo sweep</b><p>A line sweeps across a run-down house and leaves it finished, then the house slowly tires again.</p><ul class="vals"><li>10 s cycle</li><li>sweep from 0.8 s to 3.2 s</li><li>hold to 8.6 s</li></ul></li><li><b>Cold start line-up</b><p>On first open the Home tiles arrive one after another, once.</p><ul class="vals"><li>700 ms each, 150 ms apart</li><li>up 18 px from 95%</li><li>the fast version flew in too quickly</li></ul></li></ul>
       </details>
       <details class="more" style="--c:#ffc85c"><summary data-om="press">Daytile<i>7</i></summary>
         <ul><li><b>Tile grows into its card</b><p>On a phone the full card opens out of the tile's own rectangle with a clip. On a computer the tile itself grows into the card. Picked 15 Dec: the calm morph.</p><ul class="vals"><li>phone 460 ms on (.2, .9, .25, 1), close 320 ms</li><li>computer: morph spring, stiffness 230, damping 31</li></ul></li><li><b>Cinematic card photo</b><p>The photo settles in from a slight zoom, drifts very slowly, and moves at a third of scroll speed. Picked 15 Dec.</p><ul class="vals"><li>settle 1.12 to 1 in 700 ms</li><li>drift to 1.08 over 26 s</li><li>parallax 0.35</li></ul></li><li><b>Hold and carry a tile</b><p>Hold a tile: it lifts, the calendar slides in under the finger, and the tile becomes the plan, snapped to the quarter hour. Asked for 9 Dec.</p><ul class="vals"><li>edge page turns after 0.5 s, then every 0.85 s</li></ul></li><li><b>Auto plan flow</b><p>One question at a time. Each answer folds to one line with a tick and the next step opens. Picked 15 Dec.</p><ul class="vals"><li>fold 500 ms</li><li>tick from scale 0 and -30 degrees</li></ul></li><li><b>Route draws stop to stop</b><p>The route line draws from stop to stop and each pin drops as the line reaches it.</p><ul class="vals"><li>900 ms plus 450 ms a leg, after 250 ms</li></ul></li><li><b>Plans settling</b><p>New plans drop in one by one from just above.</p><ul class="vals"><li>from 18 px up and 94%</li><li>spring stiffness 520, damping 26</li><li>90 ms apart, at most 12</li></ul></li><li><b>Laptop tilt on scroll</b><p>The one website moment: the laptop tilts up into place as it scrolls into view.</p><ul class="vals"><li>rotateX 18 degrees and 93% to flat</li><li>driven by the scroll position itself</li></ul></li></ul>
+      </details>
+      <details class="more" style="--c:#b79cff"><summary data-om="press">Proof Universe<i>4</i></summary>
+        <ul><li><b>Planets and stars drawn by shaders</b><p>Every planet and star is drawn live by a small shader, never a picture: terra, aurora, storm giant, water world, ring city, crystal star, halo ring and more. Each takes a seed, so no two look the same.</p><ul class="vals"><li>23 shaders</li><li>inputs: size, time, fill colour, outline colour, seed</li></ul></li><li><b>Star designs</b><p>The star for a truth can be a pulsar, a nova burst, a solar flare or a neutron star, each painted and animated by hand in code.</p><ul class="vals"><li>one painter, many kinds</li></ul></li><li><b>Celebration queue</b><p>Milestones are marked by a visitor: an alien fly-by with a dotted trail, a comet, an aurora, confetti stars, twin moons or a line of satellites. They wait their turn by priority, so two never run at once.</p><ul class="vals"><li>one at a time, most important first</li></ul></li><li><b>Starfield and nebula</b><p>Behind every screen: a field of small stars that twinkle out of step, over a soft nebula of the app's three accent colours.</p><ul class="vals"><li>twinkle 2 s, back and forth</li></ul></li></ul>
       </details>
       <details class="more" style="--c:#6dbb6a"><summary data-om="press">Trivia games<i>1</i></summary>
         <ul><li><b>Footy burst</b><p>A painted ball is booted at the camera, swells to fill the screen and bursts into ragged pieces that turn over and drop. Every piece is a real piece of the picture. Part of the pack flow loved on 19 Dec.</p><ul class="vals"><li>980 ms full</li><li>900 ms for an unlock</li></ul></li></ul>
@@ -1558,8 +1739,8 @@ demo(document.querySelector(".stage"));</code></pre></div>
 
 <footer class="foot"><p>© 2026 Ommy. Scene art made in Blender and finished with AI.</p><a href="../" data-om="nudge">Back to the base<i></i></a></footer>
 
-<script src="../assets/kit.js?v=mxu6t0uf"></script>
-<script src="demos.js?v=mxu6t0uf"></script>
-<script src="lab.js?v=mxu6t0uf"></script>
+<script src="../assets/kit.js?v=mxu77l6v"></script>
+<script src="demos.js?v=mxu77l6v"></script>
+<script src="lab.js?v=mxu77l6v"></script>
 </body>
 </html>

@@ -39,6 +39,18 @@ window.OMMY_DEMOS = {
       ],
     },
   },
+  proof: {
+    name: "Proof Universe", kind: "CBT journal", icon: "img/icon-proof.webp", c: "#b79cff", bg: "#0b0f19",
+    cta: ["Get Proof Universe", "https://play.google.com/store/apps/details?id=com.proof.proof"],
+    screens: [
+      { src: "img/demo-proof-3.webp", cap: "A truth sits at the centre as a star. The moments that prove it orbit as planets." },
+      { src: "img/demo-proof-1.webp", cap: "Start with the things that are true about you." },
+      { src: "img/demo-proof-4.webp", cap: "My Universe: every truth you hold, in one sky." },
+      { src: "img/demo-proof-5.webp", cap: "Give each piece of evidence its own world." },
+      { src: "img/demo-proof-2.webp", cap: "Design the star for each truth." },
+      { src: "img/demo-proof-6.webp", cap: "Built on positive data logging, a CBT technique. A wellbeing tool, not therapy." },
+    ],
+  },
   sinbin: {
     name: "Sin Bin", kind: "NRL trivia", icon: "img/icon-sinbin.webp", c: "#6dbb6a", bg: "#12251a",
     cta: ["Play in your browser", "https://sinbin.lol"],

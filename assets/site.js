@@ -213,7 +213,7 @@
   /* fetch the app screens quietly once the page has settled, so the demo opens complete */
   addEventListener("load", () => setTimeout(() => {
     if (navigator.connection && navigator.connection.saveData) return;
-    ["jib", "daytile"].forEach((id) => DEMOS[id] && DEMOS[id].screens.concat(wide.matches && DEMOS[id].wide ? DEMOS[id].wide.screens : []).forEach((sc) => { new Image().src = sc.src; }));
+    ["jib", "daytile", "proof"].forEach((id) => DEMOS[id] && DEMOS[id].screens.concat(wide.matches && DEMOS[id].wide ? DEMOS[id].wide.screens : []).forEach((sc) => { new Image().src = sc.src; }));
   }, 3000));
   const seg = $("#demoSeg"), device = $(".phone", demoCard);
   let demoNow = null;

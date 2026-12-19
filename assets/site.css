@@ -360,3 +360,14 @@ main a, main button, .panel, .tiles, .manifest, .foot { pointer-events: auto; }
 @media (min-width: 901px) and (max-width: 1180px) and (min-aspect-ratio: 1/1) { .manifest { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 640px; } }
 @media (hover: hover) and (pointer: fine) { .manifest a:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -12px color-mix(in srgb, var(--c) 45%, #000); } }
 @media (prefers-reduced-motion: reduce) { .scene { transform: none; } .manifest a { transition: none; } }
+
+/* ---- any number of products: the tiles wrap, and a short last row sits in the middle ---- */
+.manifest { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; }
+.manifest li { flex: 0 0 calc(50% - 4px); min-width: 0; }
+.manifest a { height: 50px; }
+@media (min-width: 901px) and (min-aspect-ratio: 1/1) {
+  .manifest { max-width: 1320px; gap: 10px; }
+  .manifest li { flex-basis: calc((100% - 60px) / 7); }
+  .manifest a { height: 58px; }
+}
+@media (min-width: 901px) and (max-width: 1300px) and (min-aspect-ratio: 1/1) { .manifest { max-width: 760px; } .manifest li { flex-basis: calc((100% - 30px) / 4); } }

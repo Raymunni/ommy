@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ommy Base | Apps and games made in Australia</title>
-<meta name="description" content="Ommy Base makes Jib, the home jobs planner, Daytile, the travel planner you can see, and the Sin Bin family of free sports trivia games.">
+<meta name="description" content="Ommy Base makes Jib, the home jobs planner, Daytile, the travel planner you can see, Proof Universe, the journal that becomes a galaxy, and the Sin Bin family of free sports trivia games.">
 <link rel="canonical" href="https://ommybase.xyz/">
 <meta name="theme-color" content="#070a14">
 <link rel="icon" href="img/ommy-mark-auto.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ommy Base">
 <meta property="og:title" content="Ommy Base">
-<meta property="og:description" content="A small town on the moon where everything we make lives: Jib, Daytile, Sin Bin, Second Yellow, Speccy and Have a Go.">
+<meta property="og:description" content="A small town on the moon where everything we make lives: Jib, Daytile, Proof Universe, Sin Bin, Second Yellow, Speccy and Have a Go.">
 <meta property="og:url" content="https://ommybase.xyz/">
 <meta property="og:image" content="https://ommybase.xyz/img/og-base.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -28,8 +28,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&text=Jib&display=swap">
-<link rel="stylesheet" href="assets/kit.css?v=mxu6t0uf">
-<link rel="stylesheet" href="assets/site.css?v=mxu6t0uf">
+<link rel="stylesheet" href="assets/kit.css?v=mxu77l6v">
+<link rel="stylesheet" href="assets/site.css?v=mxu77l6v">
 
 <script type="application/ld+json">
 {
@@ -43,7 +43,7 @@
       "url": "https://ommybase.xyz/",
       "logo": "https://ommybase.xyz/img/logo-512.png",
       "email": "ommybase@gmail.com",
-      "description": "Independent studio in Australia making Jib, Daytile and the Sin Bin family of sports trivia games.",
+      "description": "Independent studio in Australia making Jib, Daytile, Proof Universe and the Sin Bin family of sports trivia games.",
       "areaServed": "AU",
       "contactPoint": { "@type": "ContactPoint", "email": "ommybase@gmail.com", "contactType": "customer support", "availableLanguage": "English" },
       "sameAs": [
@@ -52,6 +52,7 @@
         "https://play.google.com/store/apps/details?id=com.jibjobs.app",
         "https://daytile.xyz",
         "https://apps.apple.com/au/app/daytile-travel-planner/id6844828507",
+        "https://play.google.com/store/apps/details?id=com.proof.proof",
         "https://sinbin.lol",
         "https://secondyellow.lol",
         "https://speccy.lol",
@@ -83,6 +84,12 @@
           "applicationCategory": "TravelApplication", "operatingSystem": "iOS, Web",
           "image": "https://ommybase.xyz/img/shot-daytile.webp",
           "sameAs": ["https://apps.apple.com/au/app/daytile-travel-planner/id6844828507"],
+          "publisher": { "@id": "https://ommybase.xyz/#org" } } },
+        { "@type": "ListItem", "position": 7, "item": {
+          "@type": "SoftwareApplication", "name": "Proof Universe: CBT Journal", "url": "https://play.google.com/store/apps/details?id=com.proof.proof",
+          "description": "A CBT journal where each good thing that is true about you becomes a star, and the moments that prove it orbit as planets.",
+          "applicationCategory": "HealthApplication", "operatingSystem": "Android",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "AUD" },
           "publisher": { "@id": "https://ommybase.xyz/#org" } } },
         { "@type": "ListItem", "position": 3, "item": {
           "@type": "SoftwareApplication", "name": "Sin Bin", "url": "https://sinbin.lol",
@@ -139,6 +146,7 @@
   </div>
   <div class="scene" data-s="jib" style="--bg:#020d1c;background-image:url(img/scene-jib.webp)"></div>
   <div class="scene" data-s="daytile" style="--bg:#131a30;background-image:url(img/scene-daytile.webp)"></div>
+  <div class="scene" data-s="proof" style="--bg:#0b0f19;background-image:url(img/scene-proof.webp)"></div>
   <div class="scene" data-s="games" style="--bg:#0b0f1c;background-image:url(img/scene-games.webp)"></div>
   <div class="scene" data-s="workshop" style="--bg:#14120f;background-image:url(img/scene-workshop.webp)"></div>
   <div class="scene" data-s="about" style="--bg:#0b0f1c;background-image:url(img/scene-earth.webp)"></div>
@@ -149,6 +157,7 @@
   <a href="#base"><span>The base</span></a>
   <a href="#jib"><span>Jib</span></a>
   <a href="#daytile"><span>Daytile</span></a>
+  <a href="#proof"><span>Proof Universe</span></a>
   <a href="#games"><span>The games</span></a>
   <a href="#workshop"><span>The Workshop</span></a>
   <a href="#about"><span>Who runs the base</span></a>
@@ -164,6 +173,7 @@
   <ul class="manifest" aria-label="Products">
     <li><a href="#jib" style="--c:#73aaff;--tb:#03203f"><img src="img/icon-jib.webp" alt="" width="52" height="52"><span><b>Jib</b><em>Home jobs planner</em></span></a></li>
     <li><a href="#daytile" style="--c:#ffc85c;--tb:#1b2046"><img src="img/icon-daytile.webp" alt="" width="52" height="52"><span><b>Daytile</b><em>Travel planner</em></span></a></li>
+    <li><a href="#proof" style="--c:#b79cff;--tb:#1d1746"><img src="img/icon-proof.webp" alt="" width="52" height="52"><span><b>Proof Universe</b><em>CBT journal</em></span></a></li>
     <li><a href="#games" style="--c:#6dbb6a;--tb:#14221b"><img src="img/icon-sinbin.webp" alt="" width="52" height="52"><span><b>Sin Bin</b><em>NRL trivia</em></span></a></li>
     <li><a href="#games" style="--c:#ffd220;--tb:#0f1739"><img src="img/icon-secondyellow.webp" alt="" width="52" height="52"><span><b>Second Yellow</b><em>Soccer trivia</em></span></a></li>
     <li><a href="#games" style="--c:#ff6b52;--tb:#391216"><img src="img/icon-speccy.webp" alt="" width="52" height="52"><span><b>Speccy</b><em>AFL trivia</em></span></a></li>
@@ -211,6 +221,25 @@
   </div>
 </section>
 
+<section class="stop tour" id="proof" data-pose="in" data-scene="proof" style="--c:#b79cff;--bg:#0b0f19" aria-labelledby="proof-h">
+  <div class="pin">
+    <article class="panel room" data-demo-card="proof">
+      <div class="r-id">
+        <p class="who tall"><img src="img/icon-proof.webp" alt="" width="56" height="56"><span><b>Proof Universe</b><em>CBT journal</em></span></p>
+        <h2 id="proof-h">Every truth becomes a star.</h2>
+      </div>
+      <p class="pitch">Name something good that is true about you, then log the real moments that prove it. Each one becomes a planet in its orbit, and your journal grows into a galaxy.</p>
+      <div class="r-act">
+        <div class="btns">
+          <a class="btn primary" data-om="magnetic" href="https://play.google.com/store/apps/details?id=com.proof.proof"><span>Get Proof Universe</span></a>
+          <button class="btn ghost" data-om="press" data-demo="proof" hidden>Take a look inside</button>
+        </div>
+        <p class="more"><a data-om="nudge" href="https://play.google.com/store/apps/details?id=com.proof.proof">Google Play<i aria-hidden="true"></i></a></p>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section class="stop games brief" id="games" data-pose="in" data-scene="games" style="--c:#6dbb6a;--bg:#0b0f1c" aria-labelledby="games-h">
   <div class="pin">
     <div class="games-in">
@@ -237,7 +266,7 @@
         <h2 id="workshop-h">Every move, rule and tool, kept in one place.</h2>
       </div>
       <p class="pitch">The animations these products use, with working demos and the code behind them. The design rules learned along the way, the toolbox, and the sites worth learning from.</p>
-      <ul class="tags" aria-label="Inside"><li>40 working demos</li><li>65 house rules</li><li>38 tools</li></ul>
+      <ul class="tags" aria-label="Inside"><li>44 working demos</li><li>65 house rules</li><li>38 tools</li></ul>
       <div class="r-act">
         <div class="btns">
           <a class="btn primary" data-om="magnetic" href="lab/"><span>Open the Workshop</span></a>
@@ -252,11 +281,11 @@
     <article class="panel wide" data-om="spot">
       <h2 id="about-h">Who runs the base</h2>
       <p>Ommy Base is an independent studio based in Australia. Jib was built by a dad in Queensland for his own house, as a better way to keep track of everything that needs doing around it.</p>
-      <p>Ommy Base also makes Daytile, for planning trips you can see at a glance, and a set of browser trivia games made for nights in with mates. Each one is built to do one job well, look good doing it, and stay simple enough to pick up in seconds.</p>
+      <p>Ommy Base also makes Daytile, for planning trips you can see at a glance, Proof Universe, a journal that turns the good things about you into a galaxy, and a set of browser trivia games made for nights in with mates. Each one is built to do one job well, look good doing it, and stay simple enough to pick up in seconds.</p>
       <p>Every product is designed, built and run in house, from the code to the art to the support inbox.</p>
       <ul class="facts">
         <li><span>Based in</span><span>Australia</span></li>
-        <li><span>Products</span><span>2 apps, 4 games</span></li>
+        <li><span>Products</span><span>3 apps, 4 games</span></li>
         <li><span>Platforms</span><span>iPhone, Android, web</span></li>
         <li><span>Built with</span><span>Flutter, React, Capacitor, Firebase</span></li>
         <li><span>On your card statement</span><span>OMMY* and the product name, or DAYTILE</span></li>
@@ -278,10 +307,11 @@
     </article>
   </div>
   <footer class="foot">
-    <span>&copy; 2026 Ommy. Scene art made in Blender and finished with AI.</span>
+    <span>&copy; 2026 Ommy. Scene art made with AI.</span>
     <nav aria-label="Products">
       <a href="https://jibapp.com.au">Jib</a>
       <a href="https://daytile.xyz">Daytile</a>
+      <a href="https://play.google.com/store/apps/details?id=com.proof.proof">Proof Universe</a>
       <a href="https://sinbin.lol">Sin Bin</a>
       <a href="https://secondyellow.lol">Second Yellow</a>
       <a href="https://speccy.lol">Speccy</a>
@@ -320,8 +350,8 @@
   </div>
 </div>
 
-<script src="assets/kit.js?v=mxu6t0uf"></script>
-<script src="assets/demos.js?v=mxu6t0uf"></script>
-<script src="assets/site.js?v=mxu6t0uf"></script>
+<script src="assets/kit.js?v=mxu77l6v"></script>
+<script src="assets/demos.js?v=mxu77l6v"></script>
+<script src="assets/site.js?v=mxu77l6v"></script>
 </body>
 </html>

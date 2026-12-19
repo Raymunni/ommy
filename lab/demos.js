@@ -116,5 +116,69 @@ window.LAB_DEMOS = {
           p.animate([{ transform: "rotateX(90deg)" }, { transform: "rotateX(0)" }], { duration: 170, easing: "ease-out", fill: "forwards" });
         });
       });
+    },
+"proof-orbit": (stage) => {
+      const box = stage.querySelector(".d-orb"), W = 260, H = 170, cx = W / 2, cy = H / 2, NS = "http://www.w3.org/2000/svg";
+      const planets = [
+        { a: 30, e: 0.12, w: 0.4, c: "#fbbf24", s: 7, laps: 3 },
+        { a: 50, e: 0.34, w: 2.2, c: "#06b6d4", s: 9, laps: 2 },
+        { a: 70, e: 0.5, w: 3.5, c: "#f472b6", s: 8, laps: 1 },
+        { a: 92, e: 0.3, w: 5.4, c: "#8b5cf6", s: 11, laps: 1 },
+      ];
+      const svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      planets.forEach((p, i) => {
+        p.b = p.a * Math.sqrt(1 - p.e * p.e); p.m0 = i * 1.7;
+        const ex = cx - Math.cos(p.w) * p.a * p.e, ey = cy - Math.sin(p.w) * p.a * p.e, el = document.createElementNS(NS, "ellipse");
+        el.setAttribute("cx", ex); el.setAttribute("cy", ey); el.setAttribute("rx", p.a); el.setAttribute("ry", p.b);
+        el.setAttribute("transform", "rotate(" + (p.w * 180 / Math.PI) + " " + ex + " " + ey + ")");
+        svg.append(el);
+        p.dot = document.createElement("i"); p.dot.className = "d-orb-p";
+        p.dot.style.cssText = "width:" + p.s + "px;height:" + p.s + "px;background:" + p.c;
+        box.append(p.dot);
+      });
+      box.prepend(svg);
+      /* Kepler: mean anomaly to eccentric anomaly by Newton's method, then the position measured from the focus */
+      const place = (p, M) => {
+        let E = M;
+        for (let i = 0; i < 6; i++) E -= (E - p.e * Math.sin(E) - M) / (1 - p.e * Math.cos(E));
+        const x = p.a * (Math.cos(E) - p.e), y = p.b * Math.sin(E), c = Math.cos(p.w), s = Math.sin(p.w);
+        p.dot.style.transform = "translate(" + (cx + x * c - y * s - p.s / 2) + "px," + (cy + x * s + y * c - p.s / 2) + "px)";
+      };
+      planets.forEach((p) => place(p, p.m0));
+      let raf = 0;
+      stage._run = () => {
+        cancelAnimationFrame(raf);
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const t0 = performance.now(), D = 6000;
+        const tick = (now) => {
+          const t = Math.min(1, (now - t0) / D), k = t * t * (3 - 2 * t);
+          planets.forEach((p) => place(p, p.m0 + k * 2 * Math.PI * p.laps));
+          if (t < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      };
+    },
+"proof-meteors": (stage) => {
+      const box = stage.querySelector(".d-met");
+      stage._run = () => {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const W = box.clientWidth, H = box.clientHeight, D = 2200, ang = Math.atan2(1, 0.75) * 180 / Math.PI, travel = 0.55 * W + 0.55 * H;
+        for (let i = 0; i < 16; i++) {
+          const len = (0.10 + Math.random() * 0.16) * H * 1.25, x0 = Math.random() * W, y0 = (-0.15 - Math.random() * 0.3) * H;
+          const delay = Math.random() * 0.55 * D, dur = (D - delay) / (0.7 + Math.random() * 0.6);
+          const at = (t) => [x0 + 0.75 * travel * t, y0 + travel * t];
+          const tf = (t) => { const p = at(t); return "translate(" + (p[0] - len) + "px," + p[1] + "px) rotate(" + ang + "deg)"; };
+          const m = document.createElement("i");
+          m.style.cssText = "width:" + len + "px;height:" + (1.4 + Math.random() * 2) + "px";
+          box.append(m);
+          m.animate([{ transform: tf(0), opacity: 0 }, { opacity: 0.9, offset: 0.15 }, { opacity: 0.9, offset: 0.85 }, { transform: tf(1), opacity: 0 }], { duration: dur, delay, easing: "linear" }).finished.then(() => m.remove());
+          if (i < 2) {
+            const f = document.createElement("u"), p = at(0.9);
+            box.append(f);
+            f.animate([{ transform: "translate(" + p[0] + "px," + p[1] + "px) scale(.5)", opacity: 0.7 }, { transform: "translate(" + p[0] + "px," + p[1] + "px) scale(2.2)", opacity: 0 }], { duration: dur * 0.16, delay: delay + dur * 0.82, easing: "ease-out" }).finished.then(() => f.remove());
+          }
+        }
+      };
     }
 };
