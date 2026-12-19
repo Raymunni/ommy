@@ -8,44 +8,36 @@
   const smooth = (v, a, b) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-  /* ---------- camera poses ----------
-     fx, fy: the point of the picture to look at (0 to 1).
-     span:   how much of the picture's width should fill `fill` of the screen's width.
-     ax, ay: where on screen that point should sit (0 to 1). [landscape, portrait] pairs. */
+  /* ---------- the camera ----------
+     It makes one move: from the wide view of the base it pushes in as the first room opens. After that the rooms
+     slide into each other and the picture behind them rests, so a new product never needs a new place in the picture.
+     fx, fy: the point of the picture to push toward (0 to 1). zoom: times the size that fills the screen.
+     [landscape, portrait] pairs. */
   const POSES = {
-    wide:    { fx: 0.5,   fy: [0.5, 0.6],  span: [1, 0.64],  fill: [1.03, 1],    ax: [0.5, 0.5],   ay: [0.5, 0.5], lift: 0 },
-    jib:     { fx: 0.264, fy: 0.615,       span: 0.16,       fill: [0.42, 0.7],  ax: [0.68, 0.5],  ay: [0.54, 0.27] },
-    daytile: { fx: 0.407, fy: 0.622,       span: 0.13,       fill: [0.4, 0.66],  ax: [0.68, 0.5],  ay: [0.54, 0.27] },
-    games:   { fx: 0.645, fy: 0.64,        span: 0.34,       fill: [0.7, 1.05],  ax: [0.5, 0.5],   ay: [0.34, 0.2] },
-    /* the Workshop: the camera lifts straight up into the stars above the base (it used to slide to the far right edge) */
-    yard:    { fx: 0.45,  fy: 0.14,        span: 0.2,        fill: [0.5, 0.8],   ax: [0.68, 0.5],  ay: [0.54, 0.27] },
-    earth:   { fx: 0.744, fy: 0.305,       span: 0.093,      fill: [0.24, 0.5],  ax: [0.74, 0.5],  ay: [0.46, 0.22] },
-    mast:    { fx: 0.125, fy: 0.5,         span: 0.09,       fill: [0.2, 0.42],  ax: [0.27, 0.5],  ay: [0.5, 0.24] },
+    wide: { fx: 0.5, fy: 0.5, zoom: 1 },
+    in:   { fx: [0.5, 0.5], fy: [0.6, 0.5], zoom: [1.4, 1.28] },
   };
   const pick = (v, portrait) => (Array.isArray(v) ? v[portrait ? 1 : 0] : v);
 
-  const stage = $("#stage"), cam = $("#cam"), calls = $("#calls"), veil = $("#veil"), dust = $("#dust"), dustA = dust.children[0], dustB = dust.children[1], lods = $("#lods");
+  const stage = $("#stage"), cam = $("#cam"), veil = $("#veil");
   const secs = $$("main > section[data-pose]");
   const pins = secs.map((s) => $(".pin", s));
   const scenes = Object.fromEntries($$(".scene").map((el) => [el.dataset.s, el]));
+  const sceneOf = secs.map((s) => scenes[s.dataset.scene] || null);
   const rail = $$(".rail a");
   const hero = $(".hero");
   let vw = 0, vh = 0, camW = 0, camH = 0, portrait = false, tops = [], poses = [];
 
   const measure = () => {
-    vw = innerWidth; vh = innerHeight; portrait = vw / vh < 1;
-    camW = Math.max(vw, vh * 16 / 9); camH = camW * 9 / 16;
+    vw = innerWidth; vh = innerHeight; portrait = vw / vh <= 1;
+    camW = cam.offsetWidth; camH = cam.offsetHeight;
     tops = secs.map((s) => s.offsetTop);
     tours.forEach((t) => t.room.style.setProperty("--h2h", t.h2.offsetHeight + "px"));
+    /* the picture always fills the screen; a pose is that size times its zoom */
+    const cover = Math.max(vw / camW, vh / camH);
     poses = secs.map((s) => {
-      const p = POSES[reduce ? "wide" : s.dataset.pose];
-      let z = Math.min((pick(p.fill, portrait) * vw) / (pick(p.span, portrait) * camW), portrait ? 99 : 3.8);
-      /* on a phone every room is close enough for the picture to fill the screen, so its edges never show between rooms */
-      if (portrait && !reduce && s.dataset.pose !== "wide") z = Math.max(z, (vh / camH) * 1.04);
-      let ay = pick(p.ay, portrait);
-      /* lift: on a phone, pin the picture's top edge to the top of the screen (less the faded strip) instead of centring it */
-      if (portrait && p.lift != null && !reduce) ay = ((pick(p.fy, true) - p.lift) * camH * z) / vh;
-      return { fx: p.fx, fy: pick(p.fy, portrait), z, ax: pick(p.ax, portrait), ay };
+      const p = POSES[reduce ? "wide" : s.dataset.pose] || POSES.wide;
+      return { fx: pick(p.fx, portrait), fy: pick(p.fy, portrait), z: cover * pick(p.zoom, portrait) };
     });
   };
 
@@ -101,10 +93,8 @@
 
     /* camera */
     const a = poses[k], b = poses[Math.min(k + 1, poses.length - 1)];
-    const hop = portrait ? 0 : 0.22 * Math.sin(Math.PI * e) * Math.min(1, Math.abs(b.fx - a.fx) / 0.25);
-    const z = Math.exp(lerp(Math.log(a.z), Math.log(b.z), e)) * (1 - hop);
-    const fx = lerp(a.fx, b.fx, e) * camW, fy = lerp(a.fy, b.fy, e) * camH;
-    let tx = lerp(a.ax, b.ax, e) * vw - fx * z, ty = lerp(a.ay, b.ay, e) * vh - fy * z;
+    const z = Math.exp(lerp(Math.log(a.z), Math.log(b.z), e));
+    let tx = vw / 2 - lerp(a.fx, b.fx, e) * camW * z, ty = vh / 2 - lerp(a.fy, b.fy, e) * camH * z;
     /* keep the picture on screen. One rule for a picture bigger or smaller than the screen, so nothing jumps as it grows past it. */
     tx = clamp(tx, Math.min(0, vw - camW * z), Math.max(0, vw - camW * z));
     ty = clamp(ty, Math.min(0, vh - camH * z), Math.max(0, vh - camH * z));
@@ -112,35 +102,37 @@
     /* Nothing on the hero follows the cursor: the photo flickered when it crept, and floating tiles were not wanted. */
     cam.style.transform = `translate3d(${snap(tx)}px, ${snap(ty)}px, 0) scale(${z.toFixed(4)})`;
 
-    /* panels and interiors fade with arrival and departure */
+    /* Words fade with arrival and departure. The first room opens as the camera pushes in. Every room after that
+       slides in over the one before it: the next picture comes across and settles while the last one drifts away. */
     let veilO = 0;
+    const T = smooth(u, 0.2, 0.8);
     secs.forEach((s, j) => {
       if (j === 0) return;
       const arrive = sNow >= tops[j] ? 1 : clamp((sNow - (tops[j] - vh)) / vh);
       const o = smooth(arrive, 0.55, 1) * (1 - smooth(travel(j), 0.05, 0.5));
       pins[j].style.setProperty("--o", o.toFixed(3));
       pins[j].style.visibility = o < 0.01 ? "hidden" : "";
-      const sc = scenes[s.dataset.scene];
-      if (sc) sc.style.setProperty("--o", o.toFixed(3)); else veilO = Math.max(veilO, o);
+      const sc = sceneOf[j];
+      if (!sc) { veilO = Math.max(veilO, o); return; }
+      let so = 0, x = 0, grow = 1;
+      if (j === k) {
+        /* the room on screen: it stays put under the next one, or clears if what follows is the open base */
+        so = sceneOf[j + 1] || j + 1 >= secs.length ? 1 : 1 - T;
+        x = -3 * T;
+      } else if (j === k + 1) {
+        if (k === 0) { so = smooth(u, 0.4, 0.9); grow = 1.12 - so * 0.12; }
+        else { so = T; x = sceneOf[k] ? 5 * (1 - T) : 0; }
+      }
+      sc.style.setProperty("--o", so.toFixed(3));
+      sc.style.setProperty("--x", (reduce ? 0 : x).toFixed(2) + "%");
+      sc.style.setProperty("--s", (reduce ? 1 : grow).toFixed(4));
+      sc.style.visibility = so < 0.004 ? "hidden" : "";
     });
-    veil.style.setProperty("--o", (veilO * (secs[k].classList.contains("games") || (k + 1 < secs.length && secs[k + 1].classList.contains("games") && u > 0.5) ? 1 : 0.55)).toFixed(3));
-    /* the sharper close-up plates come in once the camera is clearly zoomed */
-    lods.style.setProperty("--o", portrait ? "0" : smooth(z / poses[0].z, 1.15, 1.55).toFixed(3));
-    /* dust passes while the camera is between rooms */
-    /* no dust when either end of the move is up in the sky (the Workshop, the Earth) */
-    const inSky = poses[k].fy < 0.4 || (k + 1 < poses.length && poses[k + 1].fy < 0.4);
-    const puff = reduce || inSky ? 0 : Math.sin(Math.PI * u);
-    dust.style.setProperty("--o", (puff * 0.72).toFixed(3));
-    if (puff > 0.01) {
-      dustA.style.transform = `translate3d(${((0.5 - u) * 16).toFixed(2)}%, ${((1 - puff) * 10).toFixed(2)}%, 0) scale(${(1.08 + u * 0.14).toFixed(3)})`;
-      dustB.style.transform = `translate3d(${((u - 0.5) * 24).toFixed(2)}%, ${((1 - puff) * 16).toFixed(2)}%, 0) scale(${(1.3 - u * 0.12).toFixed(3)})`;
-    }
+    veil.style.setProperty("--o", (veilO * 0.55).toFixed(3));
     stepTours();
-    const callO = k === 0 ? 1 - smooth(u, 0, 0.22) : 0;
     hero.style.opacity = k === 0 ? (1 - smooth(u, 0.02, 0.3)).toFixed(3) : 0;
-    calls.style.setProperty("--o", callO.toFixed(3));
-    calls.classList.toggle("off", callO < 0.5);
-    stage.classList.toggle("away", k > 0 && secs[k].dataset.pose !== "mast");
+    /* the beacon and the stars rest while a room covers the picture */
+    stage.classList.toggle("away", k > 0 && k < secs.length - 2);
 
     const now = sNow >= tops[Math.min(k + 1, tops.length - 1)] - vh * 0.5 ? Math.min(k + 1, tops.length - 1) : k;
     if (now !== active) { active = now; rail.forEach((r, i) => r.classList.toggle("on", i === now)); }
@@ -169,47 +161,8 @@
   addEventListener("resize", () => { measure(); kick(); });
   addEventListener("load", () => { measure(); kick(); });
 
-  /* fetch the close-up plates after the page has settled (straight away on a desktop, on first scroll on a phone) */
-  const loadLods = () => {
-    if (loadLods.done || reduce || portrait || (navigator.connection && navigator.connection.saveData)) return;
-    loadLods.done = true;
-    $$(".lod").forEach((img) => { img.addEventListener("load", () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => img.classList.add("ready"))); img.src = img.dataset.src; });
-  };
-  addEventListener("load", () => { if (innerWidth > 900) setTimeout(loadLods, 1200); });
-  addEventListener("scroll", loadLods, { passive: true, once: true });
-
-  /* ---------- the hero: power up, then the domes are the menu ---------- */
-  const domes = $$(".call");
-  domes.forEach((d, i) => d.style.setProperty("--i", i));
-  requestAnimationFrame(() => { play($(".hero h1")); calls.classList.add("is-on"); });
-  if (!reduce) domes.forEach((d, i) => setTimeout(() => {
-    d.classList.add("pulse");
-    d.addEventListener("animationend", () => d.classList.remove("pulse"), { once: true });
-  }, 600 + i * 150));
-  domes.forEach((d) => {
-    const on = () => d.classList.add("lit"), off = () => d.classList.remove("lit");
-    d.addEventListener("pointerenter", on); d.addEventListener("pointerleave", off);
-    d.addEventListener("focus", on); d.addEventListener("blur", off);
-  });
-
-  /* ---------- the living hero: one 8 second pass (Earth turns, dust drifts), then it rests on the still.
-     It starts and ends on the same frame as the picture, so the hand-over can't be seen. Bursts, never loops. */
-  const live = $("#live");
-  const saver = navigator.connection && navigator.connection.saveData;
-  if (live && !reduce && !saver) {
-    let rest = 0;
-    const atTop = () => scrollY < vh * 0.3 && !document.hidden && !closeOpen;
-    const pass = () => {
-      clearTimeout(rest);
-      if (!atTop()) { rest = setTimeout(pass, 6000); return; }
-      if (!live.src) live.src = live.dataset.src;
-      live.currentTime = 0;
-      live.play().then(() => live.classList.add("on"), () => {});
-    };
-    live.addEventListener("ended", () => { live.classList.remove("on"); rest = setTimeout(pass, 24000); });
-    addEventListener("scroll", () => { if (scrollY > vh * 0.3 && !live.paused) { live.pause(); live.classList.remove("on"); rest = setTimeout(pass, 6000); } }, { passive: true });
-    addEventListener("load", () => setTimeout(pass, 2600));
-  }
+  /* ---------- the hero: the title powers up ---------- */
+  requestAnimationFrame(() => play($(".hero h1")));
 
   /* ---------- sheets ---------- */
   let closeOpen = null;

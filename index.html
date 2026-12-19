@@ -14,22 +14,22 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ommy Base">
 <meta property="og:title" content="Ommy Base">
-<meta property="og:description" content="A base on the moon, with a dome for everything we make: Jib, Daytile, Sin Bin, Second Yellow, Speccy and Have a Go.">
+<meta property="og:description" content="A small town on the moon where everything we make lives: Jib, Daytile, Sin Bin, Second Yellow, Speccy and Have a Go.">
 <meta property="og:url" content="https://ommybase.xyz/">
-<meta property="og:image" content="https://ommybase.xyz/img/og-base.jpg">
+<meta property="og:image" content="https://ommybase.xyz/img/og-base.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ommy Base on the moon, with a lit dome for each of its six products">
+<meta property="og:image:alt" content="Ommy Base on the moon: a lighthouse, a row of coloured cabins, a garden dome and two landers, with Earth in the sky">
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ommybase.xyz/img/og-base.jpg">
+<meta name="twitter:image" content="https://ommybase.xyz/img/og-base.jpg?v=2">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&text=Jib&display=swap">
-<link rel="stylesheet" href="assets/kit.css?v=mxu5ck2v">
-<link rel="stylesheet" href="assets/site.css?v=mxu5ck2v">
+<link rel="stylesheet" href="assets/kit.css?v=mxu6t0uf">
+<link rel="stylesheet" href="assets/site.css?v=mxu6t0uf">
 
 <script type="application/ld+json">
 {
@@ -130,28 +130,18 @@
 <!-- The fixed scene. journey.js flies the camera as the page scrolls. -->
 <div class="stage" id="stage">
   <div class="cam" id="cam">
-    <img class="plate" src="img/hero-2720.webp" srcset="img/hero-1600.webp 1600w, img/hero-2720.webp 2720w" sizes="(max-width: 800px) 1600px, 2720px" width="2720" height="1530" alt="Ommy Base on the moon: six lit domes in a row, a radio mast, and Earth in the sky" fetchpriority="high">
-    <video class="plate live" id="live" muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="img/hero-loop.mp4"></video>
-    <div class="lods" id="lods" aria-hidden="true">
-      <img class="lod" data-src="img/lod-left.webp" alt="" style="left:0;top:26.99%;width:54.01%">
-      <img class="lod low" data-src="img/lod-right.webp" alt="" style="left:40%;top:40%;width:60%">
-      <img class="lod" data-src="img/lod-earth.webp" alt="" style="left:43.01%;top:10%;width:44.01%">
-    </div>
+    <picture>
+      <source media="(max-aspect-ratio: 1/1)" srcset="img/hero-tall-900.webp 900w, img/hero-tall-1530.webp 1530w" sizes="112vw" width="1530" height="2720">
+      <img class="plate" src="img/hero-2720.webp" srcset="img/hero-1600.webp 1600w, img/hero-2720.webp 2720w" sizes="max(100vw, 177.78vh)" width="2720" height="1530" alt="Ommy Base on the moon, with Earth in the sky" fetchpriority="high">
+    </picture>
     <i class="beacon" id="beacon" aria-hidden="true"></i>
     <i class="tw t1" aria-hidden="true"></i><i class="tw t2" aria-hidden="true"></i><i class="tw t3" aria-hidden="true"></i><i class="tw t4" aria-hidden="true"></i><i class="tw t5" aria-hidden="true"></i>
-    <div class="calls" id="calls">
-      <a class="call" aria-label="Jib, home jobs planner" data-p="jib" href="#jib" style="--x:26.4%;--y:63.5%;--w:16%;--c:#73aaff;--lift:.7em;--tb:#03203f"><span class="glow"></span><span class="tag"><img src="img/icon-jib.webp" alt="" width="52" height="52"><span class="tx"><b>Jib</b></span></span></a>
-      <a class="call" aria-label="Daytile, travel planner" data-p="daytile" href="#daytile" style="--x:40.7%;--y:64%;--w:13%;--c:#ffc85c;--lift:.7em;--tb:#1b2046"><span class="glow"></span><span class="tag"><img src="img/icon-daytile.webp" alt="" width="52" height="52"><span class="tx"><b>Daytile</b></span></span></a>
-      <a class="call" aria-label="Sin Bin, nrl trivia" data-p="sinbin" href="#games" style="--x:52.6%;--y:64.6%;--w:10.6%;--c:#6dbb6a;--lift:.7em;--tb:#14221b"><span class="glow"></span><span class="tag"><img src="img/icon-sinbin.webp" alt="" width="52" height="52"><span class="tx"><b>Sin Bin</b></span></span></a>
-      <a class="call" aria-label="Second Yellow, soccer trivia" data-p="sy" href="#games" style="--x:62.4%;--y:65.4%;--w:8.8%;--c:#ffd220;--lift:4.9em;--tb:#0f1739"><span class="glow"></span><span class="tag"><img src="img/icon-secondyellow.webp" alt="" width="52" height="52"><span class="tx"><b>Second Yellow</b></span></span></a>
-      <a class="call" aria-label="Speccy, afl trivia" data-p="speccy" href="#games" style="--x:70%;--y:66.2%;--w:7.6%;--c:#ff6b52;--lift:.7em;--tb:#391216"><span class="glow"></span><span class="tag"><img src="img/icon-speccy.webp" alt="" width="52" height="52"><span class="tx"><b>Speccy</b></span></span></a>
-      <a class="call" aria-label="Have a Go, aussie sports trivia" data-p="hag" href="#games" style="--x:76.5%;--y:67%;--w:6.6%;--c:#ffa24d;--lift:4.9em;--tb:#0b2c35"><span class="glow"></span><span class="tag"><img src="img/icon-haveago.webp" alt="" width="52" height="52"><span class="tx"><b>Have a Go</b></span></span></a>
-    </div>
   </div>
   <div class="scene" data-s="jib" style="--bg:#020d1c;background-image:url(img/scene-jib.webp)"></div>
   <div class="scene" data-s="daytile" style="--bg:#131a30;background-image:url(img/scene-daytile.webp)"></div>
+  <div class="scene" data-s="games" style="--bg:#0b0f1c;background-image:url(img/scene-games.webp)"></div>
   <div class="scene" data-s="workshop" style="--bg:#14120f;background-image:url(img/scene-workshop.webp)"></div>
-  <div class="dust" id="dust" aria-hidden="true"><i></i><i></i></div>
+  <div class="scene" data-s="about" style="--bg:#0b0f1c;background-image:url(img/scene-earth.webp)"></div>
   <div class="veil" id="veil"></div>
 </div>
 
@@ -183,7 +173,7 @@
   <a class="hud go" href="#jib">Scroll to go inside<i aria-hidden="true"></i></a>
 </section>
 
-<section class="stop tour" id="jib" data-pose="jib" data-scene="jib" style="--c:#73aaff;--bg:#020d1c" aria-labelledby="jib-h">
+<section class="stop tour" id="jib" data-pose="in" data-scene="jib" style="--c:#73aaff;--bg:#020d1c" aria-labelledby="jib-h">
   <div class="pin">
     <article class="panel room" data-demo-card="jib">
       <div class="r-id">
@@ -202,7 +192,7 @@
   </div>
 </section>
 
-<section class="stop tour" id="daytile" data-pose="daytile" data-scene="daytile" style="--c:#ffc85c;--bg:#131a30" aria-labelledby="daytile-h">
+<section class="stop tour" id="daytile" data-pose="in" data-scene="daytile" style="--c:#ffc85c;--bg:#131a30" aria-labelledby="daytile-h">
   <div class="pin">
     <article class="panel room" data-demo-card="daytile">
       <div class="r-id">
@@ -221,7 +211,7 @@
   </div>
 </section>
 
-<section class="stop games brief" id="games" data-pose="games" style="--c:#6dbb6a;--bg:#0b0f1c" aria-labelledby="games-h">
+<section class="stop games brief" id="games" data-pose="in" data-scene="games" style="--c:#6dbb6a;--bg:#0b0f1c" aria-labelledby="games-h">
   <div class="pin">
     <div class="games-in">
       <div class="games-head">
@@ -239,7 +229,7 @@
   </div>
 </section>
 
-<section class="stop brief" id="workshop" data-pose="yard" data-scene="workshop" style="--c:#ff6a3d;--bg:#14120f" aria-labelledby="workshop-h">
+<section class="stop brief" id="workshop" data-pose="in" data-scene="workshop" style="--c:#ff6a3d;--bg:#14120f" aria-labelledby="workshop-h">
   <div class="pin">
     <article class="panel room">
       <div class="r-id">
@@ -257,7 +247,7 @@
   </div>
 </section>
 
-<section class="stop short" id="about" data-pose="earth" style="--c:#8fb6ff;--bg:#0b0f1c" aria-labelledby="about-h">
+<section class="stop short" id="about" data-pose="wide" data-scene="about" style="--c:#8fb6ff;--bg:#0b0f1c" aria-labelledby="about-h">
   <div class="pin">
     <article class="panel wide" data-om="spot">
       <h2 id="about-h">Who runs the base</h2>
@@ -275,7 +265,7 @@
   </div>
 </section>
 
-<section class="stop short right" id="radio" data-pose="mast" style="--c:#ff6a3d;--bg:#0b0f1c" aria-labelledby="radio-h">
+<section class="stop short right" id="radio" data-pose="wide" style="--c:#ff6a3d;--bg:#0b0f1c" aria-labelledby="radio-h">
   <div class="pin">
     <article class="panel" data-om="spot">
       <h2 id="radio-h">Radio the base</h2>
@@ -330,8 +320,8 @@
   </div>
 </div>
 
-<script src="assets/kit.js?v=mxu5ck2v"></script>
-<script src="assets/demos.js?v=mxu5ck2v"></script>
-<script src="assets/site.js?v=mxu5ck2v"></script>
+<script src="assets/kit.js?v=mxu6t0uf"></script>
+<script src="assets/demos.js?v=mxu6t0uf"></script>
+<script src="assets/site.js?v=mxu6t0uf"></script>
 </body>
 </html>
