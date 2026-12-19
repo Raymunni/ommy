@@ -397,3 +397,14 @@ main a, main button, .panel, .tiles, .manifest, .foot { pointer-events: auto; }
 .stars { margin: 0; font-size: .95rem; color: var(--moon); text-shadow: 0 1px 12px var(--bg); }
 .stars span { color: #fbe07e; letter-spacing: .08em; margin-right: 4px; }
 @media (max-width: 900px), (max-aspect-ratio: 1/1) { .stop.tour { height: calc(200 * var(--vh)); } .room .stars { margin-top: 12px; } }
+
+/* ---- round twelve: on a phone the gap under each room's headline holds a small handset showing the first screen.
+   It grows into the full tour handset as you scroll, and the headline gives way to it ---- */
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  .room .show.small { --k: calc(var(--s0, .5) + (1 - var(--s0, .5)) * var(--g, 0)); transition: opacity .4s var(--om-out); transform: translateY(calc((var(--h2h, 0px) - 6px) / 2 * (1 - var(--g, 0)))) scale(var(--k)); }
+  .room .show.small .show-dots { opacity: var(--g, 0); }
+  .room .show.small + .lines { position: relative; z-index: 1; }
+  .room:has(.show.small) h2 { opacity: clamp(0, 1.1 - 2.6 * var(--g, 0), 1); transition: none; }
+  .room.touring .stars { display: none; }
+}
+@media (max-width: 900px), (max-aspect-ratio: 1/1) { .room .show.small.nogap { opacity: 0; } .room:has(.show.small.nogap) h2 { opacity: 1; } }

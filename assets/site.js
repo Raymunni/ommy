@@ -36,7 +36,7 @@
     vw = innerWidth; vh = innerHeight; portrait = vw / vh <= 1; tallH = Math.max(vh, tallProbe.offsetHeight);
     camW = cam.offsetWidth; camH = cam.offsetHeight;
     tops = secs.map((s) => s.offsetTop);
-    tours.forEach((t) => t.room.style.setProperty("--h2h", t.h2.offsetHeight + "px"));
+    tours.forEach((t) => { t.room.style.setProperty("--h2h", t.h2.offsetHeight + "px"); if (t.small) fitSmall(t); });
     /* the picture always fills the screen; a pose is that size times its zoom */
     const cover = Math.max(vw / camW, tallH / camH);
     poses = secs.map((s) => {
@@ -70,15 +70,33 @@
     lines.before(show);
     tours.push({ j, show, items, room, h2: $("h2", room), at: -1 });
   });
+  /* On a phone the first screen waits as a small handset in the gap under the headline, and grows into the tour as you scroll. */
+  const phoneQ = matchMedia("(max-width: 900px), (max-aspect-ratio: 1/1)");
+  const fitSmall = (t) => {
+    const H = t.show.offsetHeight, gap = H - Math.max(0, t.h2.offsetHeight - 6);
+    t.room.style.setProperty("--s0", clamp(gap * 0.86 / Math.max(1, H), 0.3, 1).toFixed(3));
+    t.show.classList.toggle("nogap", gap * 0.86 < 110);
+  };
   const stepTours = () => {
     tours.forEach((t) => {
       const start = tops[t.j], end = (t.j + 1 < tops.length ? tops[t.j + 1] : start + vh * 2) - vh;
-      const at = Math.min(t.items.length - 1, Math.floor(clamp((sNow - start) / Math.max(1, end - start)) * t.items.length));
-      if (at === t.at) return;
-      t.at = at;
-      t.show.classList.toggle("on", at > 0);
+      const span = Math.max(1, end - start);
+      const at = Math.min(t.items.length - 1, Math.floor(clamp((sNow - start) / span) * t.items.length));
+      const small = phoneQ.matches && at === 0;
+      if (small) {
+        const g = reduce ? 0 : ease(clamp((sNow - start) / (span / t.items.length)));
+        if (Math.abs(g - (t.g || 0)) > 0.002 || t.at !== 0) { t.g = g; t.room.style.setProperty("--g", g.toFixed(3)); }
+      }
+      if (at === t.at && small === t.small) return;
+      t.at = at; t.small = small;
+      t.show.classList.toggle("on", at > 0 || small);
+      t.show.classList.toggle("small", small);
       t.room.classList.toggle("touring", at > 0);
-      t.items.forEach(([line, im, dot], i) => { line.classList.toggle("on", i === at); if (im) im.classList.toggle("on", i === at); if (dot) dot.classList.toggle("on", i === at); });
+      if (small) fitSmall(t);
+      t.items.forEach(([line, im, dot], i) => {
+        const cur = i === at || (small && i === 1);
+        line.classList.toggle("on", i === at); if (im) im.classList.toggle("on", cur); if (dot) dot.classList.toggle("on", cur);
+      });
     });
   };
 
