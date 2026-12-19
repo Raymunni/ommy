@@ -133,3 +133,5 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
 .card-secondyellow { --c-bg: #0f1838; --c-fg: #ffffff; --c-acc: #ffd220; }
 .card-speccy { --c-bg: #3a1217; --c-fg: #ffffff; --c-acc: #8ed4f0; }
 .card-haveago { --c-bg: #0b2b34; --c-fg: #ffffff; --c-acc: #ffa24d; }
+.card.card-jib .card-shot { padding: 0; min-height: 0; }
+@media (min-width: 860px) { .card.card-jib .card-shot { align-items: stretch; } .card.card-jib .card-shot img { width: 100%; height: 100%; } }
