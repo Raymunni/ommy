@@ -408,3 +408,7 @@ main a, main button, .panel, .tiles, .manifest, .foot { pointer-events: auto; }
   .room.touring .stars { display: none; }
 }
 @media (max-width: 900px), (max-aspect-ratio: 1/1) { .room .show.small.nogap { opacity: 0; } .room:has(.show.small.nogap) h2 { opacity: 1; } }
+
+/* ---- round thirteen: the game names in the games paragraph are links ---- */
+.games-head p a { color: var(--moon); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .35); text-underline-offset: 3px; }
+.games-head p a:hover { text-decoration-color: currentColor; }
