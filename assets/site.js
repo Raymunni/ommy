@@ -26,15 +26,19 @@
   const sceneOf = secs.map((s) => scenes[s.dataset.scene] || null);
   const rail = $$(".rail a");
   const hero = $(".hero");
-  let vw = 0, vh = 0, camW = 0, camH = 0, portrait = false, tops = [], poses = [];
+  let vw = 0, vh = 0, tallH = 0, camW = 0, camH = 0, portrait = false, tops = [], poses = [];
+  /* how tall the screen gets once a phone's browser bar has slid away. The picture is sized to that, so it never comes up short mid-drag. */
+  const tallProbe = document.createElement("i");
+  tallProbe.style.cssText = "position:fixed;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none";
+  document.body.append(tallProbe);
 
   const measure = () => {
-    vw = innerWidth; vh = innerHeight; portrait = vw / vh <= 1;
+    vw = innerWidth; vh = innerHeight; portrait = vw / vh <= 1; tallH = Math.max(vh, tallProbe.offsetHeight);
     camW = cam.offsetWidth; camH = cam.offsetHeight;
     tops = secs.map((s) => s.offsetTop);
     tours.forEach((t) => t.room.style.setProperty("--h2h", t.h2.offsetHeight + "px"));
     /* the picture always fills the screen; a pose is that size times its zoom */
-    const cover = Math.max(vw / camW, vh / camH);
+    const cover = Math.max(vw / camW, tallH / camH);
     poses = secs.map((s) => {
       const p = POSES[reduce ? "wide" : s.dataset.pose] || POSES.wide;
       return { fx: pick(p.fx, portrait), fy: pick(p.fy, portrait), z: cover * pick(p.zoom, portrait) };
@@ -97,7 +101,7 @@
     let tx = vw / 2 - lerp(a.fx, b.fx, e) * camW * z, ty = vh / 2 - lerp(a.fy, b.fy, e) * camH * z;
     /* keep the picture on screen. One rule for a picture bigger or smaller than the screen, so nothing jumps as it grows past it. */
     tx = clamp(tx, Math.min(0, vw - camW * z), Math.max(0, vw - camW * z));
-    ty = clamp(ty, Math.min(0, vh - camH * z), Math.max(0, vh - camH * z));
+    ty = clamp(ty, Math.min(0, tallH - camH * z), Math.max(0, tallH - camH * z));
     const dpr = devicePixelRatio || 1, snap = (v) => Math.round(v * dpr) / dpr;
     /* Nothing on the hero follows the cursor: the photo flickered when it crept, and floating tiles were not wanted. */
     cam.style.transform = `translate3d(${snap(tx)}px, ${snap(ty)}px, 0) scale(${z.toFixed(4)})`;

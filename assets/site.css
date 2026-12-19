@@ -36,7 +36,9 @@ button { font: inherit; color: inherit; }
 @media (max-width: 520px) { .brand { font-size: 0; gap: 0; } .top nav { font-size: .875rem; gap: 14px; padding: 8px 14px; } }
 
 /* ---------- the fixed scene ---------- */
-.stage { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: var(--space); }
+/* the stage is as tall as the screen gets once a phone's browser bar slides away, so no edge shows while a finger drags the page */
+.stage { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: 0; overflow: hidden; background: var(--space); }
+.ground { display: none; }
 .cam { position: absolute; left: 0; top: 0; width: max(100vw, calc(100 * var(--vh) * 16 / 9)); aspect-ratio: 16 / 9; transform-origin: 0 0; will-change: transform; }
 .plate { display: block; width: 100%; height: 100%; object-fit: cover; }
 .scene { pointer-events: none; position: absolute; inset: 0; background-size: cover; background-position: 62% 50%; opacity: var(--o, 0); transform: scale(calc(1.14 - var(--o, 0) * .14)); will-change: opacity, transform; }
@@ -316,6 +318,8 @@ main a, main button, .panel, .tiles, .manifest, .foot { pointer-events: auto; }
 .show-dots i.on { width: 20px; border-radius: 4px; background: var(--c); }
 @media (min-width: 901px) and (min-aspect-ratio: 1/1) {
   .panel.room > .lines { grid-area: pitch; align-self: end; }
+  /* the opening line shares the one cell with the tour lines, so every line starts at the same spot on the left */
+  .room .lines > p { grid-area: 1 / 1; align-self: start; }
   .room .lines > p { max-width: 34ch; font-size: clamp(1.15rem, 1.45vw, 1.5rem); line-height: 1.45; color: var(--moon); text-shadow: 0 1px 16px var(--bg); }
   .room .show { grid-area: tags; align-self: stretch; justify-self: end; min-height: 0; height: 100%; margin-right: clamp(0px, 9vw, 190px); }
 }
@@ -328,12 +332,13 @@ main a, main button, .panel, .tiles, .manifest, .foot { pointer-events: auto; }
 .cam { --bx: 28.35%; --by: 27.98%; }
 .beacon { width: 1.6%; margin: -.8% 0 0 -.8%; }
 @media (max-aspect-ratio: 1/1) {
-  /* --pw, --ph: the picture's size. --pb: how far it hangs below the screen when it is taller than the screen (the sky stays, the ground is cropped). */
-  .cam { width: 100vw; height: calc(100 * var(--vh)); aspect-ratio: auto; background: #010101;
+  /* --pw, --ph: the picture's size. --pt: where its top sits. It is fitted to the screen with the browser bar showing; when the bar hides, a mirrored strip of ground carries on below it. */
+  .cam { width: 100vw; height: 100vh; height: 100lvh; aspect-ratio: auto; background: #010101;
     --pw: max(100vw, min(calc(100 * var(--vh) * 9 / 16), 112vw)); --ph: calc(var(--pw) * 16 / 9);
-    --pb: min(0px, calc(100 * var(--vh) - var(--ph)));
-    --bx: calc(50% - var(--pw) / 2 + var(--pw) * .3488); --by: calc(100% - var(--pb) - var(--ph) * .6079); }
-  .plate { position: absolute; left: calc(50% - var(--pw) / 2); bottom: var(--pb); width: var(--pw); max-width: none; height: var(--ph); -webkit-mask-image: linear-gradient(180deg, transparent, #000 7%); mask-image: linear-gradient(180deg, transparent, #000 7%); }
+    --pt: max(0px, calc(100 * var(--vh) - var(--ph)));
+    --bx: calc(50% - var(--pw) / 2 + var(--pw) * .3488); --by: calc(var(--pt) + var(--ph) * .3921); }
+  .ground { display: block; position: absolute; left: calc(50% - var(--pw) / 2); top: calc(var(--pt) + var(--ph) - 1px); width: var(--pw); aspect-ratio: 900 / 352; background: url(../img/hero-tall-ground.webp) 50% 0 / 100% 100% no-repeat; }
+  .plate { position: absolute; left: calc(50% - var(--pw) / 2); top: var(--pt); width: var(--pw); max-width: none; height: var(--ph); -webkit-mask-image: linear-gradient(180deg, transparent, #000 7%); mask-image: linear-gradient(180deg, transparent, #000 7%); }
   .beacon { width: 3%; margin: -1.5% 0 0 -1.5%; }
 }
 .scene { inset: 0 -5%; transform: translate3d(var(--x, 0%), 0, 0) scale(var(--s, 1)); }
@@ -349,9 +354,9 @@ main a, main button, .panel, .tiles, .manifest, .foot { pointer-events: auto; }
 .manifest em { font-style: normal; font-size: .76rem; line-height: 1.25; color: #e6e8f0; text-shadow: 0 1px 8px rgba(7, 10, 20, .7); }
 .manifest a:active { transform: scale(.97); }
 @media (min-width: 901px) and (min-aspect-ratio: 1/1) {
-  /* the title stands top left, in the open sky above the observatory */
-  .hero { grid-template-rows: auto 1fr auto auto; padding-top: clamp(76px, 10vh, 112px); }
-  .hero h1 { font-size: clamp(2.6rem, min(5.4vw, 10.5vh), 8rem); }
+  /* the title stands centred in the open sky, between the mast and Earth */
+  .hero { grid-template-rows: auto 1fr auto auto; justify-items: center; text-align: center; padding-top: clamp(76px, 10vh, 112px); }
+  .hero h1 { font-size: clamp(2.6rem, min(5.4vw, 10.5vh), 8rem); margin-left: 0; }
   .manifest { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; max-width: 1200px; margin-bottom: 24px; }
   .manifest a { height: 58px; transition: transform .25s var(--om-out), box-shadow .25s ease; }
   .manifest b { font-size: .8rem; }
@@ -371,3 +376,19 @@ main a, main button, .panel, .tiles, .manifest, .foot { pointer-events: auto; }
   .manifest a { height: 58px; }
 }
 @media (min-width: 901px) and (max-width: 1300px) and (min-aspect-ratio: 1/1) { .manifest { max-width: 760px; } .manifest li { flex-basis: calc((100% - 30px) / 4); } }
+
+/* ---- round ten: on a phone the tour gives the handset the room. The name steps back, the opening line and the store links
+   leave, and the lines keep a set height, so every room's handset comes out the same size ---- */
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  .panel.room { padding-top: 72px; }
+  .room .lines { position: relative; }
+  .room .who.tall img { transition: width .35s var(--om-out), height .35s var(--om-out); }
+  .room .who.tall b { transition: font-size .35s var(--om-out); }
+  .room.touring .who.tall { --ico: min(32px, 7.4vw); gap: 4px 10px; }
+  .room.touring .lines > .pitch { position: absolute; left: 0; bottom: 0; }
+  .room.touring .lines { min-height: calc(3 * 1.6 * 1.08rem + 18px); }
+  .room.touring .more { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .room .who.tall img, .room .who.tall b { transition: none; } }
+/* the shade at the foot of the hero carries on under it, for when a phone's browser bar hides and more ground shows */
+@media (max-aspect-ratio: 1/1) { .hero::before { inset: 72% 0 -160px; background: linear-gradient(180deg, transparent, rgba(7, 10, 20, .5) calc(100% - 160px), rgba(7, 10, 20, .5)); } }
