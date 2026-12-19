@@ -392,3 +392,8 @@ main a, main button, .panel, .tiles, .manifest, .foot { pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) { .room .who.tall img, .room .who.tall b { transition: none; } }
 /* the shade at the foot of the hero carries on under it, for when a phone's browser bar hides and more ground shows */
 @media (max-aspect-ratio: 1/1) { .hero::before { inset: 72% 0 -160px; background: linear-gradient(180deg, transparent, rgba(7, 10, 20, .5) calc(100% - 160px), rgba(7, 10, 20, .5)); } }
+
+/* ---- round eleven: Jib's App Store rating (the same yellow stars as jibapp.com.au), and shorter rooms on phones ---- */
+.stars { margin: 0; font-size: .95rem; color: var(--moon); text-shadow: 0 1px 12px var(--bg); }
+.stars span { color: #fbe07e; letter-spacing: .08em; margin-right: 4px; }
+@media (max-width: 900px), (max-aspect-ratio: 1/1) { .stop.tour { height: calc(200 * var(--vh)); } .room .stars { margin-top: 12px; } }
