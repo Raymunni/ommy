@@ -23,7 +23,7 @@
   };
   const pick = (v, portrait) => (Array.isArray(v) ? v[portrait ? 1 : 0] : v);
 
-  const stage = $("#stage"), cam = $("#cam"), calls = $("#calls"), veil = $("#veil"), dust = $("#dust"), dustA = dust.children[0], dustB = dust.children[1], lods = $("#lods");
+  const stage = $("#stage"), cam = $("#cam"), calls = $("#calls"), veil = $("#veil"), dust = $("#dust"), dustA = dust.children[0], dustB = dust.children[1], lods = $("#lods"), heroCopy = $(".hero-copy");
   const secs = $$("main > section[data-pose]");
   const pins = secs.map((s) => $(".pin", s));
   const scenes = Object.fromEntries($$(".scene").map((el) => [el.dataset.s, el]));
@@ -50,7 +50,7 @@
     const target = scrollY;
     sNow = reduce ? target : sNow + (target - sNow) * 0.16;
     if (Math.abs(target - sNow) < 0.4) sNow = target;
-    px += (tpx - px) * 0.06; py += (tpy - py) * 0.06;
+    px += (tpx - px) * 0.08; py += (tpy - py) * 0.08;
 
     let k = 0;
     for (let i = 0; i < tops.length; i++) if (tops[i] <= sNow + 1) k = i;
@@ -67,7 +67,12 @@
     if (camH * z >= vh) ty = clamp(ty, vh - camH * z, 0);
     const drift = k === 0 ? 1 - u : 0;
     const dpr = devicePixelRatio || 1, snap = (v) => Math.round(v * dpr) / dpr;
-    cam.style.transform = `translate3d(${snap(tx - px * 10 * drift)}px, ${snap(ty - py * 6 * drift)}px, 0) scale(${z.toFixed(4)})`;
+    /* The photo never moves with the cursor: a picture this detailed flickers when it creeps a pixel at a time.
+       The tiles and the title float instead, and come to rest on whole pixels. */
+    cam.style.transform = `translate3d(${snap(tx)}px, ${snap(ty)}px, 0) scale(${z.toFixed(4)})`;
+    const still = Math.abs(tpx - px) + Math.abs(tpy - py) <= 0.002, rest = (v) => (still ? Math.round(v) : +v.toFixed(2));
+    calls.style.transform = `translate3d(${rest(-px * 9 * drift)}px, ${rest(-py * 5 * drift)}px, 0)`;
+    if (heroCopy) heroCopy.style.transform = `translate3d(${rest(px * 5 * drift)}px, ${rest(py * 3 * drift)}px, 0)`;
 
     /* panels and interiors fade with arrival and departure */
     let veilO = 0;

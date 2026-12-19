@@ -67,17 +67,17 @@ button { font: inherit; color: inherit; }
 .stage.away .beacon, .stage.away .tw { animation-play-state: paused; }
 
 /* dome callouts: the picture is the menu */
-.calls { position: absolute; inset: 0; opacity: var(--o, 1); font-size: clamp(13px, 1vw, 17px); }
+.calls { position: absolute; inset: 0; opacity: var(--o, 1); font-size: clamp(11.5px, .8vw, 14px); will-change: transform; }
 .calls.off { pointer-events: none; }
 .call { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 2 / 1.15; transform: translate(-50%, -50%); border-radius: 50% 50% 8% 8%; text-decoration: none; }
 .call .glow { position: absolute; inset: -55% -30% -45%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 62%, transparent), color-mix(in srgb, var(--c) 22%, transparent) 55%, transparent); mix-blend-mode: screen; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
 /* dome labels: a small tile per product. The icon fills the left edge and melts into the tile's own colour. No border. */
 .call::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: var(--lift); background: linear-gradient(color-mix(in srgb, var(--c) 85%, transparent), transparent); }
-.call .tag { position: absolute; left: 50%; bottom: calc(100% + var(--lift)); display: flex; align-items: stretch; height: 3.2em; border-radius: .9em; overflow: hidden; background: var(--tb, #0b0f1c); white-space: nowrap; transform: translateX(-50%); transform-origin: 50% 100%; box-shadow: 0 .7em 1.8em -.5em rgba(0, 0, 0, .8); transition: transform .3s var(--om-out), box-shadow .3s ease; }
+.call .tag { position: absolute; left: 50%; bottom: calc(100% + var(--lift)); display: flex; align-items: stretch; height: 2.9em; border-radius: .8em; overflow: hidden; background: var(--tb, #0b0f1c); white-space: nowrap; transform: translateX(-50%); transform-origin: 50% 100%; box-shadow: 0 .7em 1.8em -.5em rgba(0, 0, 0, .8); transition: transform .3s var(--om-out), box-shadow .3s ease; }
 .call .tag img { flex: none; height: 100%; width: auto; max-width: none; aspect-ratio: 1; -webkit-mask-image: linear-gradient(90deg, #000 76%, transparent); mask-image: linear-gradient(90deg, #000 76%, transparent); }
-.call .tx { display: grid; align-content: center; gap: .12em; padding: 0 1.1em 0 .35em; }
-.call .tx b { font: 600 .84em/1.2 var(--head); letter-spacing: -.01em; color: var(--moon); }
-.call .tx em { font-style: normal; font-size: .86em; line-height: 1.2; color: var(--c); }
+.call .tx { display: grid; align-content: center; gap: .12em; padding: 0 .95em 0 .3em; }
+.call .tx b { font: 600 .88em/1.2 var(--head); letter-spacing: -.01em; color: var(--moon); }
+.call .tx em { font-style: normal; font-size: .84em; line-height: 1.2; color: var(--c); }
 .trio { align-self: center; display: grid; gap: .24em; margin: 0 .8em 0 -.3em; }
 .trio i { width: .46em; height: .46em; border-radius: .14em; background: #ffc65e; }
 .trio i:nth-child(2) { background: #76d6c1; }
