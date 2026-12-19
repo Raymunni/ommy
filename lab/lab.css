@@ -34,7 +34,10 @@ button { font: inherit; color: inherit; }
 .top nav { display: flex; gap: clamp(12px, 2.4vw, 28px); font-weight: 500; font-size: .95rem; padding: 9px 18px; border-radius: 999px; background: rgba(7, 10, 20, .7); border: 1px solid var(--rim); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .top nav a { text-decoration: none; color: var(--soft); padding: 4px 0; transition: color .2s ease; }
 .top nav a:hover { color: #fff; }
-@media (max-width: 560px) { .brand { font-size: 0; gap: 0; } .top nav { font-size: .875rem; gap: 14px; padding: 8px 14px; } }
+.top nav a.own { display: inline-flex; align-items: center; gap: 6px; }
+.top nav a.own svg { opacity: .7; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 560px) { .brand { font-size: 0; gap: 0; } .top nav { font-size: .875rem; gap: 12px; padding: 8px 13px; } }
 
 /* hero: the workshop dome */
 .lab-hero { position: relative; min-height: min(86vh, 760px); display: grid; align-items: end; padding: 130px var(--pad) clamp(30px, 6vh, 64px); isolation: isolate; }
