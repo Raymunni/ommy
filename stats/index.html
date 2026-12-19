@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070a14">
+<title>Ommy Base: stats</title>
+<link rel="icon" href="../img/ommy-mark-auto.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap">
+<style>
+  :root { --ink: #f5f2ea; --dim: #a9b4d0; --navy: #070a14; --c: #8fb6ff; --bad: #ff9d8a; color-scheme: dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 24px; background: var(--navy); color: var(--ink); font: 400 1rem/1.5 "Instrument Sans", system-ui, sans-serif; }
+  .sky { position: fixed; inset: 0; background: url(hero-1600.webp) center 30% / cover no-repeat; opacity: .5; }
+  .sky::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 45%, rgba(7, 10, 20, .35), var(--navy) 78%); }
+  main { position: relative; width: 100%; max-width: 360px; text-align: center; }
+  .mark { display: block; width: 66px; height: auto; margin: 0 auto 22px; filter: drop-shadow(0 4px 18px rgba(7, 10, 20, .7)); }
+  h1 { margin: 0; font: 600 clamp(1.7rem, 7vw, 2.2rem)/1.1 "Unbounded", sans-serif; letter-spacing: -.02em; }
+  .sub { margin: 10px 0 26px; color: var(--dim); text-shadow: 0 1px 12px var(--navy); }
+  form { display: flex; gap: 10px; }
+  label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  input { flex: 1 1 0; width: 0; min-width: 0; height: 52px; padding: 0 18px; border-radius: 26px; border: 1.5px solid rgba(255, 255, 255, .22); background: rgba(7, 10, 20, .72); color: var(--ink); font: 600 1.25rem/1 "Instrument Sans", sans-serif; letter-spacing: .3em; text-align: center; -webkit-text-security: disc; outline: none; transition: border-color .2s ease; }
+  input:focus-visible { border-color: var(--c); box-shadow: 0 0 0 3px rgba(143, 182, 255, .28); }
+  button { flex: none; height: 52px; padding: 0 24px; border: 0; border-radius: 26px; background: var(--c); color: #06122b; font: 600 1rem/1 "Instrument Sans", sans-serif; cursor: pointer; transition: transform .15s ease, opacity .2s ease; -webkit-user-select: none; user-select: none; }
+  button:active { transform: scale(.97); }
+  button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  button[disabled] { opacity: .6; cursor: default; }
+  .say { min-height: 1.5em; margin: 14px 0 0; color: var(--bad); }
+  .say.busy { color: var(--dim); }
+  .back { display: inline-block; margin-top: 26px; padding: 10px 6px; color: var(--dim); text-underline-offset: 4px; }
+  .back:hover, .back:focus-visible { color: var(--ink); }
+  .no form { animation: no .36s ease; }
+  @keyframes no { 25% { transform: translateX(-7px); } 60% { transform: translateX(6px); } 85% { transform: translateX(-3px); } }
+  @media (prefers-reduced-motion: reduce) { .no form { animation: none; } button, input { transition: none; } }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<main id="gate">
+  <img class="mark" src="../img/ommy-mark.svg" alt="Ommy Base" width="66" height="61">
+  <h1>Stats</h1>
+  <p class="sub">Private. Enter the passcode to open.</p>
+  <form id="f" autocomplete="off">
+    <label for="code">Passcode</label>
+    <input id="code" name="ommy-stats-code" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" required>
+    <button id="go" type="submit">Open</button>
+  </form>
+  <p class="say" id="say" role="status" aria-live="polite"></p>
+  <a class="back" href="../lab/">Back to the Workshop</a>
+</main>
+<script src="vault.js?v=7a6cb276ec"></script>
+<script>
+(() => {
+  const V = window.OMMY_VAULT, f = document.getElementById("f"), code = document.getElementById("code"), go = document.getElementById("go"), say = document.getElementById("say"), gate = document.getElementById("gate");
+  const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const tell = (text, busy) => { say.textContent = text; say.classList.toggle("busy", !!busy); };
+  if (!V || !window.crypto || !crypto.subtle) { tell("This page could not load. Reload and try again."); go.disabled = true; return; }
+  code.focus();
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const typed = code.value.trim();
+    if (!typed || go.disabled) return;
+    go.disabled = true; gate.classList.remove("no"); tell("Opening", true);
+    let step = "code";
+    try {
+      const S = crypto.subtle;
+      const base = await S.importKey("raw", new TextEncoder().encode(typed), "PBKDF2", false, ["deriveKey"]);
+      const kek = await S.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: bytes(V.salt), iterations: V.iter }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      const pk = await S.decrypt({ name: "AES-GCM", iv: bytes(V.wrapIv) }, kek, bytes(V.priv));
+      step = "page";
+      const priv = await S.importKey("pkcs8", pk, { name: "RSA-OAEP", hash: "SHA-256" }, false, ["decrypt"]);
+      const key = await S.importKey("raw", await S.decrypt({ name: "RSA-OAEP" }, priv, bytes(V.key)), "AES-GCM", false, ["decrypt"]);
+      const html = new TextDecoder().decode(await S.decrypt({ name: "AES-GCM", iv: bytes(V.iv) }, key, bytes(V.data)));
+      document.open(); document.write(html); document.close();
+    } catch (err) {
+      go.disabled = false; code.value = ""; code.focus();
+      if (step === "code") { tell("That passcode didn't open it. Try again."); void gate.offsetWidth; gate.classList.add("no"); }
+      else tell("The page could not be opened. Reload and try again.");
+    }
+  });
+})();
+</script>
+</body>
+</html>
