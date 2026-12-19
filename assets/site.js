@@ -14,7 +14,7 @@
      fx, fy: the point of the picture to push toward (0 to 1). zoom: times the size that fills the screen.
      [landscape, portrait] pairs. */
   const POSES = {
-    wide: { fx: 0.5, fy: 0.5, zoom: 1 },
+    wide: { fx: 0.5, fy: [0.4, 0.5], zoom: 1 }, /* on very wide screens the crop comes off the ground, so the sky keeps room for the title */
     in:   { fx: [0.5, 0.5], fy: [0.6, 0.5], zoom: [1.4, 1.28] },
   };
   const pick = (v, portrait) => (Array.isArray(v) ? v[portrait ? 1 : 0] : v);
