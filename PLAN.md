@@ -20,7 +20,7 @@ The site is the business page and portfolio that ties them together.
   No all-caps eyebrows, no mono labels, no numbered markers.
 - Art is drawn in SVG (moon, domes, mast, static star field) so it costs almost nothing to load.
 - Motion, in bursts only: one power-up on load (domes light one by one, the beacon blinks twice,
-  hero copy rises in). Afterwards a single burst every 10 to 18 s, alternating a shooting star and a
+  hero copy rises in over 0.45 s by CSS alone, readable within about 0.6 s, not waiting on JS). Afterwards a single burst every 10 to 18 s, alternating a shooting star and a
   beacon double-blink, paused while the tab is hidden. Hovering or focusing a product chip lights its
   dome. prefers-reduced-motion: everything static and lit, no meteor. Without JS the domes are lit.
 - Design check (19 Dec): escalation triggers checked; no clipping at 320 and 375 px, focus rings on
