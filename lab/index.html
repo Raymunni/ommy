@@ -13,9 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/kit.css?v=mxtx3b70">
-<link rel="stylesheet" href="lab.css?v=mxtx3b70">
-<link rel="stylesheet" href="demos.css?v=mxtx3b70">
+<link rel="stylesheet" href="../assets/kit.css?v=mxty8orc">
+<link rel="stylesheet" href="lab.css?v=mxty8orc">
+<link rel="stylesheet" href="demos.css?v=mxty8orc">
 </head>
 <body>
 <a class="skip" href="#motion">Skip to the archive</a>
@@ -31,7 +31,7 @@
     <p>Every animation, rule and tool behind the Ommy apps and games, kept in one place. Play with them, then copy the code.</p>
     <ul class="tally" data-om="stagger" data-om-when="view">
       <li><a href="#motion" data-om="press"><b>60</b> animations</a></li>
-      <li><a href="#rules" data-om="press"><b>59</b> house rules</a></li>
+      <li><a href="#rules" data-om="press"><b>65</b> house rules</a></li>
       <li><a href="#toolbox" data-om="press"><b>38</b> tools</a></li>
       <li><a href="#sites" data-om="press"><b>11</b> sites</a></li>
     </ul>
@@ -51,11 +51,12 @@
         <div class="stage" data-id="press" data-mode="self"><button class="d-btn" data-om="press">Press me</button></div>
         
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Press</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Press</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
         <p class="what">Everything you can click sinks a hair under the cursor and comes back.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>scale 0.97</li><li>160 ms</li><li>ease-out</li></ul>
           <p class="used">Every button and tile on Ommy Base</p>
@@ -77,11 +78,12 @@
         <div class="stage" data-id="magnetic" data-mode="self"><button class="d-btn" data-om="magnetic"><span>Pull me</span></button></div>
         
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Magnetic button</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Magnetic button</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
         <p class="what">The button leans toward the cursor, then springs back to exactly where it sat.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           <p class="why">Loved on 19 Dec: it sticks to your cursor a little. The pull is measured from the resting spot, so it always lands back in line with its neighbours.</p>
           <ul class="vals"><li>pull 0.3 of the distance</li><li>label 0.4 of that</li><li>spring back 600 ms</li></ul>
           <p class="used">Get Jib, Get Daytile, Open the Workshop</p>
@@ -101,7 +103,7 @@
 if (fine &amp;&amp; !reduce) all(root, "magnetic").forEach((el) =&gt; {
   if (!fresh(el, "omMag")) return;
   const inner = el.querySelector(":scope &gt; span");
-  const pull = +el.dataset.omPull || 0.3;
+  const pull = +el.dataset.omPull || 0.3, far = +el.dataset.omMax || 1e4, lim = (v) =&gt; Math.max(-far, Math.min(far, v));
   let rest = null;
   const home = () =&gt; { el.classList.add("om-back"); el.style.transform = ""; if (inner) inner.style.transform = ""; rest = null; };
   el.addEventListener("pointerenter", () =&gt; {
@@ -113,8 +115,8 @@ if (fine &amp;&amp; !reduce) all(root, "magnetic").forEach((el) =&gt; {
     if (!rest) { const r = el.getBoundingClientRect(); rest = { x: r.left + r.width / 2, y: r.top + r.height / 2 }; if (el.style.transform) return; }
     const dx = e.clientX - rest.x, dy = e.clientY - rest.y;
     el.classList.remove("om-back");
-    el.style.transform = `translate(${(dx * pull).toFixed(1)}px, ${(dy * pull).toFixed(1)}px)`;
-    if (inner) inner.style.transform = `translate(${(dx * pull * 0.4).toFixed(1)}px, ${(dy * pull * 0.4).toFixed(1)}px)`;
+    el.style.transform = `translate(${lim(dx * pull).toFixed(1)}px, ${lim(dy * pull).toFixed(1)}px)`;
+    if (inner) inner.style.transform = `translate(${lim(dx * pull * 0.4).toFixed(1)}px, ${lim(dy * pull * 0.4).toFixed(1)}px)`;
   });
   ["pointerleave", "pointercancel", "blur"].forEach((ev) =&gt; el.addEventListener(ev, home));
   addEventListener("scroll", () =&gt; { if (el.style.transform) home(); }, { passive: true });
@@ -130,11 +132,12 @@ if (fine &amp;&amp; !reduce) all(root, "magnetic").forEach((el) =&gt; {
         <div class="stage" data-id="spot" data-mode="self"><div class="d-card" data-om="spot" style="--om-c:#ffc85c"><b>Move across me</b></div></div>
         
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Spotlight</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Spotlight</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
         <p class="what">A soft light follows the cursor round the rim of a card and across its face.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           <p class="why">Loved on 19 Dec: the spotlight moves with the cursor. Kept on every card.</p>
           <ul class="vals"><li>260 px rim light</li><li>460 px face light at 14%</li><li>fades in over 500 ms</li></ul>
           <p class="used">Product panels, game tiles, every card on this page</p>
@@ -170,11 +173,12 @@ if (fine) all(root, "spot").forEach((el) =&gt; {
         <div class="stage" data-id="tilt" data-mode="self"><div class="d-card" data-om="tilt" style="--om-c:#6dbb6a"><b>Lean on me</b></div></div>
         
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Tilt and glare</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Tilt and glare</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
         <p class="what">A tile leans toward the cursor and catches a glare, like a card held under a lamp.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>up to 7 degrees</li><li>perspective 900 px</li><li>scale 1.02</li><li>settles in 300 ms</li></ul>
           <p class="used">The four game tiles</p>
@@ -217,11 +221,12 @@ all(root, "tilt").forEach((el) =&gt; {
         <div class="stage" data-id="nudge" data-mode="self"><a class="d-link" data-om="nudge" href="#motion">Plan in your browser<i></i></a></div>
         
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Link nudge</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Link nudge</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
         <p class="what">The underline draws in from the left and the arrow takes one step forward.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>280 ms</li><li>arrow moves 4 px</li></ul>
           <p class="used">App Store and Google Play links</p>
@@ -245,11 +250,12 @@ all(root, "tilt").forEach((el) =&gt; {
         <div class="stage" data-id="rise" data-mode="play"><h3 class="d-rise" data-om="rise">Plans you can see.</h3></div>
         <button class="replay" type="button" data-om="press" aria-label="Play Word rise"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Word rise</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Word rise</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
         <p class="what">A headline climbs out of a mask one word at a time.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>800 ms a word</li><li>70 ms apart</li><li>from 112% below</li></ul>
           <p class="used">The Ommy Base title, the Workshop title</p>
@@ -282,11 +288,12 @@ all(root, "rise").forEach((el) =&gt; {
         <div class="stage" data-id="stagger" data-mode="play"><div class="d-domes" data-om="stagger"><i style="--c:#73aaff"></i><i style="--c:#ffc85c"></i><i style="--c:#6dbb6a"></i><i style="--c:#ffd220"></i><i style="--c:#ff6b52"></i><i style="--c:#ffa24d"></i></div></div>
         <button class="replay" type="button" data-om="press" aria-label="Play Power-up stagger"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Power-up stagger</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Power-up stagger</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
         <p class="what">A row switches on one after another, like the domes powering up.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>500 ms each</li><li>60 ms apart</li><li>up 10 px from 96%</li></ul>
           <p class="used">Dome labels on arrival, lists on this page</p>
@@ -317,11 +324,12 @@ all(root, "stagger").forEach((el) =&gt; [...el.children].forEach((c, i) =&gt; c.
         <div class="stage" data-id="wipe" data-mode="play"><div class="d-wipe" data-om="wipe"><img src="../img/scene-secondyellow.webp" alt="" loading="lazy"></div></div>
         <button class="replay" type="button" data-om="press" aria-label="Play Airlock reveal"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Airlock reveal</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Airlock reveal</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
         <p class="what">A picture opens from the middle like an airlock while it settles back from a slight zoom.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>clip opens in 800 ms</li><li>picture settles from 114% in 1.2 s</li></ul>
           <p class="used">Scene pictures</p>
@@ -349,11 +357,12 @@ all(root, "stagger").forEach((el) =&gt; [...el.children].forEach((c, i) =&gt; c.
         <div class="stage" data-id="pulse" data-mode="self"><button class="d-btn" data-om="pulse press">Radio the base</button></div>
         
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Signal ring</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Signal ring</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
         <p class="what">A ring leaves the exact spot you clicked. Feedback that the click landed.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>650 ms</li><li>grows 9x from the click point</li></ul>
           <p class="used">Send a message, Copy the address</p>
@@ -391,11 +400,12 @@ all(root, "pulse").forEach((el) =&gt; {
         <div class="stage" data-id="deck" data-mode="self"><div class="d-deck" data-om="deck"><figure><img src="../img/scene-sinbin.webp" alt="" loading="lazy" draggable="false"></figure><figure><img src="../img/scene-speccy.webp" alt="" loading="lazy" draggable="false"></figure><figure><img src="../img/scene-haveago.webp" alt="" loading="lazy" draggable="false"></figure></div></div>
         
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Swipe deck</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Swipe deck</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
         <p class="what">A strip of screens you can swipe, drag with a mouse, or step with the arrow keys.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           <p class="why">Asked for on 19 Dec: a phone demo you can click on and scroll through. This is what sits inside every Take a look inside sheet.</p>
           <ul class="vals"><li>native scroll snap</li><li>drag past 40 px to turn</li><li>fires om:slide with the page number</li></ul>
           <p class="used">The phone demos for Jib, Daytile and the games</p>
@@ -450,11 +460,12 @@ all(root, "deck").forEach((el) =&gt; {
         <div class="stage" data-id="compare" data-mode="self"><div class="d-compare" data-om="compare"><img src="../img/lab-finished.webp" alt="" loading="lazy"><img src="../img/lab-blockin.webp" alt="" loading="lazy"><input type="range" min="0" max="100" value="50" aria-label="Compare the block-in with the finished art"></div></div>
         
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Compare slider</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Compare slider</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
         <p class="what">Two pictures under one handle. Here: the Blender block-in against the finished base.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>follows the finger exactly, no easing</li></ul>
           <p class="used">The overhaul pitch; Jib's Visualise uses the same idea</p>
@@ -494,11 +505,12 @@ all(root, "compare").forEach((el) =&gt; {
         <div class="stage" data-id="scramble" data-mode="play"><span class="d-mono" data-om="scramble">LAT 0.67 N  LON 23.47 E</span></div>
         <button class="replay" type="button" data-om="press" aria-label="Play Readout scramble"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Readout scramble</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Readout scramble</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
         <p class="what">A readout settles letter by letter out of noise, like an instrument finding its signal.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>900 ms</li><li>left to right</li></ul>
           <p class="used">The coordinates on the Ommy Base hero</p>
@@ -539,11 +551,12 @@ all(root, "scramble").forEach((el) =&gt; {
         <div class="stage" data-id="morph" data-mode="self"><div class="d-morph"><button class="d-morph-s" aria-label="Open"><img src="../img/scene-speccy.webp" alt="" loading="lazy"></button><button class="d-morph-b" hidden aria-label="Close"><img src="../img/scene-speccy.webp" alt="" loading="lazy"><b>Speccy</b></button></div></div>
         
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Shared element morph</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Shared element morph</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
         <p class="what">The thing you tapped becomes the thing that opens. The picture travels and grows into the card.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           <p class="why">Asked for on 19 Dec: use shared element, so the picture moves and morphs into the next tile.</p>
           <ul class="vals"><li>500 ms</li><li>sheet curve (.32, .72, 0, 1)</li><li>falls back to a quick pop where the browser can't do it</li></ul>
           <p class="used">Game tiles into their sheet, panels into the phone demo</p>
@@ -599,11 +612,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="camera" data-mode="self"><div class="d-cam"><img src="../img/hero-1600.webp" alt="" loading="lazy"></div><input class="d-range" type="range" min="0" max="100" value="0" aria-label="Scroll the camera"></div>
         
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Scroll camera</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Scroll camera</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
         <p class="what">The whole site is one picture and scrolling flies a camera through it. Drag the slider: it is the scroll bar.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           <p class="why">Asked for on 19 Dec after igloo.inc: scrolling should change the place you are in, not just move a page.</p>
           <ul class="vals"><li>zoom blended in log space</li><li>position eased in and out</li><li>scroll smoothed by 0.16 a frame</li><li>a small pull-back mid flight</li></ul>
           <p class="used">The Ommy Base home page, top to bottom</p>
@@ -637,11 +651,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="callout" data-mode="self"><a class="d-call" href="#motion"><span class="d-call-tag"><b>Daytile</b><em>Travel planner</em></span><i></i></a></div>
         
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Dome label</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Dome label</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
         <p class="what">A small name tag on a hairline. On hover it opens to show the icon and what the thing is, and the dome lights up.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           <p class="why">Replaced the row of pill chips on 19 Dec. The picture itself is now the menu.</p>
           <ul class="vals"><li>opens in 300 ms</li><li>lifts 4 px</li><li>glow in the product's colour</li></ul>
           <p class="used">The six domes on the Ommy Base hero</p>
@@ -666,11 +681,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="beacon" data-mode="self"><span class="d-beacon"></span></div>
         
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Beacon burst</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Beacon burst</h3><span class="src" style="--c:#ff6a3d">Ommy Base</span></header>
         <p class="what">The mast light blinks twice, then rests. Nothing on the site moves non-stop.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           <p class="why">The house rule since Jib, 13 Nov: bursts, never loops.</p>
           <ul class="vals"><li>two blinks at the start of a 6.5 s cycle, dark for the rest</li></ul>
           <p class="used">The radio mast on Ommy Base</p>
@@ -688,11 +704,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="jib-press" data-mode="self"><button class="d-btn d-jpress">Hold, then let go</button></div>
         
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Press feel</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Press feel</h3><span class="src" style="--c:#73aaff">Jib</span></header>
         <p class="what">Whatever you touch sinks a hair and springs back just past its size. It stands in for a buzz.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           <p class="why">Decided 15 Nov, for everything: it almost feels like going over something. Haptics were removed in its favour.</p>
           <ul class="vals"><li>sinks 4% in 90 ms</li><li>release on a spring, stiffness 620, damping ratio 0.42</li></ul>
           <p class="used">Every tappable thing in Jib</p>
@@ -710,11 +727,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="jelly" data-mode="play"><button class="d-jelly" aria-label="Play the jelly icon"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button></div>
         <button class="replay" type="button" data-om="press" aria-label="Play Jelly icon"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Jelly icon</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Jelly icon</h3><span class="src" style="--c:#73aaff">Jib</span></header>
         <p class="what">A tapped icon squashes, hops up stretched tall, then wobbles to rest, less each time.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>760 ms</li><li>wobble = e^(-5.2t) x cos(2 pi 2.6 t)</li><li>width +20%, height -24%</li><li>6 px hop</li></ul>
           <p class="used">Jib's bottom bar icons</p>
@@ -745,11 +763,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="tickoff" data-mode="play"><div class="d-tick"><svg viewBox="0 0 230 60" aria-hidden="true"><rect x="1.5" y="1.5" width="227" height="57" rx="12" pathLength="100"/></svg><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></span><b>Fix the gate latch</b></div></div>
         <button class="replay" type="button" data-om="press" aria-label="Play Tick-off line"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Tick-off line</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Tick-off line</h3><span class="src" style="--c:#73aaff">Jib</span></header>
         <p class="what">Ticking a job off runs a green line once round the tile until it meets itself, then the tick draws.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           <p class="why">Decided 15 Nov: every reward should feel like a light coming on in a house. No confetti.</p>
           <ul class="vals"><li>1000 ms</li><li>line 0 to 58%</li><li>fades to 70%</li><li>tick draws 72 to 94%</li></ul>
           <p class="used">Jib's Home tiles, the Sorted button, plan rows</p>
@@ -776,11 +795,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="sorted" data-mode="play"><div class="d-sorted"><i></i><i></i><i></i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 25l8 8 15-17" pathLength="1"/></svg></div></div>
         <button class="replay" type="button" data-om="press" aria-label="Play The big tick"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>The big tick</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>The big tick</h3><span class="src" style="--c:#73aaff">Jib</span></header>
         <p class="what">A glass disc lands, the tick writes itself left to right, and rings go out like a pebble in water.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           <p class="why">Decided 15 Nov: really good. Stock ticks were rejected as lame the day before.</p>
           <ul class="vals"><li>1900 ms in the app</li><li>tick starts at 14% and takes 30%</li><li>rings 0.07 apart</li></ul>
           <p class="used">Jib, when a job is sorted</p>
@@ -809,11 +829,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="bounce" data-mode="play"><span class="d-link d-bounce">Got a code?</span></div>
         <button class="replay" type="button" data-om="press" aria-label="Play One small bounce"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>One small bounce</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>One small bounce</h3><span class="src" style="--c:#73aaff">Jib</span></header>
         <p class="what">A quiet link hops once, a moment after the screen settles, to say it is there. Then it stays still.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           <p class="why">Decided 14 Nov: the bounce on Got a code? is loved.</p>
           <ul class="vals"><li>900 ms</li><li>after a 1300 ms wait</li><li>5 px high, fading</li></ul>
           <p class="used">Jib's paywall and Settings code links</p>
@@ -832,11 +853,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="glide" data-mode="self"><div class="d-glide"><i></i><button>Photo</button><button>Glass</button><button>Compact</button></div></div>
         
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Gliding outline</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Gliding outline</h3><span class="src" style="--c:#73aaff">Jib</span></header>
         <p class="what">The only marker is a glowing outline that glides and stretches to the choice you pick.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>position 300 ms ease-out</li><li>stretch 460 ms ease-in-out</li></ul>
           <p class="used">Jib's Settings choices</p>
@@ -864,11 +886,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="fan" data-mode="toggle"><div class="d-fan"><span style="--i:0;--x:-96px;--y:-34px">Say</span><span style="--i:1;--x:-34px;--y:-58px">Snap</span><span style="--i:2;--x:34px;--y:-58px">See</span><span style="--i:3;--x:96px;--y:-34px">Plan</span><b>AI</b></div></div>
         <button class="replay" type="button" data-om="press" aria-label="Play Fan out"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Open and close</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Fan out</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Fan out</h3><span class="src" style="--c:#73aaff">Jib</span></header>
         <p class="what">Four actions fan out of one button in a shallow arc, one after another, and fold back a touch slower.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>out 360 ms, back 420 ms</li><li>each starts 0.12 of the way after the last</li><li>overshoot on the way out</li></ul>
           <p class="used">Jib's AI button: Say, Snap, Visualise, Plan</p>
@@ -889,11 +912,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="bead" data-mode="self"><div class="d-bead"><i></i><span></span><span></span><span></span><span></span><b></b></div><button class="d-mini">Next step</button></div>
         
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Bead line</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Bead line</h3><span class="src" style="--c:#73aaff">Jib</span></header>
         <p class="what">Progress as a line with a stop per step. A bead runs to the next stop, which ripples. Finished stops turn green for good.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           <p class="why">A senior design rule from 15 Nov: show progress as a bead line.</p>
           <ul class="vals"><li>run 700 ms plus 1300 ms per step travelled</li><li>ripple 1700 ms</li></ul>
           <p class="used">Jib's plan screen</p>
@@ -929,11 +953,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="hinge" data-mode="toggle"><div class="d-hinge"><button aria-label="Options">•••</button><div><span>Make a fresh plan</span><span>Change what you're after</span><span>Remove plan</span></div></div></div>
         <button class="replay" type="button" data-om="press" aria-label="Play Swing hinge menu"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Open and close</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Swing hinge menu</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Swing hinge menu</h3><span class="src" style="--c:#73aaff">Jib</span></header>
         <p class="what">A panel swings down from a hinge under the dots and settles with a sway. It folds back up quickly.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>900 ms in on an elastic curve from about 60 degrees</li><li>fades in over the first 18%</li></ul>
           <p class="used">Jib's plan options menu</p>
@@ -956,11 +981,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="dissolve" data-mode="toggle"><div class="d-screens"><div class="d-scr a"><b>Home</b><i></i><i></i><i></i></div><div class="d-scr b"><b>Fix the gate latch</b><i></i><i></i></div></div></div>
         <button class="replay" type="button" data-om="press" aria-label="Play Blur dissolve"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Open and close</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Blur dissolve</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Blur dissolve</h3><span class="src" style="--c:#73aaff">Jib</span></header>
         <p class="what">The old screen blurs and dims away while the new one sharpens into focus.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>in 420 ms, out 340 ms</li><li>ease-out</li><li>blur up to 14</li><li>blur switches off once settled</li></ul>
           <p class="used">Jib: opening a job, Settings, the AI screens</p>
@@ -985,11 +1011,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="doors" data-mode="toggle"><div class="d-doors"><div class="d-doors-new"><b>New job</b><i></i></div><div class="d-door l"><div><b>Home</b><i></i><i></i></div></div><div class="d-door r"><div><b>Home</b><i></i><i></i></div></div></div></div>
         <button class="replay" type="button" data-om="press" aria-label="Play Split doors"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Open and close</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Split doors</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Split doors</h3><span class="src" style="--c:#73aaff">Jib</span></header>
         <p class="what">The screen splits down the middle and the halves slide apart like doors. The new screen settles in behind.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           <p class="why">Decided 13 Nov for Add job.</p>
           <ul class="vals"><li>560 ms open</li><li>ease-in-out</li><li>each door travels 1.04 of half the width</li><li>new screen from 94%</li></ul>
           <p class="used">Jib: New job, and job screens opened from lists</p>
@@ -1019,11 +1046,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="shimmer" data-mode="play"><div class="d-skel"><i></i><i></i><i></i></div></div>
         <button class="replay" type="button" data-om="press" aria-label="Play Glass shimmer"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Glass shimmer</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Glass shimmer</h3><span class="src" style="--c:#73aaff">Jib</span></header>
         <p class="what">Loading shows the shape of what is coming with a light passing across it. No spinners.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>1600 ms a pass</li><li>only while loading</li></ul>
           <p class="used">Jib and Daytile lists while they load</p>
@@ -1044,11 +1072,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="words" data-mode="play"><div class="d-words"><span>Reading the job...</span></div></div>
         <button class="replay" type="button" data-om="press" aria-label="Play Working words"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Working words</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Working words</h3><span class="src" style="--c:#73aaff">Jib</span></header>
         <p class="what">While the AI works, a short line says what it is doing. Each new line slides up into place.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>a new line every 2200 ms</li><li>slides up 35% of its height in 320 ms</li></ul>
           <p class="used">Jib, while a plan is being written</p>
@@ -1084,11 +1113,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="heart" data-mode="self"><button class="d-heart" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 20s-7-4.4-7-9.6A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg></button></div>
         
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Heart pop</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Heart pop</h3><span class="src" style="--c:#ffc85c">Daytile</span></header>
         <p class="what">The save heart fills and pops once.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>scale 1 to 1.3 to 1</li><li>500 ms</li><li>spring curve (.34, 1.56, .64, 1)</li></ul>
           <p class="used">Daytile's activity card</p>
@@ -1112,11 +1142,12 @@ const demo = (stage) =&gt; { const b = stage.querySelector(".d-heart"); b.onclic
         <div class="stage" data-id="trace" data-mode="play"><div class="d-trace"><svg viewBox="0 0 200 70" aria-hidden="true"><rect x="1.5" y="1.5" width="197" height="67" rx="14" pathLength="100"/></svg><b>Tsukiji market</b><span>11 am, 2 hours</span></div></div>
         <button class="replay" type="button" data-om="press" aria-label="Play Trace round a tile"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Trace round a tile</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Trace round a tile</h3><span class="src" style="--c:#ffc85c">Daytile</span></header>
         <p class="what">An amber line draws once round a new plan, then fades. It marks the thing that just changed.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>1.3 s ease-out</li><li>drawn by 55%, faded by 100%</li></ul>
           <p class="used">Daytile: the first plan on a day, and celebrations</p>
@@ -1138,11 +1169,12 @@ const demo = (stage) =&gt; { const b = stage.querySelector(".d-heart"); b.onclic
         <div class="stage" data-id="nope" data-mode="play"><div class="d-nope"><b>Thu 12</b><span>You're in Kyoto that day</span></div></div>
         <button class="replay" type="button" data-om="press" aria-label="Play Refusal shake"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Refusal shake</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Refusal shake</h3><span class="src" style="--c:#ffc85c">Daytile</span></header>
         <p class="what">Drop a plan on a day you spend somewhere else: the day flashes red and shakes its head.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           <p class="why">Agreed on 8 Dec.</p>
           <ul class="vals"><li>±7 px, then ±5, then ±4</li><li>450 ms ease-out</li><li>tint only with reduced motion</li></ul>
           <p class="used">Daytile's calendar</p>
@@ -1163,11 +1195,12 @@ const demo = (stage) =&gt; { const b = stage.querySelector(".d-heart"); b.onclic
         <div class="stage" data-id="roll" data-mode="play"><span class="d-btn d-roll">Add <b>25</b> plans</span></div>
         <button class="replay" type="button" data-om="press" aria-label="Play Number roll"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Number roll</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Number roll</h3><span class="src" style="--c:#ffc85c">Daytile</span></header>
         <p class="what">When a count changes, only the digits that changed roll up into place. The rest stay still.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>350 ms</li><li>tabular figures so nothing shifts sideways</li></ul>
           <p class="used">Daytile: Add 25 plans becoming Add 31 plans</p>
@@ -1202,11 +1235,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="fold" data-mode="self"><div class="d-fold"><button aria-expanded="false"><b>Trip details</b><span>6 days, 2 people</span></button><div><p>Tokyo, then Kyoto. Leaving on the 9th, home on the 15th. Two adults, a slow pace.</p></div></div></div>
         
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Fold</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Fold</h3><span class="src" style="--c:#ffc85c">Daytile</span></header>
         <p class="what">A section folds down to one line that says how it is set, and opens without the page jumping.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>grid-template-rows 0fr to 1fr</li><li>500 ms</li><li>content fades in 120 ms after</li></ul>
           <p class="used">Daytile: trip details, Settings, filters</p>
@@ -1236,11 +1270,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="loader" data-mode="play"><div class="d-loader"><i></i><i></i><i></i><i></i></div></div>
         <button class="replay" type="button" data-om="press" aria-label="Play Tiles trading places"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Tiles trading places</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Tiles trading places</h3><span class="src" style="--c:#ffc85c">Daytile</span></header>
         <p class="what">While the planner thinks, the logo's four tiles step round each other with a small overshoot.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           
           <ul class="vals"><li>3.2 s a lap</li><li>each step on (.5, 1.5, .45, 1)</li><li>rebuilt here in a simpler form</li></ul>
           <p class="used">Daytile, while days are being planned</p>
@@ -1267,11 +1302,12 @@ const demo = (stage) =&gt; { let t = 0; stage._run = () =&gt; { stage.classList.
         <div class="stage" data-id="hop" data-mode="play"><button class="d-hop" aria-label="Play the hop"><i></i><i></i></button></div>
         <button class="replay" type="button" data-om="press" aria-label="Play Mascot hop"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Mascot hop</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Mascot hop</h3><span class="src" style="--c:#ffc85c">Daytile</span></header>
         <p class="what">The helper's button hops with a squash when you reach for it. The one mascot allowed.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           <p class="why">Asked for twice: more life in Tilly.</p>
           <ul class="vals"><li>620 ms</li><li>up 7 px at 28%</li><li>squash at 52%</li><li>small rebound at 70%</li></ul>
           <p class="used">Daytile's Ask Tilly button on a computer</p>
@@ -1292,11 +1328,12 @@ const demo = (stage) =&gt; { let t = 0; stage._run = () =&gt; { stage.classList.
         <div class="stage" data-id="flight" data-mode="self"><div class="d-fly"><button class="d-fly-tile" aria-label="Open the pack"><img src="../img/scene-sinbin.webp" alt="" loading="lazy"></button><div class="d-fly-sheet" hidden><img src="../img/scene-sinbin.webp" alt="" loading="lazy"><b>Origin pack</b><span>84 questions. Tap to close.</span></div></div></div>
         
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Picture flight</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Picture flight</h3><span class="src" style="--c:#6dbb6a">Trivia games</span></header>
         <p class="what">Tap a tile and its own picture flies up into a full sheet. The words rise in after it. Closing flies it home.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           <p class="why">Loved on 19 Dec: I love that whole flow.</p>
           <ul class="vals"><li>flight 440 ms on (.2, 0, 0, 1)</li><li>colour fades in after 140 ms</li><li>words rise 12 px, 50 ms apart</li><li>back in 340 ms</li></ul>
           <p class="used">Every pack tile on the four trivia sites</p>
@@ -1346,11 +1383,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="plates" data-mode="play"><div class="d-plates"><b>1</b><b>8</b><span></span><b>1</b><b>2</b></div></div>
         <button class="replay" type="button" data-om="press" aria-label="Play Flip-plate digits"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Play</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Flip-plate digits</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Flip-plate digits</h3><span class="src" style="--c:#6dbb6a">Trivia games</span></header>
         <p class="what">Each digit sits on its own tin plate. When the score changes the plates turn over one after another, like a hand-hung scoreboard.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           <p class="why">The old suburban scoreboard redesign, approved 17 Dec: I like it. Do everything.</p>
           <ul class="vals"><li>340 ms a plate</li><li>45 ms apart</li></ul>
           <p class="used">The daily games and in-game scoreboards on all four sites</p>
@@ -1382,11 +1420,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="ping" data-mode="self"><span class="d-daily">Daily<i></i></span></div>
         
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Daily dot ping</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Daily dot ping</h3><span class="src" style="--c:#6dbb6a">Trivia games</span></header>
         <p class="what">A gold dot pings twice, rests a few seconds, and repeats until today's game is played.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           <p class="why">Approved 18 Dec with the daily games look.</p>
           <ul class="vals"><li>4.5 s cycle</li><li>two pings in the first third, each growing 3x while fading</li><li>rest for the remainder</li></ul>
           <p class="used">The Daily link in the top bar of all four trivia sites</p>
@@ -1406,11 +1445,12 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <div class="stage" data-id="burger" data-mode="toggle"><div class="d-burger"><button aria-label="Menu"><span></span><span></span><span></span></button><div><span>Packs</span><span>Log in</span><span>Stats</span></div></div></div>
         <button class="replay" type="button" data-om="press" aria-label="Play Burger to X"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Open and close</button>
       </div>
-      <div class="info">
+      <h3 class="name"><button class="open" type="button" aria-haspopup="dialog"><b>Burger to X</b><span class="see">See more</span><i aria-hidden="true"></i></button></h3>
+      <div class="deep" hidden>
         <header><h3>Burger to X</h3><span class="src" style="--c:#6dbb6a">Trivia games</span></header>
         <p class="what">The three lines turn into an X while the menu grows out of the same corner.</p>
-        <details class="deep">
-          <summary data-om="press">Details and code</summary>
+        <details class="more-d">
+          <summary>Details and code<i aria-hidden="true"></i></summary>
           <p class="why">Asked for on 18 Dec: a polished animation.</p>
           <ul class="vals"><li>250 ms on (.2, 0, 0, 1)</li><li>menu from 96% and 8 px up</li><li>closes in 150 ms</li></ul>
           <p class="used">The top bar on all four trivia sites</p>
@@ -1457,10 +1497,10 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <ul><li style="--c:#e4e0d6"><p>One colour means press me. In Jib that is blue; in Daytile, lantern yellow; on the trivia sites, gold only for the next thing to tap.</p><span class="meta"><b>All products</b>9 Nov</span></li><li style="--c:#e4e0d6"><p>AI gets its own colours, used only where AI is doing the work. Never as a brand colour.</p><span class="meta"><b>All products</b>9 Nov</span></li><li style="--c:#e4e0d6"><p>Each product owns a pair: Jib navy and blue, Daytile navy and lantern yellow, Sin Bin green and gold, Second Yellow navy and card yellow, Speccy maroon and sky blue, Have a Go teal and orange.</p><span class="meta"><b>All products</b>17 Dec</span></li><li style="--c:#73aaff"><p>Coloured words don't read on glass. Put them in a pill, or use white.</p><span class="meta"><b>Jib</b>17 Nov</span></li><li style="--c:#73aaff"><p>To make a tile stand out, reach for a real photo before a new colour.</p><span class="meta"><b>Jib</b>17 Nov</span></li><li style="--c:#ffc85c"><p>No reddish or mauve tones in an app's own colours.</p><span class="meta"><b>Daytile</b>8 Dec</span></li></ul>
       </section>
       <section class="rule-group"><h3>Surfaces and tiles</h3>
-        <ul><li style="--c:#ff6a3d"><p>A small label is a tile too: the icon fills the left edge and melts into the tile's own colour. No border, and never a cut-off word.</p><p class="note">Modelled on Jib's job tiles. Daytile's carries its three colours.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><p>No sharp photo edges. A picture fades into its tile; it never stops at a hard line.</p><p class="note">Also the trivia rule from 18 Dec: pictures fade into their tiles.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#6dbb6a"><p>Borderless everywhere. Edges come from light and shadow, not outlines and not glows.</p><span class="meta"><b>Trivia games</b>18 Dec</span></li><li style="--c:#73aaff"><p>Frosted glass is the house surface: a dark wash, a light tint, a thin ring.</p><span class="meta"><b>Jib</b>9 Nov</span></li><li style="--c:#ffc85c"><p>A tile is the photo. Words sit on a small tinted blur behind the words only.</p><p class="note">A full colour wash was way too opaque.</p><span class="meta"><b>Daytile</b>8 Dec</span></li><li style="--c:#73aaff"><p>Fewer tiles is better. Full-screen photo views have no panels at all.</p><span class="meta"><b>Jib</b>18 Nov</span></li><li style="--c:#73aaff"><p>Photo grids like Google Photos: three across, hairline gaps, edge to edge.</p><span class="meta"><b>Jib</b>24 Nov</span></li><li style="--c:#6dbb6a"><p>Show the whole picture, never a thin crop.</p><p class="note">A tight crop read as a weird close-up.</p><span class="meta"><b>Trivia games</b>17 Dec</span></li></ul>
+        <ul><li style="--c:#ff6a3d"><p>The fewest tiles possible. A button inside a tile is not another tile, and one line of text does not need a box.</p><p class="note">Asked for on the Workshop: the name and a chevron, nothing boxed inside the tile.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><p>Tiles in a grid are all exactly the same size.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><p>A tile that has more to say grows into the middle of the screen, then shrinks back. It does not push its neighbours down.</p><p class="note">The Workshop tiles open this way, with the demo still running inside.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><p>A small label is a tile too: the icon fills the left edge and melts into the tile's own colour. No border, and never a cut-off word.</p><p class="note">Modelled on Jib's job tiles. Daytile's carries its three colours.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><p>No sharp photo edges. A picture fades into its tile; it never stops at a hard line.</p><p class="note">Also the trivia rule from 18 Dec: pictures fade into their tiles.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#6dbb6a"><p>Borderless everywhere. Edges come from light and shadow, not outlines and not glows.</p><span class="meta"><b>Trivia games</b>18 Dec</span></li><li style="--c:#73aaff"><p>Frosted glass is the house surface: a dark wash, a light tint, a thin ring.</p><span class="meta"><b>Jib</b>9 Nov</span></li><li style="--c:#ffc85c"><p>A tile is the photo. Words sit on a small tinted blur behind the words only.</p><p class="note">A full colour wash was way too opaque.</p><span class="meta"><b>Daytile</b>8 Dec</span></li><li style="--c:#73aaff"><p>Fewer tiles is better. Full-screen photo views have no panels at all.</p><span class="meta"><b>Jib</b>18 Nov</span></li><li style="--c:#73aaff"><p>Photo grids like Google Photos: three across, hairline gaps, edge to edge.</p><span class="meta"><b>Jib</b>24 Nov</span></li><li style="--c:#6dbb6a"><p>Show the whole picture, never a thin crop.</p><p class="note">A tight crop read as a weird close-up.</p><span class="meta"><b>Trivia games</b>17 Dec</span></li></ul>
       </section>
       <section class="rule-group"><h3>Layout</h3>
-        <ul><li style="--c:#ff6a3d"><p>On a big screen, set the words around the picture: headline top left, facts top right, the pitch bottom left, the button on its own bottom right. Not one card stacked on the left.</p><p class="note">Asked for after the first rebuild: arrange the text around the screen, and let the Get button stand alone and larger.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><p>A title never sits on top of the main thing in the picture.</p><p class="note">The Ommy Base title moved left so it clears Earth.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><p>A reference page is dense: five across on a desktop, short by default, details when you ask.</p><p class="note">The Workshop went from three wide cards to five compact ones.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#e4e0d6"><p>One main action per screen.</p><span class="meta"><b>All products</b>15 Nov</span></li><li style="--c:#73aaff"><p>Style, not size, shows what matters.</p><span class="meta"><b>Jib</b>15 Nov</span></li><li style="--c:#e4e0d6"><p>Tap targets are at least 44 px, and the whole row taps.</p><span class="meta"><b>All products</b>15 Nov</span></li><li style="--c:#6dbb6a"><p>Full-width buttons on phones. It is the kind of thing that makes a site feel premium.</p><span class="meta"><b>Trivia games</b>18 Dec</span></li><li style="--c:#ff6a3d"><p>Buttons in a row sit on one line, level with each other.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#e4e0d6"><p>Open straight into the product. No sign-in wall, no tour, one light tip per feature.</p><span class="meta"><b>All products</b>14 Nov</span></li><li style="--c:#73aaff"><p>A short page: one heading per section, no small labels above headings, one line per tile.</p><span class="meta"><b>Jib</b>1 Dec</span></li><li style="--c:#6dbb6a"><p>On a phone, a daily game plays without scrolling.</p><span class="meta"><b>Trivia games</b>18 Dec</span></li><li style="--c:#ff6a3d"><p>No pill chips as a menu when the picture can be the menu.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li></ul>
+        <ul><li style="--c:#ff6a3d"><p>Say a thing once per screen. If the store links are at the bottom, the platforms are not listed at the top.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><p>Show a product on the screen it is best on. Daytile opens on a computer first, with the phone one tap away.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><p>On a big screen, set the words around the picture: headline top left, facts top right, the pitch bottom left, the button on its own bottom right. Not one card stacked on the left.</p><p class="note">Asked for after the first rebuild: arrange the text around the screen, and let the Get button stand alone and larger.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><p>A title never sits on top of the main thing in the picture.</p><p class="note">The Ommy Base title moved left so it clears Earth.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><p>A reference page is dense: five across on a desktop, short by default, details when you ask.</p><p class="note">The Workshop went from three wide cards to five compact ones.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#e4e0d6"><p>One main action per screen.</p><span class="meta"><b>All products</b>15 Nov</span></li><li style="--c:#73aaff"><p>Style, not size, shows what matters.</p><span class="meta"><b>Jib</b>15 Nov</span></li><li style="--c:#e4e0d6"><p>Tap targets are at least 44 px, and the whole row taps.</p><span class="meta"><b>All products</b>15 Nov</span></li><li style="--c:#6dbb6a"><p>Full-width buttons on phones. It is the kind of thing that makes a site feel premium.</p><span class="meta"><b>Trivia games</b>18 Dec</span></li><li style="--c:#ff6a3d"><p>Buttons in a row sit on one line, level with each other.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#e4e0d6"><p>Open straight into the product. No sign-in wall, no tour, one light tip per feature.</p><span class="meta"><b>All products</b>14 Nov</span></li><li style="--c:#73aaff"><p>A short page: one heading per section, no small labels above headings, one line per tile.</p><span class="meta"><b>Jib</b>1 Dec</span></li><li style="--c:#6dbb6a"><p>On a phone, a daily game plays without scrolling.</p><span class="meta"><b>Trivia games</b>18 Dec</span></li><li style="--c:#ff6a3d"><p>No pill chips as a menu when the picture can be the menu.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li></ul>
       </section>
       <section class="rule-group"><h3>Type</h3>
         <ul><li style="--c:#e4e0d6"><p>Two families at most, clearly different. A display face for headings, a plain sans for everything else.</p><span class="meta"><b>All products</b>17 Dec</span></li><li style="--c:#6dbb6a"><p>Five text sizes only.</p><span class="meta"><b>Trivia games</b>17 Dec</span></li><li style="--c:#e4e0d6"><p>Text is never clipped. Check the tails of y and g.</p><span class="meta"><b>All products</b>10 Nov</span></li><li style="--c:#6dbb6a"><p>Numbers that change sit in straight columns.</p><span class="meta"><b>Trivia games</b>19 Dec</span></li></ul>
@@ -1469,14 +1509,14 @@ demo(document.querySelector(".stage"));</code></pre></div>
         <ul><li style="--c:#ff6a3d"><p>A picture you zoom into needs a sharper copy for the close-up, laid exactly over the first.</p><p class="note">Three close-up plates fade in as the Ommy Base camera zooms.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#e4e0d6"><p>Generated pictures must pass as real. Check every one at full size: hands, hinges, roofs, text.</p><p class="note">The most repeated request of all.</p><span class="meta"><b>All products</b>13 Nov</span></li><li style="--c:#ff6a3d"><p>Block it in first in Blender, then finish the look. The camera and layout stay exactly where they were put.</p><p class="note">How the moon base and every dome interior were made.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#6dbb6a"><p>Hand-made, not AI-looking.</p><span class="meta"><b>Trivia games</b>30 Oct</span></li><li style="--c:#73aaff"><p>Show a whole room transformed, not a close-up of some floorboards.</p><span class="meta"><b>Jib</b>17 Nov</span></li><li style="--c:#6dbb6a"><p>No logos or marks that belong to a league or club. The words say the sport.</p><span class="meta"><b>Trivia games</b>9 Nov</span></li></ul>
       </section>
       <section class="rule-group"><h3>Words</h3>
-        <ul><li style="--c:#e4e0d6"><p>Plain Australian English. Short, warm, no dashes for effect, nothing that reads as written by a machine.</p><span class="meta"><b>All products</b>6 Nov</span></li><li style="--c:#e4e0d6"><p>Name things by what people call them, not by how they are built.</p><span class="meta"><b>All products</b>15 Nov</span></li><li style="--c:#73aaff"><p>Gentler words: Needs a tradie, not Tradie required. Safety notes, not Warnings.</p><span class="meta"><b>Jib</b>15 Nov</span></li><li style="--c:#73aaff"><p>A title claims only what the picture pays off.</p><span class="meta"><b>Jib</b>26 Nov</span></li><li style="--c:#ffc85c"><p>Undo instead of Are you sure.</p><span class="meta"><b>Daytile</b>15 Dec</span></li></ul>
+        <ul><li style="--c:#ff6a3d"><p>A product's name is set in its own wordmark wherever it sits beside its icon.</p><p class="note">Jib is written in Caveat, as on its own site.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#e4e0d6"><p>Plain Australian English. Short, warm, no dashes for effect, nothing that reads as written by a machine.</p><span class="meta"><b>All products</b>6 Nov</span></li><li style="--c:#e4e0d6"><p>Name things by what people call them, not by how they are built.</p><span class="meta"><b>All products</b>15 Nov</span></li><li style="--c:#73aaff"><p>Gentler words: Needs a tradie, not Tradie required. Safety notes, not Warnings.</p><span class="meta"><b>Jib</b>15 Nov</span></li><li style="--c:#73aaff"><p>A title claims only what the picture pays off.</p><span class="meta"><b>Jib</b>26 Nov</span></li><li style="--c:#ffc85c"><p>Undo instead of Are you sure.</p><span class="meta"><b>Daytile</b>15 Dec</span></li></ul>
       </section>
       <section class="rule-group"><h3>Films</h3>
         <ul><li style="--c:#73aaff"><p>Animation over AI live action.</p><span class="meta"><b>Jib</b>10 Dec</span></li><li style="--c:#73aaff"><p>Action in the first frame, and a camera that never rests.</p><span class="meta"><b>Jib</b>19 Nov</span></li><li style="--c:#73aaff"><p>Premium detail, never low-poly.</p><span class="meta"><b>Jib</b>19 Nov</span></li><li style="--c:#73aaff"><p>Speed ramps in and out. It never snaps.</p><span class="meta"><b>Jib</b>14 Dec</span></li><li style="--c:#73aaff"><p>Words in the top third. End on the phone.</p><span class="meta"><b>Jib</b>4 Dec</span></li></ul>
       </section>
     </div>
     <div class="band-head sub" id="dropped"><h2>Tried and dropped</h2><p>Just as useful. These came out, and this is why.</p></div>
-    <ul class="dropped"><li style="--c:#ff6a3d"><b>A tagline under the Ommy Base title</b><p>No text needed there. The picture says it.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><b>A whole product pitch in one card on the left</b><p>It hid the room. The words are now set around the picture.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><b>Labels that grow on hover and clip their second line</b><p>Text got cut off. Labels now show both lines, always.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><b>Pill chips as the hero menu</b><p>Not interesting enough. The domes became the menu.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><b>A store feature graphic dropped into a card with a hard edge</b><p>It looked lifted from the App Store. Art is now made for the spot and blended in.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><b>A magnetic button that came to rest out of line</b><p>Fun while it jiggles, wrong when it lands. It now measures from its resting spot.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#73aaff"><b>Non-stop decorative loops</b><p>Battery and half a processor core. Replaced by bursts.</p><span class="meta"><b>Jib</b>13 Nov</span></li><li style="--c:#73aaff"><b>Parallax swipes between tabs</b><p>The previous page sort of lags.</p><span class="meta"><b>Jib</b>13 Nov</span></li><li style="--c:#73aaff"><b>Confetti, cartoon mascots, low-poly bits</b><p>Not cosy or classy enough.</p><span class="meta"><b>Jib</b>15 Nov</span></li><li style="--c:#73aaff"><b>Phone buzzes</b><p>Removed. Press feel does the job.</p><span class="meta"><b>Jib</b>14 Nov</span></li><li style="--c:#73aaff"><b>Rings and flashes on button presses</b><p>Less cheap, make it feel expensive.</p><span class="meta"><b>Jib</b>15 Nov</span></li><li style="--c:#73aaff"><b>Stock ticks for a finished job</b><p>Lame. The tick is now cut from the Jib mark and writes itself.</p><span class="meta"><b>Jib</b>14 Nov</span></li><li style="--c:#73aaff"><b>A fast line-up on first open</b><p>Flew in too quickly. Slowed to 700 ms, 150 ms apart.</p><span class="meta"><b>Jib</b>15 Nov</span></li><li style="--c:#73aaff"><b>A swipe that needed 22% of a page and bounced 5%</b><p>Too much pull, too bouncy. Now 15% and under 2%.</p><span class="meta"><b>Jib</b>18 Nov</span></li><li style="--c:#73aaff"><b>Gooey drops at 560 ms</b><p>Too slow. Now 320 ms.</p><span class="meta"><b>Jib</b>21 Nov</span></li><li style="--c:#73aaff"><b>Glows, fog and spinning gradients round buttons</b><p>All rejected in the new look trials.</p><span class="meta"><b>Jib</b>9 Nov</span></li><li style="--c:#73aaff"><b>Chevrons inside discs, pills or strips</b><p>Just a chevron is enough of a cue.</p><span class="meta"><b>Jib</b>17 Nov</span></li><li style="--c:#ffc85c"><b>Dashed or dotted route lines</b><p>They looked cheap. Now a solid line with a dot at each end.</p><span class="meta"><b>Daytile</b>9 Dec</span></li><li style="--c:#ffc85c"><b>A colour wash over a whole photo tile</b><p>Way too opaque.</p><span class="meta"><b>Daytile</b>8 Dec</span></li><li style="--c:#ffc85c"><b>Heavy blur behind tile text</b><p>Halved, and kept behind the name only.</p><span class="meta"><b>Daytile</b>9 Dec</span></li><li style="--c:#6dbb6a"><b>A soft pastel look for the first trivia game</b><p>Wrong for footy and pub culture.</p><span class="meta"><b>Trivia games</b>30 Oct</span></li><li style="--c:#6dbb6a"><b>A Wordle look for the daily games</b><p>Each daily game is its own design. No grid, no green and yellow tiles.</p><span class="meta"><b>Trivia games</b>18 Dec</span></li><li style="--c:#6dbb6a"><b>Border glows</b><p>Borderless everywhere.</p><span class="meta"><b>Trivia games</b>18 Dec</span></li><li style="--c:#6dbb6a"><b>Points for answering fast</b><p>No countdown pressure.</p><span class="meta"><b>Trivia games</b>30 Oct</span></li><li style="--c:#73aaff"><b>AI live action in films</b><p>They performed worst. Animations only.</p><span class="meta"><b>Jib</b>10 Dec</span></li><li style="--c:#73aaff"><b>Fast flicker and racing lines in films</b><p>Hard on the eyes. Slow, dim dots instead.</p><span class="meta"><b>Jib</b>20 Nov</span></li><li style="--c:#73aaff"><b>Drawn impact rings over footage</b><p>Too flat. A hit warps the real picture instead.</p><span class="meta"><b>Jib</b>26 Nov</span></li><li style="--c:#73aaff"><b>Parts that pop into place</b><p>It loses the pleasure of watching a part travel.</p><span class="meta"><b>Jib</b>27 Nov</span></li></ul>
+    <ul class="dropped"><li style="--c:#ff6a3d"><b>Tiles and a title that float with the cursor</b><p>Not wanted. Nothing on the hero follows the cursor now.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><b>A line from each label down to its dome</b><p>Not liked. The label sits above its dome with no line.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><b>A second line on the dome labels saying what each product is</b><p>Cleaner with the name alone.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><b>Daytile's three colour squares on its label</b><p>Not needed.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><b>A platform list in the top corner of each room</b><p>The store links below already say it.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><b>A boxed Details and code button on every Workshop tile</b><p>One more tile than needed. The tile now opens as a whole.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><b>A tagline under the Ommy Base title</b><p>No text needed there. The picture says it.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><b>A whole product pitch in one card on the left</b><p>It hid the room. The words are now set around the picture.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><b>Labels that grow on hover and clip their second line</b><p>Text got cut off. Labels now show both lines, always.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><b>Pill chips as the hero menu</b><p>Not interesting enough. The domes became the menu.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><b>A store feature graphic dropped into a card with a hard edge</b><p>It looked lifted from the App Store. Art is now made for the spot and blended in.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#ff6a3d"><b>A magnetic button that came to rest out of line</b><p>Fun while it jiggles, wrong when it lands. It now measures from its resting spot.</p><span class="meta"><b>Ommy Base</b>19 Dec</span></li><li style="--c:#73aaff"><b>Non-stop decorative loops</b><p>Battery and half a processor core. Replaced by bursts.</p><span class="meta"><b>Jib</b>13 Nov</span></li><li style="--c:#73aaff"><b>Parallax swipes between tabs</b><p>The previous page sort of lags.</p><span class="meta"><b>Jib</b>13 Nov</span></li><li style="--c:#73aaff"><b>Confetti, cartoon mascots, low-poly bits</b><p>Not cosy or classy enough.</p><span class="meta"><b>Jib</b>15 Nov</span></li><li style="--c:#73aaff"><b>Phone buzzes</b><p>Removed. Press feel does the job.</p><span class="meta"><b>Jib</b>14 Nov</span></li><li style="--c:#73aaff"><b>Rings and flashes on button presses</b><p>Less cheap, make it feel expensive.</p><span class="meta"><b>Jib</b>15 Nov</span></li><li style="--c:#73aaff"><b>Stock ticks for a finished job</b><p>Lame. The tick is now cut from the Jib mark and writes itself.</p><span class="meta"><b>Jib</b>14 Nov</span></li><li style="--c:#73aaff"><b>A fast line-up on first open</b><p>Flew in too quickly. Slowed to 700 ms, 150 ms apart.</p><span class="meta"><b>Jib</b>15 Nov</span></li><li style="--c:#73aaff"><b>A swipe that needed 22% of a page and bounced 5%</b><p>Too much pull, too bouncy. Now 15% and under 2%.</p><span class="meta"><b>Jib</b>18 Nov</span></li><li style="--c:#73aaff"><b>Gooey drops at 560 ms</b><p>Too slow. Now 320 ms.</p><span class="meta"><b>Jib</b>21 Nov</span></li><li style="--c:#73aaff"><b>Glows, fog and spinning gradients round buttons</b><p>All rejected in the new look trials.</p><span class="meta"><b>Jib</b>9 Nov</span></li><li style="--c:#73aaff"><b>Chevrons inside discs, pills or strips</b><p>Just a chevron is enough of a cue.</p><span class="meta"><b>Jib</b>17 Nov</span></li><li style="--c:#ffc85c"><b>Dashed or dotted route lines</b><p>They looked cheap. Now a solid line with a dot at each end.</p><span class="meta"><b>Daytile</b>9 Dec</span></li><li style="--c:#ffc85c"><b>A colour wash over a whole photo tile</b><p>Way too opaque.</p><span class="meta"><b>Daytile</b>8 Dec</span></li><li style="--c:#ffc85c"><b>Heavy blur behind tile text</b><p>Halved, and kept behind the name only.</p><span class="meta"><b>Daytile</b>9 Dec</span></li><li style="--c:#6dbb6a"><b>A soft pastel look for the first trivia game</b><p>Wrong for footy and pub culture.</p><span class="meta"><b>Trivia games</b>30 Oct</span></li><li style="--c:#6dbb6a"><b>A Wordle look for the daily games</b><p>Each daily game is its own design. No grid, no green and yellow tiles.</p><span class="meta"><b>Trivia games</b>18 Dec</span></li><li style="--c:#6dbb6a"><b>Border glows</b><p>Borderless everywhere.</p><span class="meta"><b>Trivia games</b>18 Dec</span></li><li style="--c:#6dbb6a"><b>Points for answering fast</b><p>No countdown pressure.</p><span class="meta"><b>Trivia games</b>30 Oct</span></li><li style="--c:#73aaff"><b>AI live action in films</b><p>They performed worst. Animations only.</p><span class="meta"><b>Jib</b>10 Dec</span></li><li style="--c:#73aaff"><b>Fast flicker and racing lines in films</b><p>Hard on the eyes. Slow, dim dots instead.</p><span class="meta"><b>Jib</b>20 Nov</span></li><li style="--c:#73aaff"><b>Drawn impact rings over footage</b><p>Too flat. A hit warps the real picture instead.</p><span class="meta"><b>Jib</b>26 Nov</span></li><li style="--c:#73aaff"><b>Parts that pop into place</b><p>It loses the pleasure of watching a part travel.</p><span class="meta"><b>Jib</b>27 Nov</span></li></ul>
   </section>
 
   <section id="toolbox" class="band">
@@ -1508,10 +1548,18 @@ demo(document.querySelector(".stage"));</code></pre></div>
   </section>
 </main>
 
+<div class="pop" id="pop" hidden>
+  <div class="pop-card" id="popCard" role="dialog" aria-modal="true" aria-label="About this animation" tabindex="-1">
+    <button class="pop-x" id="popX" type="button" data-om="press" aria-label="Close"></button>
+    <div id="popBench"></div>
+    <div class="pop-info" id="popInfo"></div>
+  </div>
+</div>
+
 <footer class="foot"><p>© 2026 Ommy. Scene art made in Blender and finished with AI.</p><a href="../" data-om="nudge">Back to the base<i></i></a></footer>
 
-<script src="../assets/kit.js?v=mxtx3b70"></script>
-<script src="demos.js?v=mxtx3b70"></script>
-<script src="lab.js?v=mxtx3b70"></script>
+<script src="../assets/kit.js?v=mxty8orc"></script>
+<script src="demos.js?v=mxty8orc"></script>
+<script src="lab.js?v=mxty8orc"></script>
 </body>
 </html>

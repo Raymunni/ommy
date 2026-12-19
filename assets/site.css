@@ -67,21 +67,15 @@ button { font: inherit; color: inherit; }
 .stage.away .beacon, .stage.away .tw { animation-play-state: paused; }
 
 /* dome callouts: the picture is the menu */
-.calls { position: absolute; inset: 0; opacity: var(--o, 1); font-size: clamp(11.5px, .8vw, 14px); will-change: transform; }
+.calls { position: absolute; inset: 0; opacity: var(--o, 1); font-size: clamp(12.5px, .9vw, 16px); }
 .calls.off { pointer-events: none; }
 .call { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 2 / 1.15; transform: translate(-50%, -50%); border-radius: 50% 50% 8% 8%; text-decoration: none; }
 .call .glow { position: absolute; inset: -55% -30% -45%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 62%, transparent), color-mix(in srgb, var(--c) 22%, transparent) 55%, transparent); mix-blend-mode: screen; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
 /* dome labels: a small tile per product. The icon fills the left edge and melts into the tile's own colour. No border. */
-.call::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: var(--lift); background: linear-gradient(color-mix(in srgb, var(--c) 85%, transparent), transparent); }
-.call .tag { position: absolute; left: 50%; bottom: calc(100% + var(--lift)); display: flex; align-items: stretch; height: 2.9em; border-radius: .8em; overflow: hidden; background: var(--tb, #0b0f1c); white-space: nowrap; transform: translateX(-50%); transform-origin: 50% 100%; box-shadow: 0 .7em 1.8em -.5em rgba(0, 0, 0, .8); transition: transform .3s var(--om-out), box-shadow .3s ease; }
+.call .tag { position: absolute; left: 50%; bottom: calc(100% + var(--lift)); display: flex; align-items: stretch; height: 2.6em; border-radius: .75em; overflow: hidden; background: var(--tb, #0b0f1c); white-space: nowrap; transform: translateX(-50%); transform-origin: 50% 100%; box-shadow: 0 .7em 1.8em -.5em rgba(0, 0, 0, .8); transition: transform .3s var(--om-out), box-shadow .3s ease; }
 .call .tag img { flex: none; height: 100%; width: auto; max-width: none; aspect-ratio: 1; -webkit-mask-image: linear-gradient(90deg, #000 76%, transparent); mask-image: linear-gradient(90deg, #000 76%, transparent); }
-.call .tx { display: grid; align-content: center; gap: .12em; padding: 0 .95em 0 .3em; }
-.call .tx b { font: 600 .88em/1.2 var(--head); letter-spacing: -.01em; color: var(--moon); }
-.call .tx em { font-style: normal; font-size: .84em; line-height: 1.2; color: var(--c); }
-.trio { align-self: center; display: grid; gap: .24em; margin: 0 .8em 0 -.3em; }
-.trio i { width: .46em; height: .46em; border-radius: .14em; background: #ffc65e; }
-.trio i:nth-child(2) { background: #76d6c1; }
-.trio i:nth-child(3) { background: #9aa0ff; }
+.call .tx { display: grid; align-content: center; gap: .12em; padding: 0 1em 0 .35em; }
+.call .tx b { font: 600 .92em/1.2 var(--head); letter-spacing: -.01em; color: var(--moon); }
 .call.lit, .call:focus-visible { z-index: 2; }
 .call.lit .tag, .call:focus-visible .tag { transform: translate(-50%, -5px) scale(1.08); box-shadow: 0 1em 2.6em -.3em color-mix(in srgb, var(--c) 55%, transparent), 0 .7em 1.8em -.5em rgba(0, 0, 0, .8); }
 .om-js .call .tag, .om-js .call::before { opacity: 0; }
@@ -122,6 +116,8 @@ main a, main button, .panel, .tiles, .manifest, .foot { pointer-events: auto; }
 .who span { display: grid; }
 .who b { font: 600 1.05rem/1.25 var(--head); }
 .who em { font-style: normal; font-size: .9rem; color: var(--c); }
+/* Jib's own wordmark, as on jibapp.com.au */
+.who b.jibmark, .room .who b.jibmark { font: 500 2.3rem/1 Caveat, cursive; letter-spacing: -.03em; margin-bottom: .02em; }
 .panel h2 { margin-top: 22px; font-size: clamp(1.55rem, 2.7vw, 2.3rem); line-height: 1.1; letter-spacing: -.015em; }
 .panel > h2:first-child { margin-top: 0; }
 .panel p { margin-top: 14px; color: var(--soft); }
@@ -203,6 +199,19 @@ main a, main button, .panel, .tiles, .manifest, .foot { pointer-events: auto; }
 .steps button[aria-current="true"] { background: rgba(255, 255, 255, .07); color: var(--moon); }
 .steps button[aria-current="true"]::before { opacity: 1; }
 .demo-card .btns { margin-top: 22px; }
+/* computer or phone: a product that is best on a big screen shows that first */
+.seg { display: inline-flex; padding: 3px; margin-top: 16px; border-radius: 999px; background: rgba(255, 255, 255, .07); }
+.seg[hidden] { display: none; }
+.seg button { min-height: 36px; padding: 0 15px; border: 0; border-radius: 999px; background: none; color: var(--muted); font-weight: 500; font-size: .88rem; cursor: pointer; transition: background-color .2s ease, color .2s ease; position: relative; }
+.seg button::before { content: ""; position: absolute; inset: -5px 0; }
+.seg button[aria-pressed="true"] { background: var(--c); color: #10131c; }
+.demo-card.is-wide { width: min(1240px, calc(100vw - 36px)); grid-template-columns: minmax(0, 1fr); }
+.demo-card.is-wide .phone { justify-self: center; width: min(calc(100% - 2 * clamp(14px, 2vw, 26px)), calc((100 * var(--vh) - 330px) * 1.6)); min-width: min(560px, calc(100% - 28px)); margin: clamp(14px, 2vw, 26px) 0 0; aspect-ratio: 16 / 10; padding: 0; border-radius: 14px; background: none; box-shadow: 0 30px 60px -24px #000, 0 0 0 1px rgba(255, 255, 255, .14); }
+.demo-card.is-wide .deck { border-radius: 14px; }
+.demo-card.is-wide .sheet-txt { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 10px 26px; padding: 20px clamp(18px, 3vw, 34px) 26px; }
+.demo-card.is-wide .seg, .demo-card.is-wide .btns { margin-top: 0; }
+.demo-card.is-wide .btns { justify-self: end; flex-wrap: nowrap; }
+.demo-card.is-wide .steps { grid-column: 1 / -1; grid-row: 2; margin-top: 4px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2px 10px; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {

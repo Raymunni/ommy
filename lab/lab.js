@@ -52,9 +52,55 @@
     (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => done("Copied"), () => done("Select and copy"));
   }));
 
-  /* open a demo linked by its id, e.g. /lab/#m-flight */
+  /* a tile opens into the middle of the screen: same tile, same running demo, now with its details */
+  const pop = document.getElementById("pop"), popCard = document.getElementById("popCard"), popBench = document.getElementById("popBench"), popInfo = document.getElementById("popInfo");
+  let openCard = null, busy = false, lastFocus = null;
+  const openPop = (card, quiet) => {
+    if (openCard || busy) return;
+    busy = true; openCard = card; lastFocus = document.activeElement;
+    const bench = card.querySelector(".bench"), deep = card.querySelector(".deep");
+    const change = () => {
+      popCard.style.setProperty("--c", card.style.getPropertyValue("--c"));
+      popBench.append(bench); popInfo.append(deep); deep.hidden = false;
+      pop.hidden = false; pop.scrollTop = 0; document.documentElement.style.overflow = "hidden";
+    };
+    (quiet ? Promise.resolve(change()) : window.Om.morph([[card, popCard]], change)).then(() => {
+      busy = false; popCard.focus({ preventScroll: true });
+      const stage = bench.querySelector(".stage");
+      if (stage.dataset.mode === "play") replay(stage);
+    });
+    history.replaceState(null, "", "#" + card.id);
+  };
+  const closePop = () => {
+    const card = openCard;
+    if (!card || busy) return;
+    busy = true;
+    const bench = popBench.firstElementChild, deep = popInfo.firstElementChild;
+    const change = () => {
+      deep.hidden = true; card.insertBefore(bench, card.firstElementChild); card.append(deep);
+      pop.hidden = true; document.documentElement.style.overflow = "";
+    };
+    window.Om.morph([[popCard, card]], change).then(() => { busy = false; openCard = null; if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); });
+    history.replaceState(null, "", location.pathname + location.search);
+  };
+  cards.forEach((card) => card.querySelector(".open").addEventListener("click", () => openPop(card)));
+  document.getElementById("popX").addEventListener("click", closePop);
+  pop.addEventListener("click", (e) => { if (e.target === pop) closePop(); });
+  addEventListener("keydown", (e) => {
+    if (!openCard) return;
+    if (e.key === "Escape") { e.preventDefault(); closePop(); }
+    if (e.key === "Tab") {
+      const f = $$('button, a[href], input, summary, [tabindex="0"]', popCard).filter((el) => el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1], at = document.activeElement;
+      if (e.shiftKey && (at === first || at === popCard)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* open a tile linked by its id, e.g. /lab/#m-flight */
   if (location.hash.startsWith("#m-")) {
     const card = document.getElementById(location.hash.slice(1));
-    if (card) { const d = card.querySelector(".deep"); if (d) d.open = true; card.scrollIntoView({ block: "center" }); }
+    if (card && card.classList.contains("card")) { card.scrollIntoView({ block: "center" }); openPop(card, true); }
   }
 })();

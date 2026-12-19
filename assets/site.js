@@ -23,7 +23,7 @@
   };
   const pick = (v, portrait) => (Array.isArray(v) ? v[portrait ? 1 : 0] : v);
 
-  const stage = $("#stage"), cam = $("#cam"), calls = $("#calls"), veil = $("#veil"), dust = $("#dust"), dustA = dust.children[0], dustB = dust.children[1], lods = $("#lods"), heroCopy = $(".hero-copy");
+  const stage = $("#stage"), cam = $("#cam"), calls = $("#calls"), veil = $("#veil"), dust = $("#dust"), dustA = dust.children[0], dustB = dust.children[1], lods = $("#lods");
   const secs = $$("main > section[data-pose]");
   const pins = secs.map((s) => $(".pin", s));
   const scenes = Object.fromEntries($$(".scene").map((el) => [el.dataset.s, el]));
@@ -42,7 +42,6 @@
     });
   };
 
-  let px = 0, py = 0, tpx = 0, tpy = 0;      // pointer drift on the hero
   let sNow = scrollY, raf = 0, active = -1;
 
   const frame = () => {
@@ -50,7 +49,6 @@
     const target = scrollY;
     sNow = reduce ? target : sNow + (target - sNow) * 0.16;
     if (Math.abs(target - sNow) < 0.4) sNow = target;
-    px += (tpx - px) * 0.08; py += (tpy - py) * 0.08;
 
     let k = 0;
     for (let i = 0; i < tops.length; i++) if (tops[i] <= sNow + 1) k = i;
@@ -65,14 +63,9 @@
     let tx = lerp(a.ax, b.ax, e) * vw - fx * z, ty = lerp(a.ay, b.ay, e) * vh - fy * z;
     if (camW * z >= vw) tx = clamp(tx, vw - camW * z, 0);
     if (camH * z >= vh) ty = clamp(ty, vh - camH * z, 0);
-    const drift = k === 0 ? 1 - u : 0;
     const dpr = devicePixelRatio || 1, snap = (v) => Math.round(v * dpr) / dpr;
-    /* The photo never moves with the cursor: a picture this detailed flickers when it creeps a pixel at a time.
-       The tiles and the title float instead, and come to rest on whole pixels. */
+    /* Nothing on the hero follows the cursor: the photo flickered when it crept, and floating tiles were not wanted. */
     cam.style.transform = `translate3d(${snap(tx)}px, ${snap(ty)}px, 0) scale(${z.toFixed(4)})`;
-    const still = Math.abs(tpx - px) + Math.abs(tpy - py) <= 0.002, rest = (v) => (still ? Math.round(v) : +v.toFixed(2));
-    calls.style.transform = `translate3d(${rest(-px * 9 * drift)}px, ${rest(-py * 5 * drift)}px, 0)`;
-    if (heroCopy) heroCopy.style.transform = `translate3d(${rest(px * 5 * drift)}px, ${rest(py * 3 * drift)}px, 0)`;
 
     /* panels and interiors fade with arrival and departure */
     let veilO = 0;
@@ -104,7 +97,7 @@
     const now = sNow >= tops[Math.min(k + 1, tops.length - 1)] - vh * 0.5 ? Math.min(k + 1, tops.length - 1) : k;
     if (now !== active) { active = now; rail.forEach((r, i) => r.classList.toggle("on", i === now)); }
 
-    if (sNow !== target || Math.abs(tpx - px) + Math.abs(tpy - py) > 0.002) kick();
+    if (sNow !== target) kick();
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
 
@@ -113,10 +106,6 @@
   addEventListener("scroll", kick, { passive: true });
   addEventListener("resize", () => { measure(); kick(); });
   addEventListener("load", () => { measure(); kick(); });
-  if (fine && !reduce) addEventListener("pointermove", (e) => {
-    if (scrollY > vh) return;
-    tpx = e.clientX / vw - 0.5; tpy = e.clientY / vh - 0.5; kick();
-  });
 
   /* fetch the close-up plates after the page has settled (straight away on a desktop, on first scroll on a phone) */
   const loadLods = () => {
@@ -209,20 +198,37 @@
   /* fetch the app screens quietly once the page has settled, so the demo opens complete */
   addEventListener("load", () => setTimeout(() => {
     if (navigator.connection && navigator.connection.saveData) return;
-    ["jib", "daytile"].forEach((id) => DEMOS[id] && DEMOS[id].screens.forEach((sc) => { new Image().src = sc.src; }));
+    ["jib", "daytile"].forEach((id) => DEMOS[id] && DEMOS[id].screens.concat(wide.matches && DEMOS[id].wide ? DEMOS[id].wide.screens : []).forEach((sc) => { new Image().src = sc.src; }));
   }, 3000));
+  const seg = $("#demoSeg"), device = $(".phone", demoCard);
+  let demoNow = null;
+  const fill = (mode) => {
+    const d = demoNow, set = mode === "wide" ? d.wide : d;
+    demoCard.classList.toggle("is-wide", mode === "wide");
+    device.classList.toggle("bare", mode !== "wide" && !!d.bare);
+    $$("button", seg).forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+    deck.innerHTML = set.screens.map((sc) => `<figure><img src="${sc.src}" alt="${sc.alt || sc.cap}" width="${set.w || 600}" height="${set.h || 1300}" decoding="async" draggable="false"></figure>`).join("");
+    $$("img", deck).forEach((img) => img.addEventListener("error", () => { if (!img.dataset.again) { img.dataset.again = 1; img.src = img.getAttribute("src").split("?")[0] + "?r=1"; } }));
+    steps.innerHTML = set.screens.map((sc, i) => `<li><button type="button" data-n="${i + 1}">${sc.cap}</button></li>`).join("");
+    $$("button", steps).forEach((b, i) => b.addEventListener("click", () => deck._omGo(i)));
+    deck.scrollLeft = 0; mark(0);
+  };
+  $$("button", seg).forEach((b) => b.addEventListener("click", () => {
+    if (b.getAttribute("aria-pressed") === "true") return;
+    const swap = () => fill(b.dataset.mode);
+    if (document.startViewTransition && !reduce) document.startViewTransition(swap); else swap();
+  }));
   const openDemo = (id, from) => {
     const d = DEMOS[id];
     if (!d || !d.screens.length) return;
-    $("#demoIcon").src = d.icon; $("#demoName").textContent = d.name; $("#demoKind").textContent = d.kind;
+    demoNow = d;
+    $("#demoIcon").src = d.icon; $("#demoKind").textContent = d.kind;
+    const name = $("#demoName"); name.textContent = d.name; name.classList.toggle("jibmark", id === "jib");
     const go = $("#demoGo"); go.href = d.cta[1]; $("span", go).textContent = d.cta[0];
     demoCard.style.setProperty("--bg", d.bg); demoCard.style.setProperty("--c", d.c);
-    $(".phone", demoCard).classList.toggle("bare", !!d.bare);
-    deck.innerHTML = d.screens.map((s) => `<figure><img src="${s.src}" alt="${s.alt || s.cap}" width="${d.w || 600}" height="${d.h || 1300}" decoding="async" draggable="false"></figure>`).join("");
-    $$("img", deck).forEach((img) => img.addEventListener("error", () => { if (!img.dataset.again) { img.dataset.again = 1; img.src = img.getAttribute("src").split("?")[0] + "?r=1"; } }));
-    steps.innerHTML = d.screens.map((s, i) => `<li><button type="button" data-n="${i + 1}">${s.cap}</button></li>`).join("");
-    $$("button", steps).forEach((b, i) => b.addEventListener("click", () => deck._omGo(i)));
-    deck.scrollLeft = 0; mark(0);
+    const both = !!(d.wide && d.wide.screens.length && wide.matches);
+    seg.hidden = !both;
+    fill(both ? "wide" : "phone");
     openSheet(demoSheet, [[from, demoCard]], () => [[demoCard, from]]);
   };
   deck.addEventListener("om:slide", (e) => mark(e.detail));

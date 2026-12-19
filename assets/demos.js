@@ -19,12 +19,22 @@ window.OMMY_DEMOS = {
     cta: ["Get Daytile", "https://daytile.xyz"],
     screens: [
       { src: "img/demo-daytile-1.webp", cap: "Plans you can see. Every plan is a photo, in its place on the day." },
+      { src: "img/demo-daytile-7.webp", cap: "Auto plan fills your open days with AI. Nothing you planned moves." },
       { src: "img/demo-daytile-2.webp", cap: "Your whole trip laid out like a week." },
       { src: "img/demo-daytile-3.webp", cap: "Find things to do, and save the ones you like." },
       { src: "img/demo-daytile-4.webp", cap: "Drag what you saved onto your days." },
       { src: "img/demo-daytile-5.webp", cap: "Ask Tilly, the AI planner, for ideas or changes." },
       { src: "img/demo-daytile-6.webp", cap: "Month, week and day views of the whole trip." },
     ],
+    /* the same trip on a computer, where the week view has room to breathe */
+    wide: {
+      w: 1600, h: 1000,
+      screens: [
+        { src: "img/demo-daytile-w-week.webp", cap: "Your whole trip laid out like a week, every plan a photo." },
+        { src: "img/demo-daytile-w-find.webp", cap: "Things to do, picked for who is travelling. Save what you like." },
+        { src: "img/demo-daytile-w-month.webp", cap: "The whole trip at a glance, across every stop." },
+      ],
+    },
   },
   sinbin: {
     name: "Sin Bin", kind: "NRL trivia", icon: "img/icon-sinbin.webp", c: "#6dbb6a", bg: "#12251a",

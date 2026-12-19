@@ -56,7 +56,7 @@
     if (fine && !reduce) all(root, "magnetic").forEach((el) => {
       if (!fresh(el, "omMag")) return;
       const inner = el.querySelector(":scope > span");
-      const pull = +el.dataset.omPull || 0.3;
+      const pull = +el.dataset.omPull || 0.3, far = +el.dataset.omMax || 1e4, lim = (v) => Math.max(-far, Math.min(far, v));
       let rest = null;
       const home = () => { el.classList.add("om-back"); el.style.transform = ""; if (inner) inner.style.transform = ""; rest = null; };
       el.addEventListener("pointerenter", () => {
@@ -68,8 +68,8 @@
         if (!rest) { const r = el.getBoundingClientRect(); rest = { x: r.left + r.width / 2, y: r.top + r.height / 2 }; if (el.style.transform) return; }
         const dx = e.clientX - rest.x, dy = e.clientY - rest.y;
         el.classList.remove("om-back");
-        el.style.transform = `translate(${(dx * pull).toFixed(1)}px, ${(dy * pull).toFixed(1)}px)`;
-        if (inner) inner.style.transform = `translate(${(dx * pull * 0.4).toFixed(1)}px, ${(dy * pull * 0.4).toFixed(1)}px)`;
+        el.style.transform = `translate(${lim(dx * pull).toFixed(1)}px, ${lim(dy * pull).toFixed(1)}px)`;
+        if (inner) inner.style.transform = `translate(${lim(dx * pull * 0.4).toFixed(1)}px, ${lim(dy * pull * 0.4).toFixed(1)}px)`;
       });
       ["pointerleave", "pointercancel", "blur"].forEach((ev) => el.addEventListener(ev, home));
       addEventListener("scroll", () => { if (el.style.transform) home(); }, { passive: true });
