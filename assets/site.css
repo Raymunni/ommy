@@ -30,7 +30,8 @@ button { font: inherit; color: inherit; }
 .top { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 18px clamp(18px, 3vw, 36px); pointer-events: none; }
 .top a { pointer-events: auto; }
 .brand { display: flex; align-items: center; gap: 10px; font: 600 .95rem/1 var(--head); text-decoration: none; }
-.brand img { border-radius: 8px; }
+.brand img { display: block; height: 40px; width: auto; filter: drop-shadow(0 2px 10px rgba(7, 10, 20, .55)); }
+.who img.mark { border-radius: 0; }
 .top nav { display: flex; gap: clamp(14px, 2.4vw, 30px); font-weight: 500; font-size: .95rem; padding: 9px 18px; border-radius: 999px; background: rgba(7, 10, 20, .55); border: 1px solid var(--rim); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 @media (max-width: 520px) { .brand { font-size: 0; gap: 0; } .top nav { font-size: .875rem; gap: 14px; padding: 8px 14px; } }
 
@@ -289,3 +290,69 @@ main a, main button, .panel, .tiles, .manifest, .foot { pointer-events: auto; }
   .panel.room .more { margin: 0; gap: 28px; font-size: 1.02rem; text-shadow: 0 1px 12px var(--bg); }
   .scene::after { background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 90%, transparent) 0%, color-mix(in srgb, var(--bg) 52%, transparent) 27%, transparent 56%), linear-gradient(0deg, color-mix(in srgb, var(--bg) 94%, transparent) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 20%, transparent 44%), linear-gradient(180deg, color-mix(in srgb, var(--bg) 60%, transparent), transparent 24%); }
 }
+/* ---- round six: phone notes ---- */
+* { -webkit-tap-highlight-color: transparent; }
+.btn, .tile, .manifest, .top, .call, .seg, .steps, .rail, .more, .who, .tname { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.tile::after, .manifest a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 36%, rgba(255, 255, 255, .2) 50%, transparent 64%); transform: translateX(-130%); pointer-events: none; }
+.tile.wink::after, .manifest a.wink::after { animation: sweep 1.1s var(--om-out); }
+.tile.wink > img { animation: breathe 1.4s ease-in-out; }
+.manifest a.wink img { animation: hop .8s var(--om-out); }
+@keyframes sweep { to { transform: translateX(130%); } }
+@keyframes breathe { 50% { transform: scale(1.09); } }
+@keyframes hop { 30% { transform: translateY(-3px) rotate(-7deg) scale(1.08); } 62% { transform: rotate(4deg); } }
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  /* the picture now sits behind the title and the menu, so the title goes small and to the left, clear of Earth */
+  .hero { justify-items: start; text-align: left; padding: 82px 20px 22px; }
+  .hero h1 { font-size: clamp(1.5rem, 7.4vw, 2.6rem); text-shadow: 0 2px 22px rgba(7, 10, 20, .85); }
+  .manifest { justify-self: center; }
+  .manifest a { position: relative; }
+  .go { justify-self: center; }
+  /* dust is a light haze low on the screen, not a blur over half of it */
+  .dust, .lods { display: none; }
+  .plate { -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%); }
+  /* rooms: no card. The words sit around the picture, top and bottom, as they do on a wide screen */
+  .pin:has(> .room) { padding: 0; align-items: stretch; }
+  .panel.room { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 86px 20px 22px; border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+  .room h2 { margin-top: 16px; max-width: 13ch; font-size: clamp(1.75rem, 8.2vw, 3rem); line-height: 1.04; letter-spacing: -.025em; text-shadow: 0 2px 30px var(--bg); }
+  .room .tags { margin-top: 16px; }
+  .room .tags li { background: color-mix(in srgb, var(--bg) 62%, transparent); }
+  .panel.room > .pitch, .panel.room > .lines { margin: auto 0 0; padding-top: 18px; }
+  .panel.room .pitch, .panel.room .line { max-width: 36ch; font-size: 1.08rem; color: var(--moon); text-shadow: 0 1px 14px var(--bg), 0 0 30px var(--bg); }
+  .room .lines + .r-act { margin-top: 18px; }
+  .room .show { flex: 1 1 0; min-height: 0; padding: 0; margin-top: calc(-1 * var(--h2h, 0px) + 6px); }
+  .room h2 { transition: opacity .35s ease; }
+  .room.touring h2 { opacity: 0; }
+  .panel.room > .show + .lines { margin-top: 0; }
+  .room .tags + .r-act, .room .pitch + .r-act { margin-top: 18px; }
+  .room .btn.ghost { background: color-mix(in srgb, var(--bg) 62%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .panel.room .more { text-shadow: 0 1px 12px var(--bg); }
+  .scene::after { background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 90%, transparent) 0%, color-mix(in srgb, var(--bg) 62%, transparent) 24%, transparent 44%), linear-gradient(0deg, color-mix(in srgb, var(--bg) 97%, transparent) 0%, color-mix(in srgb, var(--bg) 82%, transparent) 28%, transparent 56%); }
+}
+@media (prefers-reduced-motion: reduce) { .tile.wink::after, .manifest a.wink::after, .tile.wink > img, .manifest a.wink img { animation: none; } }
+
+/* ---- round seven: stops, and the feature tour inside an app's room ---- */
+.stop.tour { height: calc(280 * var(--vh)); }
+.stop.brief { height: calc(140 * var(--vh)); }
+.stop.short { height: calc(140 * var(--vh)); }
+.lines { display: grid; }
+.lines > p { grid-area: 1 / 1; align-self: end; margin: 0; opacity: 0; transform: translateY(10px); transition: opacity .35s var(--om-out), transform .45s var(--om-out); pointer-events: none; }
+.lines > p.on { opacity: 1; transform: none; pointer-events: auto; }
+.lines > .line { font-weight: 500; }
+.show { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; opacity: 0; transform: translateY(26px) scale(.94); transition: opacity .4s var(--om-out), transform .6s var(--om-out); pointer-events: none; }
+.show.on { opacity: 1; transform: none; }
+.show-ph { position: relative; flex: 0 1 auto; height: 100%; min-height: 0; max-height: 100%; max-width: 100%; border-radius: 13% / 6%; overflow: hidden; background: #05070d; box-shadow: 0 0 0 3px #1c2130, 0 0 0 4.5px rgba(255, 255, 255, .16), 0 30px 60px -18px #000; }
+.show-ph.bare { border-radius: 0; overflow: visible; background: none; box-shadow: none; filter: drop-shadow(0 26px 34px rgba(0, 0, 0, .6)); }
+.show-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: translateX(6%); transition: opacity .35s ease, transform .5s var(--om-out); }
+.show-ph.bare img { object-fit: contain; }
+.show-ph img.on { opacity: 1; transform: none; }
+.show-dots { flex: none; display: flex; gap: 7px; }
+.show-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .3); transition: background-color .3s ease, width .3s var(--om-out); }
+.show-dots i.on { width: 20px; border-radius: 4px; background: var(--c); }
+@media (min-width: 901px) and (min-aspect-ratio: 1/1) {
+  .panel.room > .lines { grid-area: pitch; align-self: end; }
+  .room .lines > p { max-width: 34ch; font-size: clamp(1.15rem, 1.45vw, 1.5rem); line-height: 1.45; color: var(--moon); text-shadow: 0 1px 16px var(--bg); }
+  .room .show { grid-area: tags; align-self: stretch; justify-self: end; min-height: 0; height: 100%; margin-right: clamp(0px, 9vw, 190px); }
+}
+@media (prefers-reduced-motion: reduce) { .lines > p, .show, .show-ph img { transition: none; transform: none; } }
+/* the look-inside sheet fits a phone screen: the handset gives way before the buttons do */
+@media (max-width: 900px) { .demo-card:not(.is-wide) .phone { width: max(104px, min(clamp(210px, 26vw, 290px), calc((100 * var(--vh) - 475px) * .4615))); margin-block: 14px; } }

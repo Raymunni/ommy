@@ -195,3 +195,10 @@ button { font: inherit; color: inherit; }
   .tally a { flex: 1 1 40%; }
 
 }
+
+/* round six: on a phone a press must not draw a box or select the words of a demo */
+* { -webkit-tap-highlight-color: transparent; }
+.top, .bench, .stage, .card .open, .pop-x, .more-d summary, .copy { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* round seven: the mark stands alone in the corner */
+.brand img { display: block; height: 40px; width: auto; }

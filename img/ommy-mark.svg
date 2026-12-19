@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ommy">
-  <rect width="64" height="64" rx="16" fill="#15171c"/>
-  <circle cx="30" cy="34" r="14" fill="none" stroke="#f5f2ea" stroke-width="7"/>
-  <circle cx="47" cy="17" r="6" fill="#e8522f"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-122 -111 242 222" role="img" aria-label="Ommy Base"><defs><mask id="b" maskUnits="userSpaceOnUse" x="-140" y="-130" width="280" height="260"><rect x="-140" y="-130" width="280" height="260" fill="#fff"/><circle cx="34.5" cy="-61" r="15.33"/><circle cx="45.5" cy="39" r="20.85"/></mask></defs><g fill="#f5f2ea" stroke="#f5f2ea" stroke-width="13" stroke-linejoin="round"><path transform="translate(-11)" d="M0 100A100 100 0 0 1 0 -100Z"/><path mask="url(#b)" transform="translate(11)" d="M0 -100H30A39 39 0 0 1 30 -22A61 61 0 0 1 30 100H0Z"/></g></svg>

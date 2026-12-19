@@ -45,6 +45,9 @@ window.OMMY_DEMOS = {
     screens: [
       { src: "img/demo-sinbin-1.webp", cap: "Host a game for the room, or play solo." },
       { src: "img/demo-sinbin-2.webp", cap: "Today's Scoreline, the daily game." },
+      { src: "img/demo-sinbin-3.webp", cap: "Pick your questions and how many, then kick off." },
+      { src: "img/demo-sinbin-4.webp", cap: "Scoreline: name the grand final from the score." },
+      { src: "img/demo-sinbin-5.webp", cap: "Right answer, with a fact to go with it." },
     ],
   },
   sy: {
@@ -53,6 +56,9 @@ window.OMMY_DEMOS = {
     screens: [
       { src: "img/demo-secondyellow-1.webp", cap: "Host a game for the room, or play solo." },
       { src: "img/demo-secondyellow-2.webp", cap: "Today's Final Whistle, the daily game." },
+      { src: "img/demo-secondyellow-3.webp", cap: "Choose free questions or a pack, and a style of round." },
+      { src: "img/demo-secondyellow-4.webp", cap: "A classic question, four answers and one is right." },
+      { src: "img/demo-secondyellow-5.webp", cap: "Goal! The right answer and the story behind it." },
     ],
   },
   speccy: {
@@ -61,6 +67,9 @@ window.OMMY_DEMOS = {
     screens: [
       { src: "img/demo-speccy-1.webp", cap: "Host a game for the room, or play solo." },
       { src: "img/demo-speccy-2.webp", cap: "Today's Final Siren, the daily game." },
+      { src: "img/demo-speccy-3.webp", cap: "Free questions or a pack, then ball up." },
+      { src: "img/demo-speccy-4.webp", cap: "Order Up: tap famous moments in the order they happened." },
+      { src: "img/demo-speccy-5.webp", cap: "All four in order, with the year of each." },
     ],
   },
   hag: {
@@ -69,6 +78,9 @@ window.OMMY_DEMOS = {
     screens: [
       { src: "img/demo-haveago-1.webp", cap: "Host a game for the room, or play solo." },
       { src: "img/demo-haveago-2.webp", cap: "Today's Photo Finish, the daily game." },
+      { src: "img/demo-haveago-3.webp", cap: "Pick a sport pack or the free questions to start." },
+      { src: "img/demo-haveago-4.webp", cap: "A classic question about an Aussie sports ad." },
+      { src: "img/demo-haveago-5.webp", cap: "Howzat! The answer, with a fact about it." },
     ],
   },
 };

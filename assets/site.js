@@ -13,7 +13,7 @@
      span:   how much of the picture's width should fill `fill` of the screen's width.
      ax, ay: where on screen that point should sit (0 to 1). [landscape, portrait] pairs. */
   const POSES = {
-    wide:    { fx: 0.5,   fy: [0.5, 0.6],  span: [1, 0.7],   fill: [1.03, 1],    ax: [0.5, 0.5],   ay: [0.5, 0.5] },
+    wide:    { fx: 0.5,   fy: [0.5, 0.6],  span: [1, 0.64],  fill: [1.03, 1],    ax: [0.5, 0.5],   ay: [0.5, 0.5], lift: 0 },
     jib:     { fx: 0.264, fy: 0.615,       span: 0.16,       fill: [0.42, 0.7],  ax: [0.68, 0.5],  ay: [0.54, 0.27] },
     daytile: { fx: 0.407, fy: 0.622,       span: 0.13,       fill: [0.4, 0.66],  ax: [0.68, 0.5],  ay: [0.54, 0.27] },
     games:   { fx: 0.645, fy: 0.64,        span: 0.34,       fill: [0.7, 1.05],  ax: [0.5, 0.5],   ay: [0.34, 0.2] },
@@ -35,10 +35,53 @@
     vw = innerWidth; vh = innerHeight; portrait = vw / vh < 1;
     camW = Math.max(vw, vh * 16 / 9); camH = camW * 9 / 16;
     tops = secs.map((s) => s.offsetTop);
+    tours.forEach((t) => t.room.style.setProperty("--h2h", t.h2.offsetHeight + "px"));
     poses = secs.map((s) => {
       const p = POSES[reduce ? "wide" : s.dataset.pose];
-      const z = Math.min((pick(p.fill, portrait) * vw) / (pick(p.span, portrait) * camW), portrait ? 99 : 3.8);
-      return { fx: p.fx, fy: pick(p.fy, portrait), z, ax: pick(p.ax, portrait), ay: pick(p.ay, portrait) };
+      let z = Math.min((pick(p.fill, portrait) * vw) / (pick(p.span, portrait) * camW), portrait ? 99 : 3.8);
+      /* on a phone every room is close enough for the picture to fill the screen, so its edges never show between rooms */
+      if (portrait && !reduce && s.dataset.pose !== "wide") z = Math.max(z, (vh / camH) * 1.04);
+      let ay = pick(p.ay, portrait);
+      /* lift: on a phone, pin the picture's top edge to the top of the screen (less the faded strip) instead of centring it */
+      if (portrait && p.lift != null && !reduce) ay = ((pick(p.fy, true) - p.lift) * camH * z) / vh;
+      return { fx: p.fx, fy: pick(p.fy, portrait), z, ax: pick(p.ax, portrait), ay };
+    });
+  };
+
+  /* ---------- feature tours ----------
+     While an app's room holds the screen, the scroll steps through its screens: the opening line first, then a phone
+     and one line per feature. Built from the same list the "look inside" sheet uses. */
+  const tours = [];
+  secs.forEach((s, j) => {
+    const d = (window.OMMY_DEMOS || {})[s.id], room = $(".panel.room", s), pitch = room && $(".pitch", room);
+    if (!s.classList.contains("tour") || !d || !pitch) return;
+    const shots = d.screens.slice(0, 4);
+    const lines = document.createElement("div"); lines.className = "lines";
+    pitch.replaceWith(lines); pitch.classList.add("on"); lines.append(pitch);
+    const show = document.createElement("div"); show.className = "show"; show.setAttribute("aria-hidden", "true");
+    const ph = document.createElement("div"); ph.className = "show-ph" + (d.bare ? " bare" : "");
+    ph.style.aspectRatio = d.bare ? `${d.w} / ${d.h}` : "9 / 19.5";
+    const dots = document.createElement("div"); dots.className = "show-dots";
+    const items = [[pitch, null, null]];
+    shots.forEach((sc) => {
+      const im = new Image(); im.alt = ""; im.decoding = "async"; im.loading = "lazy"; im.src = sc.src; ph.append(im);
+      const p = document.createElement("p"); p.className = "line"; p.textContent = sc.cap; lines.append(p);
+      const dot = document.createElement("i"); dots.append(dot);
+      items.push([p, im, dot]);
+    });
+    show.append(ph, dots);
+    lines.before(show);
+    tours.push({ j, show, items, room, h2: $("h2", room), at: -1 });
+  });
+  const stepTours = () => {
+    tours.forEach((t) => {
+      const start = tops[t.j], end = (t.j + 1 < tops.length ? tops[t.j + 1] : start + vh * 2) - vh;
+      const at = Math.min(t.items.length - 1, Math.floor(clamp((sNow - start) / Math.max(1, end - start)) * t.items.length));
+      if (at === t.at) return;
+      t.at = at;
+      t.show.classList.toggle("on", at > 0);
+      t.room.classList.toggle("touring", at > 0);
+      t.items.forEach(([line, im, dot], i) => { line.classList.toggle("on", i === at); if (im) im.classList.toggle("on", i === at); if (dot) dot.classList.toggle("on", i === at); });
     });
   };
 
@@ -57,12 +100,13 @@
 
     /* camera */
     const a = poses[k], b = poses[Math.min(k + 1, poses.length - 1)];
-    const hop = 0.22 * Math.sin(Math.PI * e) * Math.min(1, Math.abs(b.fx - a.fx) / 0.25);
+    const hop = portrait ? 0 : 0.22 * Math.sin(Math.PI * e) * Math.min(1, Math.abs(b.fx - a.fx) / 0.25);
     const z = Math.exp(lerp(Math.log(a.z), Math.log(b.z), e)) * (1 - hop);
     const fx = lerp(a.fx, b.fx, e) * camW, fy = lerp(a.fy, b.fy, e) * camH;
     let tx = lerp(a.ax, b.ax, e) * vw - fx * z, ty = lerp(a.ay, b.ay, e) * vh - fy * z;
-    if (camW * z >= vw) tx = clamp(tx, vw - camW * z, 0);
-    if (camH * z >= vh) ty = clamp(ty, vh - camH * z, 0);
+    /* keep the picture on screen. One rule for a picture bigger or smaller than the screen, so nothing jumps as it grows past it. */
+    tx = clamp(tx, Math.min(0, vw - camW * z), Math.max(0, vw - camW * z));
+    ty = clamp(ty, Math.min(0, vh - camH * z), Math.max(0, vh - camH * z));
     const dpr = devicePixelRatio || 1, snap = (v) => Math.round(v * dpr) / dpr;
     /* Nothing on the hero follows the cursor: the photo flickered when it crept, and floating tiles were not wanted. */
     cam.style.transform = `translate3d(${snap(tx)}px, ${snap(ty)}px, 0) scale(${z.toFixed(4)})`;
@@ -80,7 +124,7 @@
     });
     veil.style.setProperty("--o", (veilO * (secs[k].classList.contains("games") || (k + 1 < secs.length && secs[k + 1].classList.contains("games") && u > 0.5) ? 1 : 0.55)).toFixed(3));
     /* the sharper close-up plates come in once the camera is clearly zoomed */
-    lods.style.setProperty("--o", smooth(z / poses[0].z, 1.15, 1.55).toFixed(3));
+    lods.style.setProperty("--o", portrait ? "0" : smooth(z / poses[0].z, 1.15, 1.55).toFixed(3));
     /* dust passes while the camera is between rooms */
     const puff = reduce ? 0 : Math.sin(Math.PI * u);
     dust.style.setProperty("--o", (puff * 0.72).toFixed(3));
@@ -88,6 +132,7 @@
       dustA.style.transform = `translate3d(${((0.5 - u) * 16).toFixed(2)}%, ${((1 - puff) * 10).toFixed(2)}%, 0) scale(${(1.08 + u * 0.14).toFixed(3)})`;
       dustB.style.transform = `translate3d(${((u - 0.5) * 24).toFixed(2)}%, ${((1 - puff) * 16).toFixed(2)}%, 0) scale(${(1.3 - u * 0.12).toFixed(3)})`;
     }
+    stepTours();
     const callO = k === 0 ? 1 - smooth(u, 0, 0.22) : 0;
     hero.style.opacity = k === 0 ? (1 - smooth(u, 0.02, 0.3)).toFixed(3) : 0;
     calls.style.setProperty("--o", callO.toFixed(3));
@@ -101,6 +146,20 @@
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
 
+  /* On a touch screen nothing hovers, so the product tiles take turns: one moves every few seconds, in a short burst. */
+  const touchy = matchMedia("(hover: none), (max-width: 900px)");
+  if (!reduce) {
+    let turn = 0;
+    setInterval(() => {
+      if (!touchy.matches || document.hidden) return;
+      const set = active === 0 && scrollY < vh * 0.4 ? $$(".manifest a") : secs[active] && secs[active].classList.contains("games") ? $$(".tiles .tile") : [];
+      if (!set.length) return;
+      const el = set[turn++ % set.length];
+      el.classList.add("wink");
+      setTimeout(() => el.classList.remove("wink"), 1500);
+    }, 2400);
+  }
+
   measure();
   frame();
   addEventListener("scroll", kick, { passive: true });
@@ -109,7 +168,7 @@
 
   /* fetch the close-up plates after the page has settled (straight away on a desktop, on first scroll on a phone) */
   const loadLods = () => {
-    if (loadLods.done || reduce || (navigator.connection && navigator.connection.saveData)) return;
+    if (loadLods.done || reduce || portrait || (navigator.connection && navigator.connection.saveData)) return;
     loadLods.done = true;
     $$(".lod").forEach((img) => { img.addEventListener("load", () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => img.classList.add("ready"))); img.src = img.dataset.src; });
   };
